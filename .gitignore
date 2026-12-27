@@ -1,0 +1,62 @@
+# Lean build artifacts and other directories
+/.lake/
+/build/
+/lake-packages/
+/archief
+/docs
+
+# VS Code
+/.vscode/
+*.code-workspace
+
+# macOS
+.DS_Store
+
+# Editor backup files
+*~
+*.bak
+*.swp
+*.swo
+*.backup
+
+# Compilation output
+*.olean
+*.trace
+
+# LaTeX files
+*.tex
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+
+# Python files
+*.py
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.Python
+venv/
+ENV/
+.venv
+*.ipynb_checkpoints
+
+# Shell scripts (except setup.sh which is needed)
+*.sh
+!setup.sh

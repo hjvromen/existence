@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: >-
+  Formalizing the Ontological Proof of the Existence of God in Lean 4
+message: >-
+  If you use this software, please cite it using the metadata from this file.
+type: software
+authors:
+  - given-names: Huub
+    family-names: Vromen
+repository-code: https://github.com/hjvromen/existence
+license: Apache-2.0
+keywords:
+  - ontological argument
+  - modal logic
+  - Lean 4
+  - formal verification
+  - theorem proving
+  - Gödel
+  - Scott
+  - philosophy of religion
+abstract: >-
+  A complete, machine-verified Lean 4 formalization of Gödel's ontological
+  argument and thirteen related variants, together with substantial
+  metatheoretic analysis — independence results, modal strength
+  classification, constructive/classical boundary analysis, ultrafilter
+  connections, parody arguments, cross-variant comparison, and automated
+  reasoning infrastructure. Approximately 17,000 lines of Lean 4 across 50
+  files, with zero sorry statements and standard axioms only.

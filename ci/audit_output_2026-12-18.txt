@@ -1,0 +1,541 @@
+'S5Frame.axiom_M' does not depend on any axioms
+'S5Frame.axiom_B' does not depend on any axioms
+'S5Frame.axiom_4' does not depend on any axioms
+'S5Frame.axiom_5' does not depend on any axioms
+'auto_axiom_K' does not depend on any axioms
+'auto_axiom_T' does not depend on any axioms
+'auto_axiom_5' depends on axioms: [propext]
+'auto_axiom_B' does not depend on any axioms
+'auto_axiom_4' does not depend on any axioms
+'auto_necessitation' does not depend on any axioms
+'auto_box_dia_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auto_ScottAxioms_consistent' does not depend on any axioms
+'auto_PrussAxioms_consistent' does not depend on any axioms
+'s5_universal_box' does not depend on any axioms
+'s5_universal_dia' does not depend on any axioms
+'s5_box_idempotent' does not depend on any axioms
+'s5_dia_necessary' depends on axioms: [propext]
+'modal_mp' does not depend on any axioms
+'auto_Coro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auto_NegBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auto_PosTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auto_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auto_box_conj_dist' depends on axioms: [propext, Quot.sound]
+'auto_dia_box_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'auto_dia_disj_dist' depends on axioms: [propext]
+'ho_godlike_implies_fo' does not depend on any axioms
+'fo_godlike_strictly_weaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3_inexpressible_fo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3_independence_no_god' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cantor_signature_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cantor_signature_incomplete_modal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'godlike_requires_property_quant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A3_is_impredicative' does not depend on any axioms
+'essence_requires_property_quant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ho_features_catalogue' depends on axioms: [propext, Quot.sound]
+'S5_possible_necessary_implies_necessary' does not depend on any axioms
+'S5_possible_implies_necessarily_possible' does not depend on any axioms
+'S5_necessary_iterates' does not depend on any axioms
+'S5_necessary_implies_true' does not depend on any axioms
+'S5_true_implies_necessarily_possible' does not depend on any axioms
+'necessary_or_contingent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'necessary_not_contingent' does not depend on any axioms
+'necessary_not_impossible' does not depend on any axioms
+'godlike_is_supreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'self_caused_iff_necessary' does not depend on any axioms
+'independent_implies_self_caused' does not depend on any axioms
+'godlike_existence_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tutorial_main' does not depend on any axioms
+'tutorial_actual_existence' does not depend on any axioms
+'TutorialAxioms_consistent' does not depend on any axioms
+'tutorial_no_modal_collapse' depends on axioms: [propext, Quot.sound]
+'scott_implies_tutorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PosTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monotheism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScottAxioms_consistent' does not depend on any axioms
+'Goedel_inconsistent' depends on axioms: [propext, Quot.sound]
+'NecEx_absurd' does not depend on any axioms
+'empty_essence_lemma' does not depend on any axioms
+'Anderson_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anderson_T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anderson_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anderson_Coro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anderson_ModalCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndersonOneSidedAxioms_consistent' does not depend on any axioms
+'AndersonGodlike_necessary' does not depend on any axioms
+'AndersonGodlike_implies_Godlike' does not depend on any axioms
+'Scott_implies_Anderson_A1' does not depend on any axioms
+'Anderson_A1_strictly_weaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AndersonOneSidedPossibilistAxioms_consistent' does not depend on any axioms
+'Anderson_T1_oneSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anderson_T2_oneSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anderson_T3_oneSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anderson_Coro_oneSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Anderson_ModalCollapse_oneSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'anderson1990_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'anderson1990_gstar_forward' does not depend on any axioms
+'anderson1990_unique' does not depend on any axioms
+'anderson1990_T2' does not depend on any axioms
+'anderson1990_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'anderson1990_necessary_being' depends on axioms: [propext, Classical.choice, Quot.sound]
+'anderson1990_model' does not depend on any axioms
+'anderson1990_no_modal_collapse' does not depend on any axioms
+'anderson1990_consistent' does not depend on any axioms
+'Pruss2012_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrussAxiomsN3_consistent' does not depend on any axioms
+'negative_to_positive_axioms' does not depend on any axioms
+'unique_with_U' does not depend on any axioms
+'Pruss_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruss_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruss_L3' does not depend on any axioms
+'Pruss_L5' does not depend on any axioms
+'Pruss_L6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruss_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruss_T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruss_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pruss_no_modal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrussAxioms_consistent' does not depend on any axioms
+'EssHas_entails_EssEssHas' does not depend on any axioms
+'EssHas_invariant_S5' does not depend on any axioms
+'stronglyPositive_is_positive' does not depend on any axioms
+'Leibniz_Compossibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leibniz_PossibleExemplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leibniz_PossibleExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leibniz_NegBot' depends on axioms: [propext, Quot.sound]
+'Leibniz_PosTop' does not depend on any axioms
+'LeibnizAxioms_consistent' does not depend on any axioms
+'LeibnizExt_iff_Scott' depends on axioms: [propext]
+'Leibniz_Essence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leibniz_NecessaryExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Leibniz_ModalCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeibnizAxiomsExt_consistent' depends on axioms: [propext]
+'LeibnizExt_implies_Scott' does not depend on any axioms
+'Scott_implies_LeibnizExt' depends on axioms: [propext]
+'maydole_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_monotheism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_modal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaydoleAxiomsGoedelised_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_iff_scott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_P6_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_god_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_neg_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_pos_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'supremely_perfect_eq_godlike' does not depend on any axioms
+'maydole_implies_scott' depends on axioms: [Quot.sound]
+'maydole_implies_plantinga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_implies_hartshorne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_implies_malcolm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_implies_anselm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_implies_descartes' does not depend on any axioms
+'plantinga_T1' does not depend on any axioms
+'plantinga_T2' does not depend on any axioms
+'plantinga_no_modal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlantingaAxioms_consistent' does not depend on any axioms
+'plantinga_uniqueness' does not depend on any axioms
+'plantinga_implies_anselm' does not depend on any axioms
+'plantinga_implies_hartshorne' does not depend on any axioms
+'plantinga_implies_malcolm' does not depend on any axioms
+'hartshorne_T1' does not depend on any axioms
+'hartshorne_god_necessary' does not depend on any axioms
+'hartshorne_no_modal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HartshorneAxioms_consistent' depends on axioms: [propext, Quot.sound]
+'hartshorne_iff_malcolm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S5_dia_box' does not depend on any axioms
+'S5_dia_box_collapse' does not depend on any axioms
+'hartshorne_implies_malcolm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hartshorne_via_S5_bridge' does not depend on any axioms
+'hartshorne_implies_anselm' does not depend on any axioms
+'malcolm_implies_hartshorne' does not depend on any axioms
+'plantinga_implies_hartshorne' does not depend on any axioms
+'malcolm_T1' depends on axioms: [propext, Quot.sound]
+'MalcolmAxioms_consistent' depends on axioms: [propext, Quot.sound]
+'malcolm_no_modal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'malcolm_god_necessary' depends on axioms: [propext, Quot.sound]
+'malcolm_iff_conclusion' depends on axioms: [propext, Quot.sound]
+'plantinga_implies_malcolm' does not depend on any axioms
+'malcolm_implies_anselm' does not depend on any axioms
+'anselm_proslogion_II' does not depend on any axioms
+'anselm_proslogion_III' does not depend on any axioms
+'AnselmAxioms_consistent' does not depend on any axioms
+'anselm_no_modal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'anselm_iff_hartshorne' does not depend on any axioms
+'anselm_iff_malcolm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'anselm_god_necessary' does not depend on any axioms
+'anselm_implies_hartshorne' does not depend on any axioms
+'anselm_implies_malcolm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'anselm_via_S5_bridge' does not depend on any axioms
+'constructive_AnselmAxioms_consistent' does not depend on any axioms
+'constructive_anselm_proslogion_II' does not depend on any axioms
+'constructive_anselm_proslogion_III' does not depend on any axioms
+'gaunilo_not_entailed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gaunilo_parody_structure' does not depend on any axioms
+'descartes_classical_existence' depends on axioms: [Classical.choice]
+'DescartesAxiomsClassical_consistent' depends on axioms: [propext, Quot.sound]
+'descartes_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DescartesAxioms_consistent' does not depend on any axioms
+'descartes_modal_collapse' depends on axioms: [propext]
+'descartes_implies_malcolm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'descartes_implies_hartshorne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'descartes_implies_plantinga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'descartes_T1_via_maydole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'descartes_classical_empty_unsatisfiable' does not depend on any axioms
+'descartes_classical_nonempty' depends on axioms: [Classical.choice]
+'descartes_essence_with_necessary_perfections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'descartes_god_necessary_from_essence' does not depend on any axioms
+'descartes_not_implies_leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'descartes_not_implies_maydole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'descartes_possible_existence' does not depend on any axioms
+'descartes_supremely_perfect_has_nec_existence' does not depend on any axioms
+'descartes_supremely_perfect_is_perfection' does not depend on any axioms
+'descartes_worlds_collapse' depends on axioms: [propext]
+'leibniz_implies_descartes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'maydole_implies_descartes' does not depend on any axioms
+'spinoza_prop11' does not depend on any axioms
+'spinoza_prop14' does not depend on any axioms
+'spinoza_god_self_caused' does not depend on any axioms
+'spinoza_unique_god' does not depend on any axioms
+'SpinozaAxioms_consistent' depends on axioms: [propext, Quot.sound]
+'spinoza_no_modal_collapse' depends on axioms: [propext, Quot.sound]
+'spinoza_god_actual' does not depend on any axioms
+'spinoza_god_independent' does not depend on any axioms
+'spinoza_implies_hartshorne_style' does not depend on any axioms
+'spinoza_implies_malcolm_conclusion' does not depend on any axioms
+'spinoza_not_implies_scott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'spinoza_substance_is_necessary' does not depend on any axioms
+'spinoza_substance_necessary' does not depend on any axioms
+'ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'superset_closure' does not depend on any axioms
+'non_triviality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'intersection_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoEvil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'double_neg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gaunilo_generalized_parody' does not depend on any axioms
+'gaunilo_any_anselmian' does not depend on any axioms
+'gaunilo_scott_parody' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gaunilo_nontrivial_parody' depends on axioms: [propext, Quot.sound]
+'gaunilo_response_axioms_not_entailed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gaunilo_conceivability_challenge' depends on axioms: [propext, Quot.sound]
+'kant_existence_is_positive' does not depend on any axioms
+'kant_existence_redundant_in_godlike' does not depend on any axioms
+'kant_existence_entailed_by_godlike' does not depend on any axioms
+'kant_positive_beyond_existence' depends on axioms: [propext, Quot.sound]
+'kant_no_type_distinction' does not depend on any axioms
+'kant_existence_not_privileged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rowe_S5_collapse' does not depend on any axioms
+'rowe_S5_equiv' does not depend on any axioms
+'rowe_possibility_equiv_necessity' does not depend on any axioms
+'rowe_dual_argument' does not depend on any axioms
+'rowe_dialectical_symmetry' does not depend on any axioms
+'rowe_fails_without_S5' depends on axioms: [propext, Quot.sound]
+'rowe_needs_symmetry' depends on axioms: [propext, Quot.sound]
+'rowe_S5_sufficient' does not depend on any axioms
+'positiveSets_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positiveSets_superset' does not depend on any axioms
+'positiveSets_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positiveSets_not_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positiveSets_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positiveFilter_eq_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positiveSets_compl_not_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'godlike_mem_of_positive' depends on axioms: [propext]
+'positive_of_godlike_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_preserves_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_preserves_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_preserves_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_preserves_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_preserves_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_is_boolean_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'representing_object_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'propsOf_indivsOf_gc' does not depend on any axioms
+'godlike_in_kernel' depends on axioms: [propext]
+'positive_sets_eq_propsOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'positive_sets_galois_closed' does not depend on any axioms
+'positive_ultrafilter_is_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'stone_point_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'stone_point_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_Coro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_monotheism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_intension_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_no_general_modal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_modal_collapse_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_NegBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FittingAxioms_consistent' depends on axioms: [propext]
+'extensional_adequacy' depends on axioms: [propext]
+'extensional_collapse' depends on axioms: [Classical.choice]
+'intensional_strict_enrichment' depends on axioms: [propext]
+'godlike_intensional_sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShallowSafety.mprop_eq_iff' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.mproperty_eq_iff' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.valid_eq_mTop' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.positive_respects_coextension' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.scott_T3_eq_mTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShallowSafety.scott_coro_eq_mTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShallowSafety.scott_modal_collapse_eq_mTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShallowSafety.scott_one_world_model' does not depend on any axioms
+'ShallowSafety.scott_two_world_model' does not depend on any axioms
+'ShallowSafety.henkin_safe_props' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.henkin_safe_properties' depends on axioms: [propext, Quot.sound]
+'bccf_holds_at_own_world' does not depend on any axioms
+'bccf_is_contingent' does not depend on any axioms
+'bccf_entails_contingent_truths' does not depend on any axioms
+'contingent_entailed_by_bccf' does not depend on any axioms
+'bccf_explanation_not_contingent' does not depend on any axioms
+'pruss_cosmological_necessary_explanation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'necessary_truth_persists' does not depend on any axioms
+'koons_necessary_being' does not depend on any axioms
+'koons_conditional_necessary_being' does not depend on any axioms
+'scott_entails_necessary_being' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cosmological_strictly_weaker_than_ontological' depends on axioms: [propext, Classical.choice, Quot.sound]
+'necessary_being_not_godlike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hume_psr_deniable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'composition_fallacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrussCosmologicalAxioms_consistent' depends on axioms: [propext, Quot.sound]
+'KoonsCosmologicalAxioms_consistent' does not depend on any axioms
+'necessary_truth_s5_stable' does not depend on any axioms
+'contingency_possible_everywhere' does not depend on any axioms
+'psr_equiv_no_brute_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'goedelAx_iff_scott' does not depend on any axioms
+'GoedelAx_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoedelAx_ModalCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'monotheism_from_A1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'modal_collapse_from_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoedelAxNumbering_consistent' does not depend on any axioms
+'Ax1_eq_A4' does not depend on any axioms
+'Ax2_eq_A2' does not depend on any axioms
+'Ax2a_eq_A1' does not depend on any axioms
+'Ax3_eq_A5' does not depend on any axioms
+'Ax4_eq_A3' does not depend on any axioms
+'A2_from_A1_A4_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'essence_constant_domain' depends on axioms: [propext, Quot.sound]
+'necexistence_constant_domain' depends on axioms: [propext, Quot.sound]
+'positivity_world_independent' does not depend on any axioms
+'nonpositivity_necessary' does not depend on any axioms
+'godlike_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'godlike_iff_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1_independent' depends on axioms: [propext, Quot.sound]
+'A4_independent' depends on axioms: [propext]
+'A2_independent' does not depend on any axioms
+'A5_independent' does not depend on any axioms
+'R_trivial_from_A1_A2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A4_from_A1_A2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.oneSided_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.oneSided_frame_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.pruss_frame_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.pruss_below_tierZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.anselm_existsEverywhere' does not depend on any axioms
+'Separations.mpa_constantDomain' does not depend on any axioms
+'sobel_hajek_worlds_identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hajek_all_positive_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hajek_no_divine_freedom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hajek_proves_too_much' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T3_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hajek_cross_world_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hajek_god_properties_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hajek_property_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sobel_T3_deflated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sobel_box_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sobel_dia_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sobel_modal_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sobel_no_contingency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constructive_ScottAxioms_consistent' does not depend on any axioms
+'constructive_T1_double_negation' does not depend on any axioms
+'constructive_NegBot' does not depend on any axioms
+'constructive_PosTop' does not depend on any axioms
+'constructive_Goedel_inconsistent' does not depend on any axioms
+'constructive_AndersonOneSidedAxioms_consistent' does not depend on any axioms
+'constructive_PrussAxioms_consistent' does not depend on any axioms
+'constructive_Pruss_no_modal_collapse' does not depend on any axioms
+'constructive_AndersonGodlike_implies_Godlike' does not depend on any axioms
+'constructive_AndersonGodlike_necessary' does not depend on any axioms
+'constructive_EssHas_entails_EssEssHas' does not depend on any axioms
+'constructive_EssHas_invariant' does not depend on any axioms
+'constructive_NecEx_absurd' does not depend on any axioms
+'constructive_Pruss_L1_dn' does not depend on any axioms
+'constructive_Pruss_L3' does not depend on any axioms
+'constructive_Pruss_L5' does not depend on any axioms
+'constructive_Scott_implies_Anderson_A1' does not depend on any axioms
+'constructive_axiom_4' does not depend on any axioms
+'constructive_axiom_5' does not depend on any axioms
+'constructive_axiom_B' does not depend on any axioms
+'constructive_axiom_M' does not depend on any axioms
+'constructive_empty_essence' does not depend on any axioms
+'scott_implies_plantinga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_implies_malcolm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_implies_hartshorne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_implies_maydole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_implies_anselm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_implies_spinoza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_implies_descartes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'constructive_MalcolmAxioms_consistent' does not depend on any axioms
+'constructive_hartshorne_T1' does not depend on any axioms
+'constructive_hartshorne_implies_malcolm' does not depend on any axioms
+'constructive_malcolm_T1' does not depend on any axioms
+'constructive_plantinga_implies_malcolm' does not depend on any axioms
+'constructive_spinoza_prop11' does not depend on any axioms
+'constructive_spinoza_prop14' does not depend on any axioms
+'leibniz_ext_implies_anselm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'leibniz_ext_implies_hartshorne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'leibniz_ext_implies_malcolm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'leibniz_ext_implies_spinoza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'spinoza_implies_hartshorne' does not depend on any axioms
+'spinoza_implies_malcolm' does not depend on any axioms
+'spinoza_not_implies_maydole'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_T1_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_T2_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_Coro_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_T3_in_KB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_NegBot_in_K' depends on axioms: [propext, Quot.sound]
+'scott_PosTop_in_K' does not depend on any axioms
+'pruss_L1_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pruss_L2_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pruss_L5_in_S4' does not depend on any axioms
+'scott_T3_fails_without_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pruss_T1_fails_without_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_parody_joint_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_no_anti_god' depends on axioms: [propext, Classical.choice, Quot.sound]
+'parody_structural_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'antiGodlike_eq_godlike_dual' does not depend on any axioms
+'antiGodlike_has_all_negative' does not depend on any axioms
+'dualP_iff_not_pos' does not depend on any axioms
+'dual_fails_A2' depends on axioms: [propext, Quot.sound]
+'dual_satisfies_A1' does not depend on any axioms
+'dual_satisfies_A4' does not depend on any axioms
+'pruss_admits_distinct_predicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pruss_dual_fails_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bench_K' does not depend on any axioms
+'bench_T' does not depend on any axioms
+'bench_B' does not depend on any axioms
+'bench_4' does not depend on any axioms
+'bench_5' depends on axioms: [propext]
+'bench_Nec' does not depend on any axioms
+'bench_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bench_dia_box' does not depend on any axioms
+'bench_box_or_dia_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bench_box_proj' depends on axioms: [propext]
+'bench_box_conj' does not depend on any axioms
+'bench_dia_disj' depends on axioms: [propext]
+'bench_box_top' does not depend on any axioms
+'bench_not_dia_bot' does not depend on any axioms
+'bench_box_box_impl' does not depend on any axioms
+'bench_dia_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bench_neg_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bench_box_impl_dia' does not depend on any axioms
+'bench_box_to_dia' does not depend on any axioms
+'bench_box_iff' depends on axioms: [propext, Quot.sound]
+'bench_dia_iff' depends on axioms: [propext]
+'bench_box_forall' does not depend on any axioms
+'bench_exists_dia' does not depend on any axioms
+'bench_box_forall_impl' does not depend on any axioms
+'bench_forall_box' does not depend on any axioms
+'bench_dia_exists_conj' does not depend on any axioms
+'bench_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bench_coro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bench_neg_pos' depends on axioms: [Quot.sound]
+'bench_A3' does not depend on any axioms
+'bench_dia_not_impl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bench_scott_consistent' does not depend on any axioms
+'bench_pruss_consistent' does not depend on any axioms
+'bench_no_collapse_fin' depends on axioms: [propext, Quot.sound]
+'bench_no_T_without_refl' depends on axioms: [propext, Quot.sound]
+'bench_no_4_without_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'aesop_axiom_5' depends on axioms: [propext]
+'aesop_countermodel' depends on axioms: [propext, Quot.sound]
+'aesop_dia_iff' depends on axioms: [propext]
+'tauto_K' does not depend on any axioms
+'tauto_box_to_dia' does not depend on any axioms
+'mpa_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mpa_supreme_back' does not depend on any axioms
+'mpa_domain' does not depend on any axioms
+'mpa_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mpa_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mpaP_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mpaP_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mpaP_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mpaP_supported' does not depend on any axioms
+'Separations.scott_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.maydole_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.leibnizExt_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.descartes_collapse' depends on axioms: [propext]
+'Separations.plantinga_necessary_being' does not depend on any axioms
+'Separations.spinoza_necessary_being' does not depend on any axioms
+'Separations.dd_malcolm' does not depend on any axioms
+'Separations.dd_anselm' does not depend on any axioms
+'Separations.dd_hartshorne' does not depend on any axioms
+'Separations.dr_plantinga' does not depend on any axioms
+'Separations.dr_spinoza' does not depend on any axioms
+'Separations.malcolm_not_frame_plantinga' does not depend on any axioms
+'Separations.malcolm_not_frame_spinoza' does not depend on any axioms
+'Separations.anselm_not_frame_plantinga' does not depend on any axioms
+'Separations.anselm_not_frame_spinoza' does not depend on any axioms
+'Separations.hartshorne_not_frame_plantinga' does not depend on any axioms
+'Separations.hartshorne_not_frame_spinoza' does not depend on any axioms
+'Separations.anselm_not_frame_scott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.malcolm_not_frame_scott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.hartshorne_not_frame_scott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.plantinga_not_frame_scott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.plantinga_not_frame_maydoleGoedelised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.plantinga_not_frame_leibnizExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.plantinga_not_frame_descartes' depends on axioms: [propext]
+'Separations.spinoza_not_frame_scott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.spinoza_not_frame_maydoleGoedelised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.spinoza_not_frame_leibnizExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.spinoza_not_frame_descartes' depends on axioms: [propext]
+'Separations.mpa_necessary_being' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.dr_maydole' does not depend on any axioms
+'Separations.mpa_no_modal_collapse' does not depend on any axioms
+'Separations.ct_plantinga' does not depend on any axioms
+'Separations.ct_not_constant' does not depend on any axioms
+'Separations.anselm_not_frame_maydoleMPA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.malcolm_not_frame_maydoleMPA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.hartshorne_not_frame_maydoleMPA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.plantinga_not_frame_maydoleMPA' does not depend on any axioms
+'Separations.maydoleMPA_not_frame_scott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.maydoleMPA_not_frame_maydoleGoedelised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.maydoleMPA_not_frame_leibnizExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.maydoleMPA_not_frame_descartes' depends on axioms: [propext]
+'Separations.leibnizCore_frame_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.pe_leibnizCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.pe_nothing_at_false' does not depend on any axioms
+'Separations.leibnizCore_not_frame_anselm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.leibnizCore_not_frame_scott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.leibnizCore_not_frame_leibnizExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separations.descartes_implies_malcolm_direct' depends on axioms: [propext]
+'Separations.descartes_implies_anselm_direct' depends on axioms: [propext]
+'Separations.descartes_implies_hartshorne_direct' depends on axioms: [propext]
+'Separations.descartes_implies_plantinga_direct' depends on axioms: [propext]
+'FrameClassification.descartes_frame_scott' depends on axioms: [propext, Classical.choice]
+'FrameClassification.plantinga_frame_spinoza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.spinoza_frame_plantinga' does not depend on any axioms
+'FrameClassification.mpa_frame_plantinga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.scott_frame_mpa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.spinoza_not_frame_maydoleMPA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.maydole_goedelised_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.tierFrame_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.tier_zero_not_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.anderson1990_frame_plantinga' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.plantinga_frame_anderson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.systemFrame_iff_tier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.tierFrame_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.tier_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.frame_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.tierZero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.tierOne_iff' does not depend on any axioms
+'FrameClassification.tierTwo_iff' does not depend on any axioms
+'FrameClassification.tierThree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.tierFour_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.tierFrame_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.systemFrame_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameClassification.descartesOwn_frame_iff' does not depend on any axioms
+'FrameClassification.plantinga_frame_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

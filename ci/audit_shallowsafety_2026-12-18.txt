@@ -1,0 +1,13 @@
+'ShallowSafety.mprop_eq_iff' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.mproperty_eq_iff' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.valid_eq_mTop' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.positive_respects_coextension' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.scott_T3_eq_mTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShallowSafety.scott_coro_eq_mTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShallowSafety.scott_modal_collapse_eq_mTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShallowSafety.scott_one_world_model' does not depend on any axioms
+'ShallowSafety.scott_two_world_model' does not depend on any axioms
+'ShallowSafety.henkin_safe_props' depends on axioms: [propext, Quot.sound]
+'ShallowSafety.henkin_safe_properties' depends on axioms: [propext, Quot.sound]
+'T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModalCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Restore Lean cache
+        uses: actions/cache@v5 
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+            .lake/build
+          key: ${{ runner.os }}-lean-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-lean-
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Print Lean version
+        run: lean --version
+
+      - name: Download Mathlib cache
+        run: lake exe cache get || true
+
+      - name: Build
+        run: lake build
+
+      - name: Axiom audit (enforce standard-axioms-only)
+        run: |
+          # Fail the build if AxiomAudit.lean does not type-check.
+          lake env lean AxiomAudit.lean > audit_output.txt 2>&1 || {
+            echo "::error::AxiomAudit.lean failed to check"; cat audit_output.txt; exit 1;
+          }
+          # Guard: no audited declaration may depend on any axiom other than the
+          # three standard ones. Collect the axioms named in the output (a list may
+          # run over several lines) and report every name that is not one of the three.
+          expected=$(grep -c "^#print axioms" AxiomAudit.lean)
+          found=$(grep -cE "depends on axioms|does not depend on any axioms" audit_output.txt || true)
+          if [ "$expected" -ne "$found" ]; then
+            echo "::error::Expected $expected audit results, found $found"; exit 1;
+          fi
+          other=$(tr '\n' ' ' < audit_output.txt \
+             | grep -oE "depends on axioms: \[[^]]*\]" \
+             | sed -E 's/^depends on axioms: \[//; s/\]$//' \
+             | tr ',' '\n' | tr -d ' ' | sort -u \
+             | grep -vxE "propext|Classical\.choice|Quot\.sound" || true)
+          if [ -n "$other" ]; then
+            echo "::error::Unexpected axiom found in audit output: $other"; exit 1;
+          fi
+          echo "Axiom audit passed: standard axioms only."
