@@ -846,6 +846,16 @@ that would indicate a soundness issue.
 #print axioms anderson1990_A4_redundant
 #print axioms anderson1990_A5_independent
 
+-- Axioms that are equivalent to T3, given the others
+#print axioms positive_of_godlike
+#print axioms A2_from_A1_T3
+#print axioms A3_from_A1_T3
+#print axioms A5_from_A1_A4_T3
+#print axioms A2_iff_T3
+#print axioms A3_iff_T3
+#print axioms A5_iff_T3
+#print axioms A1_not_from_T3
+
 -- Definable translations: the invariance lemma and the classification of interpretations
 #print axioms DefinableTranslations.act_app
 #print axioms DefinableTranslations.Env.act_cons
@@ -882,3 +892,30 @@ that would indicate a soundness issue.
 #print axioms HenkinSemantics.henkinScott_of_tier_three
 #print axioms HenkinSemantics.henkinScott_iff_tier_three
 #print axioms HenkinSemantics.henkin_not_standard
+
+-- Henkin semantics: countermodels for A4 and for Descartes with D3
+#print axioms HenkinSemantics.BitModel.flip_flip
+#print axioms HenkinSemantics.BitModel.flip_comm
+#print axioms HenkinSemantics.BitModel.act_act
+#print axioms HenkinSemantics.BitModel.act_comm
+#print axioms HenkinSemantics.BitModel.Beyond.mono
+#print axioms HenkinSemantics.BitModel.supportDomains_act
+#print axioms HenkinSemantics.BitModel.actEnv_cons
+#print axioms HenkinSemantics.BitModel.eval_act
+#print axioms HenkinSemantics.BitModel.env_bound
+#print axioms HenkinSemantics.BitModel.supportDomains_comprehensive
+#print axioms HenkinSemantics.BitModel.single_beyond
+#print axioms HenkinSemantics.BitModel.no_essence
+#print axioms HenkinSemantics.BitModel.s5_total
+#print axioms HenkinSemantics.BitModel.firstBit_mem
+#print axioms HenkinSemantics.BitModel.hasIt_comprehensive
+#print axioms HenkinSemantics.henkin_A4_independent
+#print axioms HenkinSemantics.BitModel.setFirst_of
+#print axioms HenkinSemantics.BitModel.flip_setFirst
+#print axioms HenkinSemantics.BitModel.sometimes_act
+#print axioms HenkinSemantics.BitModel.hasItThere_comprehensive
+#print axioms HenkinSemantics.BitModel.supremelyPerfect_of
+#print axioms HenkinSemantics.BitModel.hasItThere_descartes
+#print axioms HenkinSemantics.henkinDescartes_full_iff
+#print axioms HenkinSemantics.henkin_descartes_not_tier_one
+#print axioms HenkinSemantics.henkin_descartes_conclusion_fails

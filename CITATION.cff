@@ -24,5 +24,5 @@ abstract: >-
   metatheoretic analysis — independence results, modal strength
   classification, constructive/classical boundary analysis, ultrafilter
   connections, parody arguments, cross-variant comparison, and automated
-  reasoning infrastructure. Approximately 17,000 lines of Lean 4 across 50
+  reasoning infrastructure. Almost 18,000 lines of Lean 4 across 51
   files, with zero sorry statements and standard axioms only.

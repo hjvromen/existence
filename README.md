@@ -12,7 +12,7 @@ independence results, modal strength classification, constructive/classical boun
 analysis, ultrafilter connections, parody arguments, cross-variant comparison, and
 automated reasoning infrastructure.
 
-**17,372 lines of Lean 4 across 50 files. Zero `sorry` statements. Standard axioms only
+**17,911 lines of Lean 4 across 51 files. Zero `sorry` statements. Standard axioms only
 (`propext`, `Classical.choice`, `Quot.sound`).**
 
 ## Overview
@@ -57,6 +57,7 @@ via an equivalence relation on worlds.
 | `InvariantTranslations.lean` | Translations of primitives between the fourteen systems: explicit translations, pointed systems, and the symmetry obstruction for the two Descartes systems |
 | `DefinableTranslations.lean` | The language of definitions as terms, the invariance lemma, and the classification of definable interpretations between the fourteen systems |
 | `HenkinSemantics.lean` | The modal object language as terms, Henkin models with comprehension, and the frames of Scott's system in this semantics |
+| `HenkinCountermodels.lean` | Two Henkin models: `A4` does not follow from Scott's other axioms, and Descartes's system with `D3` is supported by a frame of tier 0 |
 | `ModalStrength.lean` | Which results need K, S4, or S5; countermodels |
 | `FirstOrderModalLogic.lean` | FOML framework; argument requires HOML; A3 independence |
 | `ConstructiveAnalysis.lean` | 22 constructive re-proofs; classical/constructive boundary |
@@ -91,7 +92,7 @@ via an equivalence relation on worlds.
 | `Existence/Infrastructure/FirstOrderModalLogic.lean` | 489 | First-order modal logic, HOML necessity proof, A3 independence |
 | `Existence/Analysis/ConstructiveAnalysis.lean` | 517 | Constructive re-proofs and classical/constructive boundary; T1 and T3 have no constructive proof |
 | `Existence/Analysis/BenzmullerScottAnalysis.lean` | 493 | Benzmüller–Scott paper analysis: axiom correspondence, flattening |
-| `Existence/Analysis/IndependenceResults.lean` | 458 | Independence of A1, A2, A5; A4 from S5+A1+A2+A5; A4 independent in S4; without A3 no ultrafilter; Anderson A1 strictly weaker; in Anderson's own system A4 redundant and A5 independent |
+| `Existence/Analysis/IndependenceResults.lean` | 567 | Independence of A1, A2, A5; A4 from S5+A1+A2+A5; A4 independent in S4; without A3 no ultrafilter; Anderson A1 strictly weaker; in Anderson's own system A4 redundant and A5 independent; A2, A3 and A5 each equivalent to T3, given the other axioms |
 | `Existence/Analysis/UltrafilterResults.lean` | 203 | Connection to Mathlib's `Filter` and `Ultrafilter` types |
 | `Existence/Analysis/AdditionalResults.lean` | 111 | Ultrafilter properties, No Evil theorem, double negation |
 | `Existence/Infrastructure/ModalProver.lean` | 491 | `modal_prover` tactic; bounded S5 model search (frames of size 1–3, no adequacy lemma) |
@@ -121,12 +122,13 @@ via an equivalence relation on worlds.
 | `Existence/Analysis/InvariantTranslations.lean` | 702 | Translations of primitives: `Pointed`, `*_pointed`, `*_of_pointed`, frame-only translations, `sym_descartes`, `no_invariant_*` |
 | `Existence/Analysis/DefinableTranslations.lean` | 650 | Terms of simple type theory over worlds and individuals, `invariance` (Lemma 4.4), `System.Interprets`, `interprets_iff`, `eleven_pairs` |
 | `Existence/Analysis/HenkinSemantics.lean` | 394 | Terms of the modal object language, `Comprehensive`, `HenkinScott`, `henkinScott_collapse`, `henkinScott_iff_tier_three`, `henkin_not_standard` |
+| `Existence/Analysis/HenkinCountermodels.lean` | 392 | Henkin models on the infinite sequences of bits: `supportDomains_comprehensive`, `no_essence`, `henkin_A4_independent`, `HenkinDescartes`, `henkin_descartes_not_tier_one`, `henkin_descartes_conclusion_fails` |
 | `Existence/Analysis/ShallowSafety.lean` | 176 | The world-indexed embedding meets the collapse condition harmlessly; one- and two-world models of Scott's axioms |
 | `Existence/Main.lean` | 27 | Top-level import aggregator |
 | `AxiomAuditShallowSafety.lean` | 30 | Axiom audit for `ShallowSafety.lean` |
-| `AxiomAudit.lean` | 884 | Runs `#print axioms` over every key declaration; certifies the trust basis and locates the classical boundary per theorem |
-| `Existence.lean` | 67 | Top-level library root aggregating all modules |
-| **Total** | **17372** | **50 files** |
+| `AxiomAudit.lean` | 921 | Runs `#print axioms` over every key declaration; certifies the trust basis and locates the classical boundary per theorem |
+| `Existence.lean` | 68 | Top-level library root aggregating all modules |
+| **Total** | **17911** | **51 files** |
 
 ## Catalogue of Formally Verified Results
 
@@ -380,6 +382,12 @@ via an equivalence relation on worlds.
 - **A4 independent** of {S5, A1, A2, A3}
 - **Anderson's A1 is strictly weaker than Scott's A1**
 
+#### Axioms equivalent to the conclusion (8 results)
+- **positive_of_godlike**: By A1, every property of a God-like individual is positive
+- **A2_from_A1_T3**, **A3_from_A1_T3**, **A5_from_A1_A4_T3**: T3 gives back A2, A3 and A5
+- **A2_iff_T3**, **A3_iff_T3**, **A5_iff_T3**: Given the other four axioms, each is equivalent to T3
+- **A1_not_from_T3**: A1 is not: A2 to A5 and T3 hold in a model in which A1 fails
+
 ### Sobel's and Hájek's Objections (13 results)
 - **sobel_box_iff**: □φ ↔ φ — necessity is equivalent to truth
 - **sobel_dia_iff**: ◇φ ↔ φ — possibility is equivalent to truth
@@ -464,6 +472,7 @@ stronger than Maydole's own argument.
 - **Translations of primitives** (`InvariantTranslations.lean`, 39 results): a finer comparison than frame-entailment. (1) Six of the seven systems that are not pointed (Maydole's reconstruction of Descartes, Anselm, Malcolm, Hartshorne, Leibniz's core system and his 1676 premises) are satisfied on every frame of their tier by primitives defined from `R` and `E` alone (`leibnizCore_of_frame`, `leibniz1676_of_frame`, `hartshorne_of_frame`, `anselm_of_frame`, `malcolm_of_frame`, `descartesMaydole_of_frame`). The seventh, Descartes's system with `D3`, follows from Scott's axioms under the identity translation (`scott_implies_descartes`). (2) Each of the seven pointed systems defines a distinguished individual (`scott_pointed`, `leibnizExt_pointed`, `maydole_pointed`, `plantinga_pointed`, `spinoza_pointed`, `anderson_pointed`, `fitting_pointed`) and is conversely satisfied by primitives defined from any distinguished individual (`scott_of_pointed`, `leibnizExt_of_pointed`, `maydole_of_pointed`, `plantinga_of_pointed`, `spinoza_of_pointed`, `anderson_of_pointed`, `fitting_of_pointed`). (3) On the frame with one world and two existing individuals, both Descartes systems have a model fixed by the swap (`sym_descartes`, `sym_descartesMaydole`), and no swap-invariant interpretation satisfies a pointed system (`no_invariant_pointed`, `no_invariant_scott`, `no_invariant_leibnizExt`, `no_invariant_maydole`, `no_invariant_plantinga`, `no_invariant_spinoza`, `no_invariant_anderson`, `no_invariant_fitting`). The step from (3) to "no definable translation" uses that definable translations commute with symmetries; this is Lemma 4.4 of the paper, proved in `DefinableTranslations.lean`. (4) Without the uniqueness constraint, Plantinga's system is satisfied on every frame of tier 2 by a primitive defined from the frame alone (`plantinga_of_frame`), and it has a swap-invariant model on the symmetric frame (`sym_plantinga`); so it is pointed only because of the added constraint.
 - **Definable translations** (`DefinableTranslations.lean`): `invariance` (a symmetry that preserves `R`, `E` and the primitives preserves the value of every closed term); `pointed_defines`, `pointed_defined`, `frame_defined` (the translations of `InvariantTranslations.lean` as closed terms); `interprets_iff` (`s` interprets `t` by closed terms iff the tier of `t` is at most the tier of `s` and, if `t` is pointed, so is `s`); `eleven_pairs` (in 11 of the 196 pairs, `s` frame-entails `t` without interpreting it)
 - **Henkin semantics** (`HenkinSemantics.lean`): `henkinScott_iff_tier_three` (with quantifiers over any domains that satisfy comprehension for the object language, a frame supports Scott's system iff it is a frame of tier 3); `henkinScott_collapse`, `henkinScott_constant_domain`; `henkin_not_standard`
+- **Henkin countermodels** (`HenkinCountermodels.lean`): `henkin_A4_independent` (a Henkin model of `A1`, `A2`, `A3` and `A5` in which `A4` and modal collapse fail); `henkin_descartes_not_tier_one` (Descartes's system with `D3` is supported by a frame of tier 0 that is not a frame of tier 1); `henkin_descartes_conclusion_fails`; `henkinDescartes_full_iff` (with full domains, the axioms are those of `DescartesAxioms`)
 - **systemFrame_iff_tier**, **tierFrame_down**, **tier_separation**: the three ingredients of the classification
 - **Tier classes** (`FrameCharacterisation.lean`): `tierFrame_iff_class`, `systemFrame_iff_class` — tier 0: S5 and possibly something exists; 1: S5 and something exists at every world; 2: S5 and a necessary being is possible; 3: S5, constant domain, nonempty domains; 4: R is the identity, nonempty domains. Standard (not Henkin) models
 - **Separating consequences**: `scott_collapse`, `leibnizExt_collapse`, `descartes_collapse` (modal collapse on the frame); `mpa_domain` (constant domain); `plantinga_necessary_being`, `spinoza_necessary_being`, `mpa_necessary_being` (a de re necessary being is possible)
@@ -531,7 +540,7 @@ stronger than Maydole's own argument.
 - **positivity_world_independent** (flattening): P(φ,w) ↔ P(φ,v) under A1+A4+S5
 - **monotheism_from_A1**: Monotheism from A1 alone
 - **modal_collapse_from_T3**: Modal collapse from T3+A1+A4 alone
-- **A2_from_A1_A4_T3**: A2 is conditionally redundant given T3
+- **A2_from_A1_A4_T3**: A2 is conditionally redundant given T3 (`A2_from_A1_T3` does without A4)
 - **godlike_backward**: God-like entities have only positive properties (A1-based)
 - **godlike_iff_positive**: God-like ↔ having exactly the positive properties
 - **essence_constant_domain**: Essence is domain-independent under constant domains
@@ -592,14 +601,13 @@ Section-by-section list of the declarations and files behind the claims of *Comp
 - **§3 The variants.** `T1`, `Coro`, `T2`, `T3`, `ModalCollapse`, `Monotheism`, `ScottAxioms_consistent`, `Goedel_inconsistent`, `GoedelVariant.lean`, `empty_essence_lemma`, `NecEx_absurd`, `anderson1990_T3`, `anderson1990_consistent`, `anderson1990_no_modal_collapse`, `fittingExt_T3`, `FittingExtAxioms_consistent`, `fittingExt_no_modal_collapse`, `FittingExtensional.lean`, `descartesMaydole_DC`, `DescartesMaydoleAxioms_consistent`, `descartesMaydole_no_modal_collapse`, `DescartesMaydole.lean`, `Pruss_no_modal_collapse`, `Leibniz_Compossibility`, `Leibniz_PossibleExistence`, `descartes_implies_plantinga_direct`, `descartes_T1`, `descartesOwn_frame_iff`, `plantinga_T1`, `PlantingaUniqueAxioms`, `plantinga_frame_unique`, `mpa_T3`, `mpa_no_modal_collapse`, `spinoza_prop11`, `spinoza_prop14`, `spinoza_no_modal_collapse`, `fitting_T3`, `FittingAxioms_consistent`, `Anderson1990.lean`, `AndersonVariant.lean`, `PrussVariant.lean`, `PrussAxiomsN3_consistent`, `PrussN3_no_modal_collapse`, `Pruss2012Variant.lean`, `LeibnizVariant.lean`, `DescartesVariant.lean`, `PlantingaVariant.lean`, `AnselmVariant.lean`, `MalcolmVariant.lean`, `HartshorneVariant.lean`, `MaydoleMPA.lean`, `MaydoleVariant.lean`, `SpinozaVariant.lean`, `FittingIntensionalLogic.lean`, `ScottAxioms`, `PosTop`, `NegBot`.
 - **§4 The strength ordering.** `pruss_frame_iff`, `prussN3_frame_iff`, `pruss_below_tierZero`, `oneSided_frame_iff`, `FrameExclusions.lean`.
 - **§4.1 Comparing systems at the level of frames.** `SystemFrame`.
-- **§4.2 Four separating consequences.** `scott_collapse`, `leibnizExt_collapse`, `descartes_collapse`, `mpa_constantDomain`, `mpa_necessary_being`, `plantinga_necessary_being`, `spinoza_necessary_being`, `anderson1990_necessary_being`, `anselm_existsEverywhere`, `Separations.lean`, `ExistsEverywhere`, `ModalCollapseOn`, `NecessaryBeingPossible`, `ConstantDomain`.
+- **§4.2 What each tier asks of a frame.** `comparedFrame_iff_class`, `comparedFrame_iff_tier`, `descartesMaydole_iff_tier_two`, `descartesMaydole_frame_plantinga`, `plantinga_frame_descartesMaydole`, `descartesMaydole_necessary_being`, `fittingExt_iff_tier_two`, `fittingExt_frame_plantinga`, `plantinga_frame_fittingExt`, `fittingExt_unique`, `fittingExt_necessary_being`, `systemFrame_iff_tier`, `tierZero_iff`, `tierFour_iff`, `FrameClassification.lean`, `FrameCharacterisation.lean`, `SystemFrame`, `scott_of_pointed`, `leibnizExt_of_pointed`, `maydole_of_pointed`, `plantinga_of_pointed`, `spinoza_of_pointed`, `anderson_of_pointed`, `fitting_of_pointed`, `descartesMaydole_of_frame`, `hartshorne_of_frame`, `anselm_of_frame`, `malcolm_of_frame`, `leibnizCore_of_frame`, `leibniz1676_of_frame`, `scott_collapse`, `leibnizExt_collapse`, `descartes_collapse`, `mpa_constantDomain`, `mpa_necessary_being`, `plantinga_necessary_being`, `spinoza_necessary_being`, `anderson1990_necessary_being`, `anselm_existsEverywhere`, `Separations.lean`, `ExistsEverywhere`, `ModalCollapseOn`, `NecessaryBeingPossible`, `ConstantDomain`, `LeibnizExt_iff_Scott`, `LeibnizVariant.lean`, `scott_implies_descartes`, `descartes_not_implies_leibniz`, `descartes_frame_scott`, `spinoza_frame_plantinga`, `plantinga_frame_spinoza`, `anderson1990_unique`, `anderson1990_gstar_forward`, `anderson1990_frame_plantinga`, `plantinga_frame_anderson`, `hartshorne_iff_malcolm`, `HartshorneVariant.lean`, `anselm_iff_malcolm`, `AnselmVariant.lean`, `scott_implies_plantinga`, `plantinga_implies_malcolm`.
 - **§4.3 Four models.** `pe_leibnizCore`, `pe_nothing_at_false`, `dd_anselm`, `dd_no_necessary_being`, `ct_plantinga`, `ct_not_constant`, `dr_plantinga`, `dr_no_collapse`, `anselm_not_frame_plantinga`, `anselm_not_frame_spinoza`, `leibnizCore_not_frame_scott`, `malcolm_not_frame_plantinga`, `plantinga_not_frame_maydoleMPA`, `maydoleMPA_not_frame_scott`.
-- **§4.4 Equivalences within the tiers.** `LeibnizExt_iff_Scott`, `LeibnizVariant.lean`, `scott_implies_descartes`, `descartes_not_implies_leibniz`, `descartes_frame_scott`, `FrameClassification.lean`, `spinoza_frame_plantinga`, `plantinga_frame_spinoza`, `anderson1990_unique`, `anderson1990_gstar_forward`, `anderson1990_frame_plantinga`, `plantinga_frame_anderson`, `hartshorne_iff_malcolm`, `HartshorneVariant.lean`, `anselm_iff_malcolm`, `AnselmVariant.lean`, `scott_implies_plantinga`, `plantinga_implies_malcolm`.
+- **§4.4 The classification theorem.** `frame_classification_fourteen`, `tierFrame_down`, `tier_separation`, `FrameClassificationExt.lean`, `Reconstruction`, `FrameClassification.lean`.
 - **§4.5 Maydole's argument.** `mpa_possible`, `maydole_premises_without_barcan`, `mpa_T3`, `mpa_unique`, `mpa_domain`, `mpa_no_modal_collapse`, `scott_frame_mpa`, `mpaP_T3`, `mpaP_supported`, `maydole_iff_scott`, `maydole_goedelised_distance`, `MaydoleMPA.lean`, `MaydoleVariant.lean`, `MaydoleAxiomsGoedelised`.
 - **§4.6 Leibniz's core system and his 1676 premises.** `Leibniz_Compossibility`, `Leibniz_PossibleExistence`, `leibniz1676_possible_existence`, `leibnizCore_implies_leibniz1676`, `leibniz1676_partly_empty`, `leibniz1676_iff_tier_zero`, `LeibnizQuodEns.lean`, `leibnizCore_frame_iff`, `leibnizCore_not_frame_anselm`, `leibnizCore_not_frame_leibnizExt`, `LeibnizVariant.lean`.
-- **§4.7 The classification theorem.** `frame_classification_fourteen`, `comparedFrame_iff_tier`, `comparedFrame_iff_class`, `FrameClassificationExt.lean`, `descartesMaydole_iff_tier_two`, `descartesMaydole_frame_plantinga`, `plantinga_frame_descartesMaydole`, `descartesMaydole_necessary_being`, `fittingExt_iff_tier_two`, `fittingExt_frame_plantinga`, `plantinga_frame_fittingExt`, `fittingExt_unique`, `fittingExt_necessary_being`, `systemFrame_iff_tier`, `tierFrame_down`, `tier_separation`, `tierZero_iff`, `tierFour_iff`, `FrameClassification.lean`, `FrameCharacterisation.lean`, `Reconstruction`, `SystemFrame`.
-- **§4.8 Translations of primitives.** `InvariantTranslations.lean` (all 39 results; see the list above), `invariance`, `pointed_defines`, `pointed_defined`, `frame_defined`, `interprets_iff`, `eleven_pairs`, `DefinableTranslations.lean`.
-- **§4.10 Standard and Henkin semantics.** `mpa_domain`, `tierFour_iff`, `scott_frame_mpa`, `descartes_worlds_collapse`, `A4_from_A1_A2_A5`, `henkinScott_iff_tier_three`, `henkinScott_collapse`, `henkinScott_constant_domain`, `HenkinSemantics.lean`.
+- **§4.7 Translations of primitives.** `InvariantTranslations.lean` (all 39 results; see the list above), `invariance`, `pointed_defines`, `pointed_defined`, `frame_defined`, `interprets_iff`, `eleven_pairs`, `DefinableTranslations.lean`.
+- **§4.9 Standard and Henkin semantics.** `mpa_domain`, `tierFour_iff`, `scott_frame_mpa`, `descartes_worlds_collapse`, `A4_from_A1_A2_A5`, `henkinScott_iff_tier_three`, `henkinScott_collapse`, `henkinScott_constant_domain`, `HenkinSemantics.lean`, `henkin_A4_independent`, `henkin_descartes_not_tier_one`, `henkin_descartes_conclusion_fails`, `HenkinCountermodels.lean`.
 - **§5.1 Independence of the axioms.** `A2_from_A1_A4_T3`, `A4_from_A1_A2_A5`, `R_trivial_from_A1_A2_A5`, `descartes_worlds_collapse`, `npUF_no_generator`, `A3_independent`, `IndependenceResults.lean`, `FirstOrderModalLogic.lean`, `A1_independent`, `A2_independent`, `A5_independent`, `A4_independent`, `A4_independent_S4`, `no_ultrafilter_without_A3`, `Anderson_A1_strictly_weaker`, `npUF`, `anderson1990_A4_redundant`, `anderson1990_A5_independent`.
 - **Remark 5.1 A one-sided reading of Anderson.** `anderson1990_T3`, `anderson1990_no_modal_collapse`, `AndersonGodlike_implies_Godlike`, `AndersonGodlike_necessary`, `oneSided_collapse`, `Anderson_T3_oneSided`, `Anderson_ModalCollapse_oneSided`.
 - **§5.2 Modal strength: K, S4, S5.** `scott_T2_in_K`, `pruss_L5_in_S4`, `scott_T3_fails_without_symmetry`, `scott_T3_in_KB`, `ModalStrength.lean`.
@@ -610,7 +618,7 @@ Section-by-section list of the declarations and files behind the claims of *Comp
 - **§7.1 Positive properties form an ultrafilter.** `positiveFilter_eq_principal`, `UltrafilterResults.lean`, `CategoryTheoreticPerspective.lean`, `Ultrafilter.ofComplNotMemIff`.
 - **§7.2 The intensional reconstruction: locating the modal collapse.** `fittingExt_T3`, `fittingExt_unique`, `fittingExt_no_modal_collapse`, `fitting_T3`, `extensional_adequacy`, `intensional_strict_enrichment`, `FittingIntensionalLogic.lean`.
 - **§7.3 The mechanism made visible: Descartes's world collapse.** `DescartesVariant.lean`, `descartesMaydole_no_modal_collapse`, `R_trivial_from_A1_A2_A5`.
-- **§8 Objections.** `sobel_box_iff`, `sobel_no_contingency`, `hajek_no_divine_freedom`, `T3_iff_exists`, `rowe_possibility_equiv_necessity`, `rowe_dual_argument`, `rowe_dialectical_symmetry`, `rowe_fails_without_S5`, `rowe_needs_symmetry`, `dual_fails_A2`, `scott_parody_joint_inconsistent`, `gaunilo_generalized_parody`, `gaunilo_response_axioms_not_entailed`, `kant_existence_is_positive`, `kant_existence_redundant_in_godlike`, `SobelHajekObjections.lean`, `OppyParody.lean`, `AdditionalObjections.lean`, `scott_T3_in_KB`.
+- **§8 Objections.** `sobel_box_iff`, `sobel_no_contingency`, `hajek_no_divine_freedom`, `T3_iff_exists`, `rowe_possibility_equiv_necessity`, `rowe_dual_argument`, `rowe_dialectical_symmetry`, `rowe_fails_without_S5`, `rowe_needs_symmetry`, `A2_from_A1_T3`, `A3_from_A1_T3`, `A5_from_A1_A4_T3`, `A2_iff_T3`, `A3_iff_T3`, `A5_iff_T3`, `A1_not_from_T3`, `dual_fails_A2`, `scott_parody_joint_inconsistent`, `gaunilo_generalized_parody`, `gaunilo_response_axioms_not_entailed`, `kant_existence_is_positive`, `kant_existence_redundant_in_godlike`, `SobelHajekObjections.lean`, `OppyParody.lean`, `AdditionalObjections.lean`, `scott_T3_in_KB`.
 - **§A The compared axiom systems.** `descartesOwn_frame_iff`.
 
 ## Design Choices

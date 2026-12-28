@@ -41,6 +41,11 @@ We construct a two-world model satisfying S5 + A1 + A2 + A3 where A4
 S5 + A1 + A2 + A4 + A5 do not entail that the positive properties form an
 ultrafilter (`no_ultrafilter_without_A3`).
 
+### Axioms that are equivalent to the conclusion
+
+Given the other axioms, A2, A3 and A5 are each equivalent to T3 (`A2_iff_T3`,
+`A3_iff_T3`, `A5_iff_T3`). A1 is not (`A1_not_from_T3`).
+
 ## Design
 
 Each independence result is proved by:
@@ -456,3 +461,107 @@ theorem anderson1990_A5_independent :
     obtain ⟨_, hf, _⟩ := h (fun _ _ => True)
       (fun ψ => ⟨fun h _ _ _ _ => h () trivial, fun h _ _ => h () trivial () trivial⟩) () trivial
     exact hf
+
+/-! ## Which axioms are equivalent to the conclusion?
+
+Rushby (2018) proposes that a premise begs the question if it is equivalent to the
+conclusion, given the other premises. We apply this criterion to Scott's axioms, with
+`T3` as the conclusion. Given the other four axioms, `A2`, `A3` and `A5` are each
+equivalent to `T3`. `A1` is not: in the model that shows its independence, `T3` holds.
+(`A4` follows from `A1`, `A2` and `A5` in standard semantics, so the question does not
+arise for it.) -/
+
+section QuestionBegging
+
+variable {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
+  {P : (ι → W → Prop) → W → Prop}
+
+/-- By `A1`, every property of a God-like individual is positive. -/
+theorem positive_of_godlike
+    (A1 : ∀ w φ, ¬ P φ w ↔ P (fun x v => ¬ φ x v) w)
+    {w : W} {g : ι} (hg : Godlike P g w) {φ : ι → W → Prop} (hφ : φ g w) : P φ w := by
+  by_contra hn
+  exact hg _ ((A1 w φ).mp hn) hφ
+
+/-- `A1` and `T3` give `A3`. -/
+theorem A3_from_A1_T3 (hrefl : ∀ w, R w w)
+    (A1 : ∀ w φ, ¬ P φ w ↔ P (fun x v => ¬ φ x v) w)
+    (hT3 : ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v) :
+    ∀ w, P (Godlike P) w := by
+  intro w
+  obtain ⟨g, _, hg⟩ := hT3 w w (hrefl w)
+  exact positive_of_godlike A1 hg hg
+
+/-- `A1` and `T3` give `A2`. -/
+theorem A2_from_A1_T3 (hrefl : ∀ w, R w w)
+    (A1 : ∀ w φ, ¬ P φ w ↔ P (fun x v => ¬ φ x v) w)
+    (hT3 : ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v) :
+    ∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w := by
+  intro w φ ψ hφ hent
+  obtain ⟨g, hE, hg⟩ := hT3 w w (hrefl w)
+  exact positive_of_godlike A1 hg (hent w (hrefl w) g hE (hg φ hφ))
+
+/-- `A1`, `A4` and `T3` give `A5`. -/
+theorem A5_from_A1_A4_T3 (hrefl : ∀ w, R w w)
+    (A1 : ∀ w φ, ¬ P φ w ↔ P (fun x v => ¬ φ x v) w)
+    (A4 : ∀ w φ, P φ w → ∀ v, R w v → P φ v)
+    (hT3 : ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v) :
+    ∀ w, P (NecExistence R E) w := by
+  intro w
+  obtain ⟨g, _, hg⟩ := hT3 w w (hrefl w)
+  refine positive_of_godlike A1 hg fun φ hφ v hv => ?_
+  obtain ⟨y, hy, hyG⟩ := hT3 w v hv
+  exact ⟨y, hy, hyG φ (A4 w φ (positive_of_godlike A1 hg hφ.1) v hv)⟩
+
+/-- Given the other axioms, `A2` is equivalent to `T3`. -/
+theorem A2_iff_T3 (hrefl : ∀ w, R w w) (hsymm : ∀ w v, R w v → R v w)
+    (htrans : ∀ w v u, R w v → R v u → R w u)
+    (A1 : ∀ w φ, ¬ P φ w ↔ P (fun x v => ¬ φ x v) w)
+    (A3 : ∀ w, P (Godlike P) w)
+    (A4 : ∀ w φ, P φ w → ∀ v, R w v → P φ v)
+    (A5 : ∀ w, P (NecExistence R E) w) :
+    (∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w) ↔
+      ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v :=
+  ⟨fun A2 => T3 ⟨hrefl, hsymm, htrans, A1, A2, A3, A4, A5⟩, A2_from_A1_T3 hrefl A1⟩
+
+/-- Given the other axioms, `A3` is equivalent to `T3`. -/
+theorem A3_iff_T3 (hrefl : ∀ w, R w w) (hsymm : ∀ w v, R w v → R v w)
+    (htrans : ∀ w v u, R w v → R v u → R w u)
+    (A1 : ∀ w φ, ¬ P φ w ↔ P (fun x v => ¬ φ x v) w)
+    (A2 : ∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
+    (A4 : ∀ w φ, P φ w → ∀ v, R w v → P φ v)
+    (A5 : ∀ w, P (NecExistence R E) w) :
+    (∀ w, P (Godlike P) w) ↔ ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v :=
+  ⟨fun A3 => T3 ⟨hrefl, hsymm, htrans, A1, A2, A3, A4, A5⟩, A3_from_A1_T3 hrefl A1⟩
+
+/-- Given the other axioms, `A5` is equivalent to `T3`. -/
+theorem A5_iff_T3 (hrefl : ∀ w, R w w) (hsymm : ∀ w v, R w v → R v w)
+    (htrans : ∀ w v u, R w v → R v u → R w u)
+    (A1 : ∀ w φ, ¬ P φ w ↔ P (fun x v => ¬ φ x v) w)
+    (A2 : ∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
+    (A3 : ∀ w, P (Godlike P) w)
+    (A4 : ∀ w φ, P φ w → ∀ v, R w v → P φ v) :
+    (∀ w, P (NecExistence R E) w) ↔ ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v :=
+  ⟨fun A5 => T3 ⟨hrefl, hsymm, htrans, A1, A2, A3, A4, A5⟩,
+    A5_from_A1_A4_T3 hrefl A1 A4⟩
+
+end QuestionBegging
+
+/-- `A1` is not equivalent to `T3`, given the other axioms: in the model that shows the
+    independence of `A1`, `A2` to `A5` and `T3` hold, but not `A1`. -/
+theorem A1_not_from_T3 :
+    ∃ (W' ι : Type) (R' : W' → W' → Prop) (E' : ι → W' → Prop)
+      (P' : (ι → W' → Prop) → W' → Prop),
+    Nonempty W' ∧
+    (∀ w, R' w w) ∧ (∀ w v, R' w v → R' v w) ∧ (∀ w v u, R' w v → R' v u → R' w u) ∧
+    (∀ w φ ψ, P' φ w → (∀ v, R' w v → ∀ y, E' y v → φ y v → ψ y v) → P' ψ w) ∧
+    (∀ w, P' (Godlike P') w) ∧
+    (∀ w φ, P' φ w → ∀ v, R' w v → P' φ v) ∧
+    (∀ w, P' (NecExistence R' E') w) ∧
+    (∀ w v, R' w v → ∃ x, E' x v ∧ Godlike P' x v) ∧
+    (∃ w φ, ¬(¬ P' φ w ↔ P' (fun x v => ¬ φ x v) w)) :=
+  ⟨a1W, a1Ind, a1R, a1E, a1P, ⟨()⟩,
+    fun _ => trivial, fun _ _ _ => trivial, fun _ _ _ _ _ => trivial,
+    a1_A2_holds, a1_A3_holds, a1_A4_holds, a1_A5_holds,
+    fun _ _ _ => ⟨0, trivial, fun _ hφ => hφ.1⟩,
+    a1_A1_fails⟩
