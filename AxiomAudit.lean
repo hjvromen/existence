@@ -588,6 +588,7 @@ that would indicate a soundness issue.
 #print axioms T1_implies_em_stable
 #print axioms T2_implies_em_stable
 #print axioms T3_implies_em_stable
+#print axioms possible_existence_implies_em_stable
 #print axioms collapse_implies_em_stable
 #print axioms constructive_Scott_implies_Anderson_A1
 #print axioms constructive_axiom_4
@@ -999,3 +1000,10 @@ that would indicate a soundness issue.
 #print axioms HenkinSemantics.henkinDescartes_iff_descartesFrame
 #print axioms HenkinSemantics.henkinDescartes_iff_descartesFrame_of_finite
 #print axioms HenkinSemantics.henkinDescartes_iff_tier_three
+#print axioms HenkinSemantics.eval_trans
+#print axioms HenkinSemantics.Comprehensive.perfOf
+#print axioms HenkinSemantics.henkinScott_unique
+#print axioms HenkinSemantics.henkinScott_rigid
+#print axioms HenkinSemantics.maydole_of_henkinScott
+#print axioms HenkinSemantics.scott_not_of_henkinMaydole
+#print axioms HenkinSemantics.henkin_descartes_no_collapse

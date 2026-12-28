@@ -516,6 +516,19 @@ theorem T3_implies_em_stable
 #print axioms T3_implies_em_stable
 -- Expected: does not depend on any axioms
 
+/-- If the possible existence of a God-like being follows from Scott's axioms, then
+    excluded middle follows from its double negation. -/
+theorem possible_existence_implies_em_stable
+    (hC : ∀ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop), ScottAxioms W ι R E P →
+      ∀ w, ∃ v, R w v ∧ ∃ x, E x v ∧ Godlike P x v) :
+    ¬¬ ExcludedMiddle → ExcludedMiddle := fun h =>
+  let ⟨_, _, _, hl, _⟩ := hC _ _ _ _ _ (scott_model_of_not_not_em h) ()
+  hl
+
+#print axioms possible_existence_implies_em_stable
+-- Expected: does not depend on any axioms
+
 /-- The propositions that are equal to `True` or to excluded middle. -/
 def TrueOrEM : Type := {p : Prop // p = True ∨ p = ExcludedMiddle}
 

@@ -12,7 +12,7 @@ independence results, modal strength classification, constructive/classical boun
 analysis, ultrafilter connections, parody arguments, cross-variant comparison, and
 automated reasoning infrastructure.
 
-**19,783 lines of Lean 4 across 53 files. Zero `sorry` statements. Standard axioms only
+**19,982 lines of Lean 4 across 54 files. Zero `sorry` statements. Standard axioms only
 (`propext`, `Classical.choice`, `Quot.sound`).**
 
 ## Overview
@@ -60,6 +60,7 @@ via an equivalence relation on worlds.
 | `HenkinCountermodels.lean` | Two Henkin models: `A4` does not follow from Scott's other axioms, and Descartes's system with `D3` is supported by a frame of tier 0 |
 | `HenkinTiers.lean` | The frames of the other systems in Henkin semantics, and the resulting ordering |
 | `HenkinDescartesFrames.lean` | The frames of Descartes's system with `D3` in Henkin semantics |
+| `HenkinTranslations.lean` | In Henkin semantics, Scott's system interprets Maydole's, but not conversely; Descartes's system with `D3` does not entail collapse |
 | `ModalStrength.lean` | Which results need K, S4, or S5; countermodels |
 | `FirstOrderModalLogic.lean` | FOML framework; argument requires HOML; A3 independence |
 | `ConstructiveAnalysis.lean` | 22 constructive re-proofs; classical/constructive boundary |
@@ -92,7 +93,7 @@ via an equivalence relation on worlds.
 | `Existence/Analysis/OppyParody.lean` | 255 | Oppy's parody arguments: dual positivity, anti-God-like, Pruss resistance |
 | `Existence/Analysis/ModalStrength.lean` | 510 | Modal strength analysis: K/S4/S5 requirements, countermodels |
 | `Existence/Infrastructure/FirstOrderModalLogic.lean` | 489 | First-order modal logic, HOML necessity proof, A3 independence |
-| `Existence/Analysis/ConstructiveAnalysis.lean` | 586 | Constructive re-proofs and classical/constructive boundary; T1, T2, T3 and modal collapse have no constructive proof |
+| `Existence/Analysis/ConstructiveAnalysis.lean` | 599 | Constructive re-proofs and classical/constructive boundary; T1, T2, T3 and modal collapse have no constructive proof |
 | `Existence/Analysis/BenzmullerScottAnalysis.lean` | 493 | Benzmüller–Scott paper analysis: axiom correspondence, flattening |
 | `Existence/Analysis/IndependenceResults.lean` | 670 | Independence of A1, A2, A5; A4 from A2+A5 on symmetric frames; modal collapse from A2+A5 and half of A1; A4 independent in S4; without A3 no ultrafilter; Anderson A1 strictly weaker; in Anderson's own system A4 redundant and A5 independent; A2, A3, A4 and A5 each equivalent to T3, given the other axioms; Scott's axioms equivalent to A1, A4 and T3 |
 | `Existence/Analysis/UltrafilterResults.lean` | 203 | Connection to Mathlib's `Filter` and `Ultrafilter` types |
@@ -127,12 +128,13 @@ via an equivalence relation on worlds.
 | `Existence/Analysis/HenkinCountermodels.lean` | 435 | Henkin models on the infinite sequences of bits: `supportDomains_comprehensive`, `no_essence`, `henkin_A4_independent`, `HenkinDescartes`, `henkin_descartes_not_tier_one`, `henkin_descartes_conclusion_fails`, `henkin_A4_not_from_T3`, `henkin_T3_needs_A4` |
 | `Existence/Analysis/HenkinTiers.lean` | 842 | Henkin versions of the systems of Leibniz, Spinoza, Anderson, Maydole and Fitting; `henkinFrame_iff_class`, `henkin_classification`; the place of Descartes's system with `D3`; `henkinScott_iff_A1_A4_T3` |
 | `Existence/Analysis/HenkinDescartesFrames.lean` | 692 | The frames of Descartes's system with `D3` in Henkin semantics, if only finitely many different domains occur in each cluster: `DescartesFrame`, `henkinDescartes_iff_descartesFrame`, `henkinDescartes_iff_tier_three` |
+| `Existence/Analysis/HenkinTranslations.lean` | 177 | Translations that keep the domains of a Henkin model: `maydole_of_henkinScott`, `scott_not_of_henkinMaydole`; `henkin_descartes_no_collapse` |
 | `Existence/Analysis/ShallowSafety.lean` | 176 | The world-indexed embedding meets the collapse condition harmlessly; one- and two-world models of Scott's axioms |
 | `Existence/Main.lean` | 27 | Top-level import aggregator |
 | `AxiomAuditShallowSafety.lean` | 30 | Axiom audit for `ShallowSafety.lean` |
-| `AxiomAudit.lean` | 1001 | Runs `#print axioms` over every key declaration; certifies the trust basis and locates the classical boundary per theorem |
-| `Existence.lean` | 70 | Top-level library root aggregating all modules |
-| **Total** | **19783** | **53 files** |
+| `AxiomAudit.lean` | 1009 | Runs `#print axioms` over every key declaration; certifies the trust basis and locates the classical boundary per theorem |
+| `Existence.lean` | 71 | Top-level library root aggregating all modules |
+| **Total** | **19982** | **54 files** |
 
 ## Catalogue of Formally Verified Results
 
@@ -483,6 +485,7 @@ stronger than Maydole's own argument.
 - **Henkin countermodels** (`HenkinCountermodels.lean`): `henkin_A4_independent` (a Henkin model of `A1`, `A2`, `A3` and `A5` in which `A4` and modal collapse fail); `henkin_descartes_not_tier_one` (Descartes's system with `D3` is supported by a frame of tier 0 that is not a frame of tier 1); `henkin_descartes_conclusion_fails`; `henkinDescartes_full_iff` (with full domains, the axioms are those of `DescartesAxioms`); `henkin_A4_not_from_T3` and `henkin_T3_needs_A4` (without `A4`, `T3` may be true or false)
 - **Henkin ordering** (`HenkinTiers.lean`): `henkinFrame_iff_class` (tiers 0 to 3 keep their frames; Scott's and Leibniz's extended system move to tier 3); `henkin_classification`; `henkinDescartes_of_tier_three`, `henkinDescartes_tier_zero`, `henkin_tier_two_not_descartes` (Descartes's system with `D3` is strictly between tiers 0 and 3, and incomparable with tiers 1 and 2)
 - **Descartes's frames in Henkin semantics** (`HenkinDescartesFrames.lean`): `henkinDescartes_iff_descartesFrame` (if only finitely many different domains occur in each cluster, a frame supports Descartes's system with `D3` iff every cluster has a constant nonempty domain, or infinitely many worlds with one and the same nonempty domain); `henkinDescartes_of_descartesFrame` (sufficiency, without the assumption on the number of domains); `henkinDescartes_iff_descartesFrame_of_finite` (finitely many individuals); `henkinDescartes_iff_tier_three` (if all clusters are finite, these are the frames of tier 3)
+- **Translations in Henkin semantics** (`HenkinTranslations.lean`): `maydole_of_henkinScott` (in every Henkin model of Scott's system, notions defined in the object language satisfy Maydole's axioms, with the same domains); `scott_not_of_henkinMaydole` (some Henkin model of Maydole's system has domains with which no positivity satisfies Scott's axioms); `henkin_descartes_no_collapse` (Descartes's system with `D3` does not entail modal collapse)
 - **systemFrame_iff_tier**, **tierFrame_down**, **tier_separation**: the three ingredients of the classification
 - **Tier classes** (`FrameCharacterisation.lean`): `tierFrame_iff_class`, `systemFrame_iff_class` — tier 0: S5 and possibly something exists; 1: S5 and something exists at every world; 2: S5 and a necessary being is possible; 3: S5, constant domain, nonempty domains; 4: R is the identity, nonempty domains. Standard (not Henkin) models
 - **Separating consequences**: `scott_collapse`, `leibnizExt_collapse`, `descartes_collapse` (modal collapse on the frame); `mpa_domain` (constant domain); `plantinga_necessary_being`, `spinoza_necessary_being`, `mpa_necessary_being` (a de re necessary being is possible)
@@ -507,7 +510,7 @@ stronger than Maydole's own argument.
 - T1, T3, modal collapse: **proved classically** (our proofs use excluded middle)
 - One-sided reading of Anderson, T2/T3/ModalCollapse (with full A1): **proved classically**
 - Double-negation translations: constructive content is ¬¬∃ (impossibility of non-existence)
-- `T1_implies_em_stable`, `T2_implies_em_stable`, `T3_implies_em_stable`, `collapse_implies_em_stable`: a constructive proof of T1, T2, T3 or modal collapse from Scott's axioms would give excluded middle from its double negation
+- `T1_implies_em_stable`, `T2_implies_em_stable`, `T3_implies_em_stable`, `possible_existence_implies_em_stable`, `collapse_implies_em_stable`: a constructive proof of T1, T2, T3, possible existence or modal collapse from Scott's axioms would give excluded middle from its double negation
 
 ### Ultrafilter Results (9 results)
 - **positiveSets_univ**: The universal set is in the positive filter
@@ -631,13 +634,15 @@ Section-by-section list of the declarations and files behind the claims of *Comp
 - **§4.6 Maydole's argument.** `mpa_possible`, `mpa_T3`, `mpa_unique`, `mpa_domain`, `mpa_no_modal_collapse`, `maydole_premises_without_barcan`, `mpaP_T3`, `mpaP_supported`, `MaydoleMPA.lean`.
 - **§4.7 The Gödel-style core for Leibniz and his 1676 premises.** `Leibniz_Compossibility`, `Leibniz_PossibleExistence`, `leibnizCore_frame_iff`, `leibnizCore_not_frame_anselm`, `leibniz1676_possible_existence`, `leibniz1676_partly_empty`, `leibniz1676_iff_tier_zero`, `LeibnizQuodEns.lean`.
 - **§4.8 Translations of primitives** (Definition 4.5, Theorem 4.6, Lemma 4.7, Proposition 4.8). `Pointed`, `System.Interprets`, `interprets_iff`, `eleven_pairs`, `scott_implies_plantinga`, `invariance`, `pointed_defines`, `pointed_defined`, `frame_defined`, `DefinableTranslations.lean`; `*_pointed`, `*_of_pointed`, `*_of_frame`, `sym_descartes`, `sym_descartesMaydole`, `sym_plantinga`, `no_invariant_*`, `InvariantTranslations.lean`.
-- **§4.10 Standard and Henkin semantics** (Definition 4.9, Theorems 4.10 and 4.11).
+- **§4.10 Standard and Henkin semantics** (Definition 4.9, Theorem 4.10, Proposition 4.11, Theorem 4.12).
   - *Henkin models*: `HTm`, `Domains`, `Comprehensive`, `FComprehensive`, `HenkinSemantics.lean`.
   - *Scott's system*: `henkinScott_iff_tier_three`, `henkinScott_collapse`, `henkinScott_constant_domain`, `henkin_not_standard`.
   - *The model on sequences of zeros and ones*: `supportDomains_comprehensive`, `no_essence`, `henkin_descartes_not_tier_one`, `henkin_descartes_conclusion_fails`, `HenkinCountermodels.lean`.
   - *The ordering*: `henkinFrame_iff_class`, `henkin_classification`, `henkinDescartes_of_tier_three`, `henkinDescartes_tier_zero`, `henkin_tier_two_not_descartes`, `HenkinTiers.lean`.
+  - *Scott and Maydole*: `maydole_of_henkinScott`, `scott_not_of_henkinMaydole`, `HenkinTranslations.lean`.
+  - *Collapse in Henkin semantics*: `henkinScott_collapse`, `henkin_descartes_no_collapse`.
   - *The frames of Descartes's system*: `henkinDescartes_iff_descartesFrame`, `henkinDescartes_of_descartesFrame`, `henkinDescartes_iff_tier_three`, `HenkinDescartesFrames.lean`.
-- **§5 Objections.** `sobel_box_iff`, `sobel_no_contingency`, `T3_iff_exists`, `SobelHajekObjections.lean`; `rowe_possibility_equiv_necessity`, `rowe_dual_argument`, `rowe_dialectical_symmetry`, `rowe_needs_symmetry`, `AdditionalObjections.lean`. That the possibility premise meets Rushby's criterion in all eight systems that have such a premise is argued in the paper and has not been stated as one theorem in Lean.
+- **§5 Objections.** `sobel_box_iff`, `sobel_no_contingency`, `T3_iff_exists`, `SobelHajekObjections.lean`; `rowe_possibility_equiv_necessity`, `AdditionalObjections.lean`. (That file also proves `rowe_dual_argument`, `rowe_dialectical_symmetry` and `rowe_needs_symmetry`, which the paper does not discuss.) That the possibility premise meets Rushby's criterion in all eight systems that have such a premise is argued in the paper and has not been stated as one theorem in Lean.
 
 ## Declarations behind the paper "The Axioms of Scott's Ontological Argument"
 
@@ -649,7 +654,7 @@ The same list for the companion paper, *The Axioms of Scott's Ontological Argume
 - **§3.3 Anderson's system** (Remark 3.4). `Anderson_A1_strictly_weaker`, `anderson1990_A4_redundant`, `anderson1990_A5_independent`, `R_trivial_from_A1_half`, `oneSided_collapse`.
 - **§3.4 Modal strength: K, S4, S5.** `scott_T1_in_K`, `scott_Coro_in_K`, `scott_T2_in_K`, `scott_T3_in_KB`, `scott_T3_in_K5`, `scott_T3_fails_without_symmetry`, `pruss_L1_in_K`, `pruss_L2_in_K`, `pruss_T1_in_KB4`, `pruss_T1_fails_without_symmetry`, `prussNE_of_identity`, `ModalStrength.lean`.
 - **§4.2 What can be proved constructively** (Theorem 4.1). `constructive_axiom_5`, `constructive_ScottAxioms_consistent`, `constructive_Goedel_inconsistent`, `constructive_PosTop`, `constructive_NegBot`, `constructive_T1_double_negation`, `anderson1990_T2`, `ConstructiveAnalysis.lean`.
-- **§4.3 What cannot be proved constructively** (Theorem 4.2). `ExcludedMiddle`, `scott_model_of_not_not_em`, `scott_model_T2`, `scott_model_collapse`, `T1_implies_em_stable`, `T2_implies_em_stable`, `T3_implies_em_stable`, `collapse_implies_em_stable`. The second part of the proof, that excluded middle does not follow from its double negation, has not been formalised.
+- **§4.3 What cannot be proved constructively** (Theorem 4.2). `ExcludedMiddle`, `scott_model_of_not_not_em`, `scott_model_T2`, `scott_model_collapse`, `T1_implies_em_stable`, `T2_implies_em_stable`, `T3_implies_em_stable`, `possible_existence_implies_em_stable`, `collapse_implies_em_stable`. The second part of the proof, that excluded middle does not follow from its double negation, has not been formalised.
 - **§5.1 Positive properties form an ultrafilter** (Theorem 5.1). `positiveUltrafilter`, `positive_ultrafilter_is_eval`, `positiveFilter_eq_principal`, `UltrafilterResults.lean`.
 - **§5.2 The intensional reconstruction** (Theorem 5.2 and Remark 5.3). `fittingExt_no_modal_collapse`, `fitting_T3`, `fitting_no_general_modal_collapse`, `fitting_collapse_of_constant`, `fitting_modal_collapse_surjective`, `FittingIntensionalLogic.lean`. Here `fitting_*` refers to the generalised intensional system, and `fittingExt_*` to Fitting's own system.
 - **§6 Begging the question** (Proposition 6.1). `A2_iff_T3`, `A3_iff_T3`, `A4_iff_T3`, `A5_iff_T3`, `A1_not_from_T3`, `A1_half_iff_T3`, `scott_iff_A1_A4_T3`, `henkinScott_iff_A1_A4_T3`, `henkin_A4_not_from_T3`, `henkin_T3_needs_A4`.

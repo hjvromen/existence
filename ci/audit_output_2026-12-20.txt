@@ -405,6 +405,7 @@
 'T1_implies_em_stable' does not depend on any axioms
 'T2_implies_em_stable' depends on axioms: [propext]
 'T3_implies_em_stable' does not depend on any axioms
+'possible_existence_implies_em_stable' does not depend on any axioms
 'collapse_implies_em_stable' depends on axioms: [propext]
 'constructive_Scott_implies_Anderson_A1' does not depend on any axioms
 'constructive_axiom_4' does not depend on any axioms
@@ -764,3 +765,10 @@
 'HenkinSemantics.henkinDescartes_iff_descartesFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HenkinSemantics.henkinDescartes_iff_descartesFrame_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HenkinSemantics.henkinDescartes_iff_tier_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.eval_trans' depends on axioms: [propext, Quot.sound]
+'HenkinSemantics.Comprehensive.perfOf' depends on axioms: [propext, Quot.sound]
+'HenkinSemantics.henkinScott_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinScott_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.maydole_of_henkinScott' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.scott_not_of_henkinMaydole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkin_descartes_no_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]

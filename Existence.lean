@@ -68,3 +68,4 @@ import Existence.Analysis.HenkinSemantics
 import Existence.Analysis.HenkinCountermodels
 import Existence.Analysis.HenkinTiers
 import Existence.Analysis.HenkinDescartesFrames
+import Existence.Analysis.HenkinTranslations
