@@ -465,8 +465,8 @@ positive iff it is impossible that the individual lacks it.
 
 That `¬¬ExcludedMiddle → ExcludedMiddle` is not provable in intuitionistic
 higher-order logic is shown by a Kripke model with two stages, in which every
-proposition is decided at the second stage but not at the first. That part is not
-formalised here. -/
+proposition is decided at the second stage but not at the first. That part is in
+`NoConstructiveProof.lean`. -/
 
 /-- The law of excluded middle, as a proposition. -/
 def ExcludedMiddle : Prop := ∀ p : Prop, p ∨ ¬ p
@@ -606,7 +606,7 @@ still have none. If possibility is defined as `¬□¬`, T1 has a constructive p
 
 That excluded middle does not follow from weak excluded middle together with
 `¬¬ExcludedMiddle` is shown by the same Kripke model with two stages as in Section 10.
-That part is not formalised here. -/
+That part is in `NoConstructiveProof.lean`. -/
 
 /-- A1 as an exclusive disjunction: a property or its negation is positive, but not
     both. -/

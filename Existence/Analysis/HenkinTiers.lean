@@ -6,6 +6,8 @@ Authors: Huub Vromen
 
 import Existence.Analysis.HenkinCountermodels
 import Existence.Analysis.FrameClassificationExt
+import Existence.Analysis.IndependenceResults
+import Existence.Infrastructure.FirstOrderModalLogic
 
 /-!
 # The ordering of the systems in Henkin semantics
@@ -30,6 +32,8 @@ This file does the same for the other systems of the comparison.
   incomparable with the systems of tiers 1 and 2 (`henkinDescartes_of_tier_three`,
   `henkinDescartes_tier_zero`, `henkin_descartes_not_tier_one`,
   `henkin_tier_two_not_descartes`).
+* `A1`, `A2`, `A3` and `A5` are independent in Henkin semantics too, because a standard
+  model is a Henkin model. For `A4`, see `henkin_A4_independent`.
 -/
 
 open Modal FrameClassification Separations
@@ -838,5 +842,95 @@ theorem henkinScott_iff_A1_A4_T3 {W ι : Type} {R : W → W → Prop} {E : ι �
     refine pos hg hC.necExistence fun φ hφ hess v hv => ?_
     obtain ⟨y, hy, hyG⟩ := hT3 v
     exact ⟨y, hy, hyG φ hφ (A4 w φ hφ (pos hg hφ hess.1) v hv)⟩
+
+/-! ## The other axioms are independent in Henkin semantics too
+
+If the domains contain everything, a standard model is a Henkin model. So the standard
+countermodels for `A1`, `A2`, `A3` and `A5` are also countermodels in Henkin semantics. -/
+
+/-- The domains that contain everything satisfy comprehension. -/
+theorem full_comprehensive {W ι : Type} (R : W → W → Prop) (E : ι → W → Prop)
+    (P : (ι → W → Prop) → W → Prop) : Comprehensive R E P (fun _ _ => True) :=
+  ⟨fun _ => trivial, fun _ _ _ => trivial⟩
+
+/-- With full domains, necessary existence is Scott's necessary existence. -/
+theorem hNecExistence_full {W ι : Type} (R : W → W → Prop) (E : ι → W → Prop) :
+    HNecExistence R E (fun _ _ => True) = NecExistence R E := by
+  funext x w
+  exact propext ⟨fun h φ hφ => h φ trivial ⟨hφ.1, fun ψ _ hψ => hφ.2 ψ hψ⟩,
+    fun h φ _ hφ => h φ ⟨hφ.1, fun ψ hψ => hφ.2 ψ trivial hψ⟩⟩
+
+/-- In Henkin semantics, `A1` does not follow from the other axioms, not even together
+    with `T3`. -/
+theorem henkin_A1_not_from_T3 :
+    ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop) (D : Domains W ι),
+      S5Frame R ∧ Comprehensive R E P D ∧
+      (∀ w φ ψ, D .property φ → D .property ψ → P φ w →
+        (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w) ∧
+      (∀ w, P (HGodlike P D) w) ∧
+      (∀ w φ, D .property φ → P φ w → ∀ v, R w v → P φ v) ∧
+      (∀ w, P (HNecExistence R E D) w) ∧
+      (∀ w v, R w v → ∃ x, E x v ∧ HGodlike P D x v) ∧
+      ¬ ∀ w φ, D .property φ → (¬ P φ w ↔ P (fun x v => ¬ φ x v) w) := by
+  obtain ⟨W, ι, R, E, P, -, r, s, t, A2, A3, A4, A5, hT3, w, φ, hn⟩ := A1_not_from_T3
+  refine ⟨W, ι, R, E, P, fun _ _ => True, ⟨r, s, t⟩, full_comprehensive R E P,
+    fun w φ ψ _ _ => A2 w φ ψ, ?_, fun w φ _ => A4 w φ, ?_, ?_, fun h => hn (h w φ trivial)⟩
+  · rw [hGodlike_full]; exact A3
+  · rw [hNecExistence_full]; exact A5
+  · rw [hGodlike_full]; exact hT3
+
+/-- `A2` is independent in Henkin semantics. -/
+theorem henkin_A2_independent :
+    ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop) (D : Domains W ι),
+      S5Frame R ∧ Comprehensive R E P D ∧
+      (∀ w φ, D .property φ → (¬ P φ w ↔ P (fun x v => ¬ φ x v) w)) ∧
+      (∀ w, P (HGodlike P D) w) ∧
+      (∀ w φ, D .property φ → P φ w → ∀ v, R w v → P φ v) ∧
+      (∀ w, P (HNecExistence R E D) w) ∧
+      ¬ ∀ w φ ψ, D .property φ → D .property ψ → P φ w →
+        (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w := by
+  obtain ⟨W, ι, R, E, P, -, -, r, s, t, A1, A3, A4, A5, w, φ, ψ, hφ, he, hn⟩ :=
+    A2_independent
+  refine ⟨W, ι, R, E, P, fun _ _ => True, ⟨r, s, t⟩, full_comprehensive R E P,
+    fun w φ _ => A1 w φ, ?_, fun w φ _ => A4 w φ, ?_,
+    fun h => hn (h w φ ψ trivial trivial hφ he)⟩
+  · rw [hGodlike_full]; exact A3
+  · rw [hNecExistence_full]; exact A5
+
+/-- `A3` is independent in Henkin semantics. -/
+theorem henkin_A3_independent :
+    ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop) (D : Domains W ι),
+      S5Frame R ∧ Comprehensive R E P D ∧
+      (∀ w φ, D .property φ → (¬ P φ w ↔ P (fun x v => ¬ φ x v) w)) ∧
+      (∀ w φ ψ, D .property φ → D .property ψ → P φ w →
+        (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w) ∧
+      (∀ w φ, D .property φ → P φ w → ∀ v, R w v → P φ v) ∧
+      (∀ w, P (HNecExistence R E D) w) ∧
+      ¬ ∀ w, P (HGodlike P D) w := by
+  obtain ⟨W, ι, R, E, P, r, s, t, A1, A2, A4, A5, w, hn⟩ := A3_independent
+  refine ⟨W, ι, R, E, P, fun _ _ => True, ⟨r, s, t⟩, full_comprehensive R E P,
+    fun w φ _ => A1 w φ, fun w φ ψ _ _ => A2 w φ ψ, fun w φ _ => A4 w φ, ?_, ?_⟩
+  · rw [hNecExistence_full]; exact A5
+  · rw [hGodlike_full]; exact fun h => hn (h w)
+
+/-- `A5` is independent in Henkin semantics. -/
+theorem henkin_A5_independent :
+    ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop) (D : Domains W ι),
+      S5Frame R ∧ Comprehensive R E P D ∧
+      (∀ w φ, D .property φ → (¬ P φ w ↔ P (fun x v => ¬ φ x v) w)) ∧
+      (∀ w φ ψ, D .property φ → D .property ψ → P φ w →
+        (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w) ∧
+      (∀ w, P (HGodlike P D) w) ∧
+      (∀ w φ, D .property φ → P φ w → ∀ v, R w v → P φ v) ∧
+      ¬ ∀ w, P (HNecExistence R E D) w := by
+  obtain ⟨W, ι, R, E, P, -, -, r, s, t, A1, A2, A3, A4, w, hn⟩ := A5_independent
+  refine ⟨W, ι, R, E, P, fun _ _ => True, ⟨r, s, t⟩, full_comprehensive R E P,
+    fun w φ _ => A1 w φ, fun w φ ψ _ _ => A2 w φ ψ, ?_, fun w φ _ => A4 w φ, ?_⟩
+  · rw [hGodlike_full]; exact A3
+  · rw [hNecExistence_full]; exact fun h => hn (h w)
 
 end HenkinSemantics

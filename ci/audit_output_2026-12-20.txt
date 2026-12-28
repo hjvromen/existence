@@ -414,6 +414,21 @@
 'T1_disjunctive_implies_em' does not depend on any axioms
 'T3_disjunctive_implies_em' does not depend on any axioms
 'collapse_disjunctive_implies_em' depends on axioms: [propext]
+'DeepHOL.sound_later' depends on axioms: [propext, Quot.sound]
+'DeepHOL.sound_now' depends on axioms: [propext, Quot.sound]
+'DeepHOL.scott_std' depends on axioms: [propext]
+'DeepHOL.A1or_std' does not depend on any axioms
+'DeepHOL.T1_std' does not depend on any axioms
+'DeepHOL.T2_std' does not depend on any axioms
+'DeepHOL.T3_std' does not depend on any axioms
+'DeepHOL.collapse_std' does not depend on any axioms
+'DeepHOL.modelN_now' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepHOL.modelI_now' depends on axioms: [propext]
+'DeepHOL.not_derivable' depends on axioms: [propext, Quot.sound]
+'DeepHOL.no_constructive_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepHOL.no_constructive_proof_disjunctive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepHOL.em_not_derivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeepHOL.T2_derivable_disjunctive' depends on axioms: [Quot.sound]
 'constructive_Scott_implies_Anderson_A1' does not depend on any axioms
 'constructive_axiom_4' does not depend on any axioms
 'constructive_axiom_5' does not depend on any axioms
@@ -700,6 +715,12 @@
 'HenkinSemantics.henkin_A4_not_from_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HenkinSemantics.henkin_T3_needs_A4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HenkinSemantics.henkinScott_iff_A1_A4_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.full_comprehensive' does not depend on any axioms
+'HenkinSemantics.hNecExistence_full' depends on axioms: [propext, Quot.sound]
+'HenkinSemantics.henkin_A1_not_from_T3' depends on axioms: [propext, Quot.sound]
+'HenkinSemantics.henkin_A2_independent' depends on axioms: [propext, Quot.sound]
+'HenkinSemantics.henkin_A3_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkin_A5_independent' depends on axioms: [propext, Quot.sound]
 'HenkinSemantics.BitModel.setFirst_of' depends on axioms: [propext, Quot.sound]
 'HenkinSemantics.BitModel.flip_setFirst' depends on axioms: [propext, Quot.sound]
 'HenkinSemantics.BitModel.sometimes_act' depends on axioms: [Quot.sound]
