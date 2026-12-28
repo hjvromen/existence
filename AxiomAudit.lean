@@ -386,6 +386,7 @@ that would indicate a soundness issue.
 #print axioms positiveSets_not_empty
 #print axioms positiveSets_ultra
 #print axioms positiveFilter_eq_principal
+#print axioms rigid_iff_collapse_of_ultrafilter
 #print axioms positiveUltrafilter
 #print axioms positiveSets_compl_not_mem_iff
 #print axioms godlike_mem_of_positive
@@ -424,6 +425,7 @@ that would indicate a soundness issue.
 #print axioms fitting_no_general_modal_collapse
 #print axioms fitting_collapse_of_constant
 #print axioms fitting_modal_collapse_surjective
+#print axioms fitting_collapse_without_constant
 #print axioms fitting_NegBot
 #print axioms FittingAxioms_consistent
 #print axioms extensional_adequacy
@@ -954,6 +956,8 @@ that would indicate a soundness issue.
 #print axioms HenkinSemantics.henkin_A2_independent
 #print axioms HenkinSemantics.henkin_A3_independent
 #print axioms HenkinSemantics.henkin_A5_independent
+#print axioms HenkinSemantics.hNecExistence_isolates
+#print axioms HenkinSemantics.henkin_A4_of_worldNaming
 #print axioms HenkinSemantics.BitModel.setFirst_of
 #print axioms HenkinSemantics.BitModel.flip_setFirst
 #print axioms HenkinSemantics.BitModel.sometimes_act

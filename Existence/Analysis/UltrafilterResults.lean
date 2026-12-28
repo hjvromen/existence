@@ -201,3 +201,20 @@ theorem positiveFilter_eq_principal {W ι : Type} {R : W → W → Prop} {E : ι
     intro hS
     apply positive_of_godlike_mem SA w g hg;
     aesop
+
+/-! ## Rigidity and Modal Collapse -/
+
+/-- **Rigidity is equivalent to modal collapse** (Benzmüller): suppose that there is an
+    ultrafilter of sets of individuals at each world, and that a property is positive at a
+    world iff the set of individuals that have it there belongs to the ultrafilter. Then
+    positivity is rigid (`A4`) iff there is modal collapse. From left to right, the proof
+    uses the constant property `fun _ => p`. -/
+theorem rigid_iff_collapse_of_ultrafilter {W ι : Type} {R : W → W → Prop}
+    {P : (ι → W → Prop) → W → Prop} (U : W → Ultrafilter ι)
+    (hP : ∀ φ w, P φ w ↔ {x | φ x w} ∈ U w) :
+    (∀ w φ, P φ w → ∀ v, R w v → P φ v) ↔
+      ∀ (p : W → Prop) w, p w → ∀ v, R w v → p v := by
+  refine ⟨fun A4 p w hw v hv => ?_, fun h w φ hφ v hv => h (P φ) w hφ v hv⟩
+  have h1 : P (fun _ => p) w := (hP _ w).mpr (Filter.univ_mem' fun _ => hw)
+  obtain ⟨_, hx⟩ := (U v).nonempty_of_mem ((hP _ v).mp (A4 w _ h1 v hv))
+  exact hx

@@ -34,6 +34,8 @@ This file does the same for the other systems of the comparison.
   `henkin_tier_two_not_descartes`).
 * `A1`, `A2`, `A3` and `A5` are independent in Henkin semantics too, because a standard
   model is a Henkin model. For `A4`, see `henkin_A4_independent`.
+* `henkin_A4_of_worldNaming`: `A4` is redundant in Henkin models that contain a
+  world-naming proposition for every world.
 -/
 
 open Modal FrameClassification Separations
@@ -932,5 +934,68 @@ theorem henkin_A5_independent :
     fun w φ _ => A1 w φ, fun w φ ψ _ _ => A2 w φ ψ, ?_, fun w φ _ => A4 w φ, ?_⟩
   · rw [hGodlike_full]; exact A3
   · rw [hNecExistence_full]; exact fun h => hn (h w)
+
+/-! ## World-naming propositions
+
+A Henkin model may contain, for every world, the proposition that is true at this world
+only. Then `A4` is redundant, as in standard semantics. So the independence of `A4` in
+`henkin_A4_independent` depends on the absence of such propositions. -/
+
+section WorldNaming
+
+variable {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
+  {P : (ι → W → Prop) → W → Prop} {D : Domains W ι}
+
+/-- If the proposition that names `u` is admitted, an individual that has necessary
+    existence at `u` is at a world that has access to no other world. -/
+theorem hNecExistence_isolates (hC : Comprehensive R E P D) {u : W}
+    (hu : D .prop fun s => s = u) {x : ι} (hx : HNecExistence R E D x u) :
+    ∀ t, R u t → t = u := by
+  -- the essence says of `y` that it has every property that `x` has at `u`
+  have hD : D .property (fun y t => ∀ ψ, D .property ψ → (t = u → ψ x t) →
+      (∀ s, R t s → s = u → ψ x s) → ψ y t) := by
+    have h := hC.term (Γ := [.prop, .indiv]) (a := .property)
+      (.lam (.all (a := .property) (.imp
+        (.imp (.var (.s (.s .z))) (.app (.var .z) (.var (.s (.s (.s .z))))))
+        (.imp (.box (.imp (.var (.s (.s .z))) (.app (.var .z) (.var (.s (.s (.s .z)))))))
+          (.app (.var .z) (.var (.s .z)))))))
+      ((env₁ (a := .indiv) x).cons (a := .prop) fun s => s = u)
+      (cons_mem hu (env₁_mem (hC.indiv x)))
+    exact h
+  have key : ∀ {ψ : ι → W → Prop}, D .property ψ → ψ x u → ∀ {y t},
+      (∀ ψ, D .property ψ → (t = u → ψ x t) → (∀ s, R t s → s = u → ψ x s) → ψ y t) →
+      ψ y t := fun hψ h _ _ hy => hy _ hψ (fun ht => ht ▸ h) (fun _ _ hs => hs ▸ h)
+  intro t hut
+  obtain ⟨y, -, hy⟩ := hx _ hD
+    ⟨fun _ _ h _ => h rfl, fun ψ hψ h _ _ _ _ hy => key hψ h hy⟩ t hut
+  exact key (hC.const hu) rfl hy
+
+/-- **Redundancy of `A4` in Henkin models with world-naming propositions.** If the domains
+    contain, for every world, the proposition that is true at this world only, then on
+    symmetric frames `A2` and `A5` entail `A4`. With one half of `A1`, they entail that no
+    world has access to another world. For standard semantics, see `A4_from_A2_A5` and
+    `R_trivial_from_A1_half`. -/
+theorem henkin_A4_of_worldNaming (hC : Comprehensive R E P D)
+    (hN : ∀ u : W, D .prop fun s => s = u) (hsymm : ∀ w v, R w v → R v w)
+    (A2 : ∀ w φ ψ, D .property φ → D .property ψ → P φ w →
+      (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
+    (A5 : ∀ w, P (HNecExistence R E D) w) :
+    (∀ w φ, D .property φ → P φ w → ∀ v, R w v → P φ v) ∧
+      ((∀ w φ, D .property φ → P φ w → ¬ P (fun x v => ¬ φ x v) w) →
+        ∀ w v, R w v → v = w) := by
+  have all : ∀ {w v}, R w v → v ≠ w → ∀ φ, D .property φ → P φ w := by
+    intro w v hwv hne φ hφ
+    refine A2 w _ φ hC.necExistence hφ (A5 w) fun u hwu y _ hy => ?_
+    have hw : w = u := hNecExistence_isolates hC (hN u) hy w (hsymm w u hwu)
+    subst hw
+    exact absurd (hNecExistence_isolates hC (hN w) hy v hwv) hne
+  refine ⟨fun w φ hφ h v hwv => ?_, fun A1h w v hwv => ?_⟩
+  · by_cases hvw : v = w
+    · exact hvw ▸ h
+    · exact all (hsymm w v hwv) (Ne.symm hvw) φ hφ
+  · by_contra hne
+    exact A1h w _ hC.godlike (all hwv hne _ hC.godlike) (all hwv hne _ (hC.neg hC.godlike))
+
+end WorldNaming
 
 end HenkinSemantics

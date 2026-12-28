@@ -390,6 +390,24 @@ theorem fitting_modal_collapse_surjective {W ι : Type} {IF : IntensionalFrame W
   have ⟨p, hp⟩ := h_surj fun _ u => φ u
   fitting_collapse_of_constant FA φ ⟨p, fun x u => by rw [hp]⟩
 
+/-- The condition of `fitting_collapse_of_constant` is sufficient but not necessary. If
+    every world is accessible only from itself, there is always a collapse. The model has
+    two such worlds, and no intension corresponds to being at the first one. -/
+theorem fitting_collapse_without_constant :
+    ∃ (W ι : Type) (IF : IntensionalFrame W ι) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : IF.IP → W → Prop), FittingAxioms W ι IF R E P ∧
+      (∀ (φ : W → Prop) w, φ w → ∀ v, R w v → φ v) ∧
+      ∃ φ : W → Prop, ¬ ∃ p, ∀ x u, IF.ext p x u ↔ φ u := by
+  refine ⟨Bool, Unit, ⟨Bool, fun b _ _ => b = true, fun b => !b, by simp, true, true⟩,
+    fun w v => w = v, fun _ _ => True, fun b _ => b = true, ?_, ?_, fun w => w = true, ?_⟩
+  · constructor <;> simp [FittingGodlike, FittingNecExistence, FittingEssence]
+  · rintro φ w h v rfl
+    exact h
+  · rintro ⟨p, hp⟩
+    have h1 := hp () true
+    have h2 := hp () false
+    simp_all
+
 /-
 **Negative property (Intensional)**: Any intension with empty extension
     is not positive.
