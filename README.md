@@ -12,7 +12,7 @@ independence results, modal strength classification, constructive/classical boun
 analysis, ultrafilter connections, parody arguments, cross-variant comparison, and
 automated reasoning infrastructure.
 
-**19,714 lines of Lean 4 across 53 files. Zero `sorry` statements. Standard axioms only
+**19,783 lines of Lean 4 across 53 files. Zero `sorry` statements. Standard axioms only
 (`propext`, `Classical.choice`, `Quot.sound`).**
 
 ## Overview
@@ -90,11 +90,11 @@ via an equivalence relation on worlds.
 | `Existence/Variants/LeibnizQuodEns.lean` | 162 | Leibniz's 1676 note with its own two premises (all perfections can be in one subject; existence is a perfection): possible existence, partly empty model, frames of tier 0 |
 | `Existence/Variants/PlantingaVariant.lean` | 254 | Plantinga (1974): maximal greatness/excellence, T1–T2, uniqueness, consistency |
 | `Existence/Analysis/OppyParody.lean` | 255 | Oppy's parody arguments: dual positivity, anti-God-like, Pruss resistance |
-| `Existence/Analysis/ModalStrength.lean` | 486 | Modal strength analysis: K/S4/S5 requirements, countermodels |
+| `Existence/Analysis/ModalStrength.lean` | 510 | Modal strength analysis: K/S4/S5 requirements, countermodels |
 | `Existence/Infrastructure/FirstOrderModalLogic.lean` | 489 | First-order modal logic, HOML necessity proof, A3 independence |
 | `Existence/Analysis/ConstructiveAnalysis.lean` | 586 | Constructive re-proofs and classical/constructive boundary; T1, T2, T3 and modal collapse have no constructive proof |
 | `Existence/Analysis/BenzmullerScottAnalysis.lean` | 493 | Benzmüller–Scott paper analysis: axiom correspondence, flattening |
-| `Existence/Analysis/IndependenceResults.lean` | 630 | Independence of A1, A2, A5; A4 from S5+A1+A2+A5; A4 independent in S4; without A3 no ultrafilter; Anderson A1 strictly weaker; in Anderson's own system A4 redundant and A5 independent; A2, A3, A4 and A5 each equivalent to T3, given the other axioms; Scott's axioms equivalent to A1, A4 and T3 |
+| `Existence/Analysis/IndependenceResults.lean` | 670 | Independence of A1, A2, A5; A4 from A2+A5 on symmetric frames; modal collapse from A2+A5 and half of A1; A4 independent in S4; without A3 no ultrafilter; Anderson A1 strictly weaker; in Anderson's own system A4 redundant and A5 independent; A2, A3, A4 and A5 each equivalent to T3, given the other axioms; Scott's axioms equivalent to A1, A4 and T3 |
 | `Existence/Analysis/UltrafilterResults.lean` | 203 | Connection to Mathlib's `Filter` and `Ultrafilter` types |
 | `Existence/Analysis/AdditionalResults.lean` | 111 | Ultrafilter properties, No Evil theorem, double negation |
 | `Existence/Infrastructure/ModalProver.lean` | 491 | `modal_prover` tactic; bounded S5 model search (frames of size 1–3, no adequacy lemma) |
@@ -112,7 +112,7 @@ via an equivalence relation on worlds.
 | `Existence/Analysis/ModalProverBenchmark.lean` | 306 | Quantitative benchmark of `modal_prover` (36 goals) |
 | `Existence/Analysis/AdditionalObjections.lean` | 538 | Gaunilo's Lost Island parody; Kant's existence objection; Rowe's modal objection |
 | `Existence/Analysis/CategoryTheoreticPerspective.lean` | 261 | Boolean algebra homomorphism; representability; Galois connection; Stone duality |
-| `Existence/Analysis/FittingIntensionalLogic.lean` | 554 | Intensional system after Fitting (abstract intensions with an extension map): T1–T3, no general modal collapse, extensional adequacy |
+| `Existence/Analysis/FittingIntensionalLogic.lean` | 553 | Intensional system after Fitting (abstract intensions with an extension map): T1–T3, no general modal collapse, extensional adequacy |
 | `Existence/Variants/DescartesMaydole.lean` | 241 | Maydole's reconstruction of Descartes's argument (2009, pp. 566–567): D1–D4 with containment in a concept and `Ex ⊃ □Ex`; DC, necessary being, consistency, no modal collapse; frames are those of tier 2 (`descartesMaydole_iff_tier_two`) |
 | `Existence/Variants/FittingExtensional.lean` | 305 | Fitting (2002, ch. 11, §9): his own extensional variant; T1–T3, uniqueness, consistency, no modal collapse; frames are those of tier 2 (`fittingExt_iff_tier_two`) |
 | `Existence/Analysis/FrameExclusions.lean` | 173 | Frames of the systems left out of the classification theorem (Pruss 2009 and 2012, one-sided Anderson) |
@@ -130,9 +130,9 @@ via an equivalence relation on worlds.
 | `Existence/Analysis/ShallowSafety.lean` | 176 | The world-indexed embedding meets the collapse condition harmlessly; one- and two-world models of Scott's axioms |
 | `Existence/Main.lean` | 27 | Top-level import aggregator |
 | `AxiomAuditShallowSafety.lean` | 30 | Axiom audit for `ShallowSafety.lean` |
-| `AxiomAudit.lean` | 994 | Runs `#print axioms` over every key declaration; certifies the trust basis and locates the classical boundary per theorem |
+| `AxiomAudit.lean` | 1001 | Runs `#print axioms` over every key declaration; certifies the trust basis and locates the classical boundary per theorem |
 | `Existence.lean` | 70 | Top-level library root aggregating all modules |
-| **Total** | **19714** | **53 files** |
+| **Total** | **19783** | **53 files** |
 
 ## Catalogue of Formally Verified Results
 
@@ -366,6 +366,8 @@ via an equivalence relation on worlds.
 - T1, T2, NegBot, PosTop, Coro hold in **logic K** (no frame conditions)
 - Pruss L1, L2 hold in **K**; L5 holds in **S4**
 - **scott_T3_fails_without_symmetry**: T3 fails under S4 (countermodel)
+- **pruss_T1_in_KB4**: Pruss T1 needs only symmetry and transitivity
+- **prussNE_of_identity**: Every individual has necessary existence in Pruss's sense
 - **pruss_T1_fails_without_symmetry**: Pruss T1 fails under S4 (countermodel)
 
 ### First-Order Modal Logic (11 results)
@@ -593,6 +595,7 @@ stronger than Maydole's own argument.
 - **fitting_monotheism**: God-like entities share all intension-extensions
 - **fitting_intension_rigidity**: Intension-extensions of God-like entities are rigid across worlds
 - **fitting_no_general_modal_collapse**: Intensional framework does NOT entail general modal collapse
+- **fitting_collapse_of_constant**: A proposition for which there is a constant property is necessary wherever it is true
 - **fitting_modal_collapse_surjective**: Modal collapse recovers with surjective extension map
 - **fitting_NegBot**: Absurd intensions are not positive
 - **FittingAxioms_consistent**: Intensional axioms are satisfiable (axiom-free proof)
@@ -623,7 +626,7 @@ Section-by-section list of the declarations and files behind the claims of *Comp
   - *A frame with the condition supports the system* (Table 2): `scott_of_pointed`, `leibnizExt_of_pointed`, `maydole_of_pointed`, `plantinga_of_pointed`, `spinoza_of_pointed`, `anderson_of_pointed`, `fitting_of_pointed`, `descartesMaydole_of_frame`, `anselm_of_frame`, `malcolm_of_frame`, `hartshorne_of_frame`, `leibnizCore_of_frame`, `leibniz1676_of_frame`, `descartes_frame_scott`, `fittingExt_iff_tier_two`, `descartesMaydole_iff_tier_two`.
   - *Equivalent axioms within a tier*: `LeibnizExt_iff_Scott`, `anselm_iff_malcolm`, `hartshorne_iff_malcolm`, `scott_implies_descartes`, `descartes_not_implies_leibniz`.
 - **§4.3 Four models.** `pe_leibnizCore`, `pe_nothing_at_false`, `dd_anselm`, `dd_no_necessary_being`, `ct_plantinga`, `ct_not_constant`, `dr_plantinga`, `dr_maydole`, `dr_no_collapse`, `Separations.lean`.
-- **§4.4 The classification theorem** (Theorem 4.3). `frame_classification_fourteen`, `tierFrame_down`, `tier_separation`, `malcolm_not_frame_plantinga`; systems outside the theorem: `Goedel_inconsistent`, `pruss_frame_iff`, `prussN3_frame_iff`, `pruss_below_tierZero`, `maydole_iff_scott`, `oneSided_collapse`, `oneSided_frame_iff`, `FrameExclusions.lean`.
+- **§4.4 The classification theorem** (Theorem 4.3). `frame_classification_fourteen`, `tierFrame_down`, `tier_separation`, `malcolm_not_frame_plantinga`; systems outside the theorem: `Goedel_inconsistent`, `pruss_frame_iff`, `prussN3_frame_iff`, `pruss_below_tierZero`, `prussNE_of_identity`, `maydole_iff_scott`, `oneSided_collapse`, `oneSided_frame_iff`, `FrameExclusions.lean`.
 - **§4.5 Modal collapse in Descartes's system** (Theorem 4.4). `descartes_worlds_collapse`, `descartes_modal_collapse`.
 - **§4.6 Maydole's argument.** `mpa_possible`, `mpa_T3`, `mpa_unique`, `mpa_domain`, `mpa_no_modal_collapse`, `maydole_premises_without_barcan`, `mpaP_T3`, `mpaP_supported`, `MaydoleMPA.lean`.
 - **§4.7 The Gödel-style core for Leibniz and his 1676 premises.** `Leibniz_Compossibility`, `Leibniz_PossibleExistence`, `leibnizCore_frame_iff`, `leibnizCore_not_frame_anselm`, `leibniz1676_possible_existence`, `leibniz1676_partly_empty`, `leibniz1676_iff_tier_zero`, `LeibnizQuodEns.lean`.
@@ -641,14 +644,14 @@ Section-by-section list of the declarations and files behind the claims of *Comp
 The same list for the companion paper, *The Axioms of Scott's Ontological Argument: Independence, Classical Logic and Modal Collapse*. Section and theorem numbers refer to the manuscript of 28 December 2026. The declarations behind the numbered theorems are also listed in Appendix A of the paper.
 
 - **§2 Scott's system.** `ScottAxioms`, `T1`, `Coro`, `T2`, `T3`, `ModalCollapse`, `PosTop`, `NegBot`, `Monotheism`, `ScottAxioms_consistent`; `A3` as an impredicative axiom: `fo_godlike_strictly_weaker`, `A3_inexpressible_fo`, `A3_is_impredicative`, `FirstOrderModalLogic.lean`.
-- **§3.1 Standard semantics** (Theorem 3.1). `A1_independent`, `A2_independent`, `A3_independent`, `A5_independent`, `npUF_no_generator`, `no_ultrafilter_without_A3`, `R_trivial_from_A1_A2_A5`, `A4_from_A1_A2_A5`, `A4_independent_S4`, `A4_independent` (without `A5`), `IndependenceResults.lean`.
+- **§3.1 Standard semantics** (Theorem 3.1). `A1_independent`, `A2_independent`, `A3_independent`, `A5_independent`, `npUF_no_generator`, `no_ultrafilter_without_A3`, `necExistence_isolates`, `A4_from_A2_A5`, `R_trivial_from_A1_half`, `no_collapse_without_A1_half`, `A4_independent_S4`, `A4_independent` (without `A5`), `IndependenceResults.lean`.
 - **§3.2 Henkin semantics** (Definition 3.2, Theorem 3.3). `HTm`, `Comprehensive`, `supportDomains`, `supportDomains_comprehensive`, `no_essence`, `henkin_A4_independent`, `HenkinSemantics.lean`, `HenkinCountermodels.lean`.
-- **§3.3 Anderson's system** (Remark 3.4). `Anderson_A1_strictly_weaker`, `anderson1990_A4_redundant`, `anderson1990_A5_independent`, `R_trivial_from_A1_half`, `oneSided_collapse`, `Anderson_ModalCollapse_oneSided`.
-- **§3.4 Modal strength: K, S4, S5.** `scott_T1_in_K`, `scott_Coro_in_K`, `scott_T2_in_K`, `scott_T3_in_KB`, `scott_T3_in_K5`, `scott_T3_fails_without_symmetry`, `pruss_L1_in_K`, `pruss_L2_in_K`, `Pruss_T1`, `pruss_T1_fails_without_symmetry`, `ModalStrength.lean`.
+- **§3.3 Anderson's system** (Remark 3.4). `Anderson_A1_strictly_weaker`, `anderson1990_A4_redundant`, `anderson1990_A5_independent`, `R_trivial_from_A1_half`, `oneSided_collapse`.
+- **§3.4 Modal strength: K, S4, S5.** `scott_T1_in_K`, `scott_Coro_in_K`, `scott_T2_in_K`, `scott_T3_in_KB`, `scott_T3_in_K5`, `scott_T3_fails_without_symmetry`, `pruss_L1_in_K`, `pruss_L2_in_K`, `pruss_T1_in_KB4`, `pruss_T1_fails_without_symmetry`, `prussNE_of_identity`, `ModalStrength.lean`.
 - **§4.2 What can be proved constructively** (Theorem 4.1). `constructive_axiom_5`, `constructive_ScottAxioms_consistent`, `constructive_Goedel_inconsistent`, `constructive_PosTop`, `constructive_NegBot`, `constructive_T1_double_negation`, `anderson1990_T2`, `ConstructiveAnalysis.lean`.
 - **§4.3 What cannot be proved constructively** (Theorem 4.2). `ExcludedMiddle`, `scott_model_of_not_not_em`, `scott_model_T2`, `scott_model_collapse`, `T1_implies_em_stable`, `T2_implies_em_stable`, `T3_implies_em_stable`, `collapse_implies_em_stable`. The second part of the proof, that excluded middle does not follow from its double negation, has not been formalised.
 - **§5.1 Positive properties form an ultrafilter** (Theorem 5.1). `positiveUltrafilter`, `positive_ultrafilter_is_eval`, `positiveFilter_eq_principal`, `UltrafilterResults.lean`.
-- **§5.2 The intensional reconstruction** (Theorems 5.2 and 5.3). `fittingExt_no_modal_collapse`, `fitting_T3`, `fitting_no_general_modal_collapse`, `fitting_modal_collapse_surjective`, `FittingIntensionalLogic.lean`. Here `fitting_*` refers to the generalised intensional system, and `fittingExt_*` to Fitting's own system.
+- **§5.2 The intensional reconstruction** (Theorem 5.2 and Remark 5.3). `fittingExt_no_modal_collapse`, `fitting_T3`, `fitting_no_general_modal_collapse`, `fitting_collapse_of_constant`, `fitting_modal_collapse_surjective`, `FittingIntensionalLogic.lean`. Here `fitting_*` refers to the generalised intensional system, and `fittingExt_*` to Fitting's own system.
 - **§6 Begging the question** (Proposition 6.1). `A2_iff_T3`, `A3_iff_T3`, `A4_iff_T3`, `A5_iff_T3`, `A1_not_from_T3`, `A1_half_iff_T3`, `scott_iff_A1_A4_T3`, `henkinScott_iff_A1_A4_T3`, `henkin_A4_not_from_T3`, `henkin_T3_needs_A4`.
 
 Neither paper discusses Oppy's parody (`OppyParody.lean`), Gaunilo's island and Kant's objection (`AdditionalObjections.lean`), the category-theoretic perspective (`CategoryTheoreticPerspective.lean`) or the cosmological arguments (`ModalCosmologicalArguments.lean`).

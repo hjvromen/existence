@@ -366,30 +366,29 @@ theorem fitting_no_general_modal_collapse :
       unfold FittingEssence; simp +decide ;
   · exact ⟨ fun w => w = 0, 0, rfl, 1, trivial, by decide ⟩
 
-/-
-**Modal collapse with surjectivity**: When the extension map is surjective
-    (every extensional property has a corresponding intension), full modal
-    collapse is recovered. This shows that the avoidance of modal collapse
-    in the intensional framework is precisely due to the gap between intensions
-    and extensions.
--/
+/-- **Collapse for a proposition with a constant property**: if some intension holds of an
+    individual at a world exactly when the proposition `φ` is true at that world, then `φ`
+    is necessary wherever it is true. The proof is Sobel's. -/
+theorem fitting_collapse_of_constant {W ι : Type} {IF : IntensionalFrame W ι}
+    {R : W → W → Prop} {E : ι → W → Prop} {P : IF.IP → W → Prop}
+    (FA : FittingAxioms W ι IF R E P) (φ : W → Prop)
+    (hφ : ∃ p, ∀ x u, IF.ext p x u ↔ φ u) :
+    ∀ w, φ w → ∀ v, R w v → φ v := by
+  intro w hw v hv
+  obtain ⟨p, hp⟩ := hφ
+  obtain ⟨x, -, hx⟩ := fitting_T3 FA w w (FA.R_refl w)
+  obtain ⟨y, hy, hyG⟩ := fitting_T3 FA w v hv
+  exact (hp y v).mp (fitting_intension_rigidity FA x w hx p ((hp x w).mpr hw) v hv y hy hyG)
+
+/-- **Modal collapse with surjectivity**: if every function from individuals and worlds to
+    truth values is the extension of an intension, there is modal collapse. -/
 theorem fitting_modal_collapse_surjective {W ι : Type} {IF : IntensionalFrame W ι}
     {R : W → W → Prop} {E : ι → W → Prop} {P : IF.IP → W → Prop}
     (FA : FittingAxioms W ι IF R E P)
     (h_surj : Function.Surjective IF.ext) :
-    ∀ (φ : W → Prop) (w : W), φ w → ∀ v, R w v → φ v := by
-  intros φ w hw v hv
-  obtain ⟨p, hp⟩ := h_surj (fun _ u => φ u);
-  obtain ⟨x, hx⟩ : ∃ x, E x w ∧ FittingGodlike IF P x w := by
-    have := FA.A3 w;
-    have := fitting_T1 FA w IF.godlike_intension this;
-    obtain ⟨ v, hv₁, x, hx₁, hx₂ ⟩ := this;
-    have := FA.R_symm w v hv₁;
-    have := fitting_T3 FA v w this;
-    exact this;
-  obtain ⟨y, hy⟩ : ∃ y, E y v ∧ FittingGodlike IF P y v := by
-    exact fitting_T3 FA w v hv;
-  have := fitting_intension_rigidity FA x w hx.2 p ( by aesop ) v hv y hy.1 hy.2; aesop;
+    ∀ (φ : W → Prop) (w : W), φ w → ∀ v, R w v → φ v := fun φ =>
+  have ⟨p, hp⟩ := h_surj fun _ u => φ u
+  fitting_collapse_of_constant FA φ ⟨p, fun x u => by rw [hp]⟩
 
 /-
 **Negative property (Intensional)**: Any intension with empty extension

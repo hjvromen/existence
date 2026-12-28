@@ -422,6 +422,7 @@ that would indicate a soundness issue.
 #print axioms fitting_monotheism
 #print axioms fitting_intension_rigidity
 #print axioms fitting_no_general_modal_collapse
+#print axioms fitting_collapse_of_constant
 #print axioms fitting_modal_collapse_surjective
 #print axioms fitting_NegBot
 #print axioms FittingAxioms_consistent
@@ -533,6 +534,9 @@ that would indicate a soundness issue.
 #print axioms A5_independent
 #print axioms R_trivial_from_A1_A2_A5
 #print axioms A4_from_A1_A2_A5
+#print axioms A4_from_A2_A5
+#print axioms R_trivial_from_A1_half
+#print axioms no_collapse_without_A1_half
 #print axioms A4_independent_S4
 #print axioms no_ultrafilter_without_A3
 #print axioms FrameClassification.oneSided_collapse
@@ -631,6 +635,8 @@ that would indicate a soundness issue.
 #print axioms scott_PosTop_in_K
 #print axioms pruss_L1_in_K
 #print axioms pruss_L2_in_K
+#print axioms pruss_T1_in_KB4
+#print axioms prussNE_of_identity
 #print axioms pruss_L5_in_S4
 #print axioms scott_T3_fails_without_symmetry
 #print axioms pruss_T1_fails_without_symmetry

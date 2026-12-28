@@ -298,6 +298,30 @@ theorem pruss_L2_in_K {W ι : Type} {R : W → W → Prop}
     F2 w A _ hPA (fun v hv y hy => absurd hy (hc v hv y))
   exact F1 w A hPA h_neg
 
+/-- **Pruss T1 in KB4**: for every strongly positive property there is a necessary being
+    that has it essentially. Symmetry and transitivity of `R` suffice: by L2 and N1 every
+    world has access to some world, and then symmetry and transitivity give reflexivity. -/
+theorem pruss_T1_in_KB4 {W ι : Type} {R : W → W → Prop}
+    {P : (ι → W → Prop) → W → Prop}
+    (R_symm : ∀ w v : W, R w v → R v w) (R_trans : ∀ w v u : W, R w v → R v u → R w u)
+    (F1 : ∀ w : W, ∀ φ : ι → W → Prop, P φ w → ¬ P (fun x v => ¬ φ x v) w)
+    (F2 : ∀ w : W, ∀ φ ψ : ι → W → Prop,
+      P φ w → (∀ v, R w v → ∀ y, φ y v → ψ y v) → P ψ w)
+    (N1 : ∀ w : W, P (PrussNE R) w) :
+    ∀ (A : ι → W → Prop) (w : W),
+    StronglyPositive R P A w → ∃ x, PrussNE R x w ∧ EssHas R A x w := by
+  have R_refl : ∀ w, R w w := fun w =>
+    have ⟨v, hv, _⟩ := pruss_L2_in_K F1 F2 w _ (N1 w)
+    R_trans w v w hv (R_symm w v hv)
+  exact Pruss_T1 ⟨R_refl, R_symm, R_trans, F1, F2, N1⟩
+
+/-- In standard semantics every individual has necessary existence in the sense of Pruss's
+    Definition D1, because of the property of being identical to it. The quantifiers range
+    over all individuals. No frame condition is needed. -/
+theorem prussNE_of_identity {W ι : Type} (R : W → W → Prop) (x : ι) (w : W) :
+    PrussNE R x w :=
+  ⟨fun y _ => y = x, fun _ _ => rfl, fun _ _ => ⟨x, rfl⟩, fun _ _ _ h => h⟩
+
 /-
 **Pruss L5 in S4**: If A is strongly positive, so is EA (essentially having A).
 
@@ -482,6 +506,6 @@ requirements:
 | Pruss L5 | S4 | F2 | Transitivity |
 | EssHas→EssEssHas | S4 | — | Transitivity |
 | **Scott T3** | **KB or K5** | A1–A5 | **Symmetry, or Euclidean** |
-| **Pruss T1** | **S5** | F1, F2, N1 | **Symmetry + Transitivity** |
-| Modal Collapse | S5 | A1–A5 | Symmetry + Transitivity |
+| **Pruss T1** | **KB4** | F1, F2, N1 | **Symmetry + Transitivity** |
+| Modal Collapse | KB | A1, A2, A5 (`R_trivial_from_A1_half`) | Symmetry |
 -/

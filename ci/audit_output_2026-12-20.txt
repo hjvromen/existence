@@ -279,6 +279,7 @@
 'fitting_monotheism' depends on axioms: [propext, Classical.choice, Quot.sound]
 'fitting_intension_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'fitting_no_general_modal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fitting_collapse_of_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'fitting_modal_collapse_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'fitting_NegBot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FittingAxioms_consistent' depends on axioms: [propext]
@@ -360,6 +361,9 @@
 'A5_independent' does not depend on any axioms
 'R_trivial_from_A1_A2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A4_from_A1_A2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A4_from_A2_A5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R_trivial_from_A1_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_collapse_without_A1_half' does not depend on any axioms
 'A4_independent_S4' depends on axioms: [propext]
 'no_ultrafilter_without_A3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FrameClassification.oneSided_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -438,6 +442,8 @@
 'scott_PosTop_in_K' does not depend on any axioms
 'pruss_L1_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
 'pruss_L2_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pruss_T1_in_KB4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prussNE_of_identity' does not depend on any axioms
 'pruss_L5_in_S4' does not depend on any axioms
 'scott_T3_fails_without_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'pruss_T1_fails_without_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -351,6 +351,56 @@ theorem A4_from_A1_A2_A5 {W ι : Type} {R : W → W → Prop} {E : ι → W → 
   rw [R_trivial_from_A1_A2_A5 R_symm R_trans A1 A2 A5 w v hwv]
   exact h
 
+/-- An individual that has necessary existence at `u` is at a world that has access to no
+    other world. This holds on every frame, but only in standard semantics. -/
+theorem necExistence_isolates {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
+    {x : ι} {u : W} (hx : NecExistence R E x u) : ∀ t, R u t → t = u := by
+  intro t hut
+  obtain ⟨y, -, hy⟩ := hx (fun y t => ∀ ψ : ι → W → Prop, ψ x u → ψ y t)
+    ⟨fun _ h => h, fun ψ hψ _ _ _ _ hy => hy ψ hψ⟩ t hut
+  exact hy (fun _ s => s = u) rfl
+
+/-- By `A2` and `A5`, every property is positive at a world that has access to another
+    world, if accessibility is symmetric. -/
+theorem all_positive_from_A2_A5 {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
+    {P : (ι → W → Prop) → W → Prop} (R_symm : ∀ w v, R w v → R v w)
+    (A2 : ∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
+    (A5 : ∀ w, P (NecExistence R E) w) {w v : W} (hwv : R w v) (hne : v ≠ w) :
+    ∀ φ, P φ w := by
+  refine fun φ => A2 w _ φ (A5 w) fun u hwu y _ hy => ?_
+  have hw : w = u := necExistence_isolates hy w (R_symm w u hwu)
+  subst hw
+  exact absurd (necExistence_isolates hy v hwv) hne
+
+/-- **`A2` and `A5` alone give `A4`** on every symmetric frame, in standard semantics. -/
+theorem A4_from_A2_A5 {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
+    {P : (ι → W → Prop) → W → Prop} (R_symm : ∀ w v, R w v → R v w)
+    (A2 : ∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
+    (A5 : ∀ w, P (NecExistence R E) w) :
+    ∀ w φ, P φ w → ∀ v, R w v → P φ v := by
+  intro w φ h v hwv
+  by_cases hvw : v = w
+  · exact hvw ▸ h
+  · exact all_positive_from_A2_A5 R_symm A2 A5 (R_symm w v hwv) (Ne.symm hvw) φ
+
+/-- `A2` to `A5` do not entail modal collapse, even in S5: let every property be positive.
+    So the half of `A1` that is used in `R_trivial_from_A1_half` is needed. The other half
+    of `A1` holds in this model. -/
+theorem no_collapse_without_A1_half :
+    ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop),
+    (∀ w, R w w) ∧ (∀ w v, R w v → R v w) ∧ (∀ w v u, R w v → R v u → R w u) ∧
+    (∀ w φ, ¬ P φ w → P (fun x v => ¬ φ x v) w) ∧
+    (∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w) ∧
+    (∀ w, P (Godlike P) w) ∧
+    (∀ w φ, P φ w → ∀ v, R w v → P φ v) ∧
+    (∀ w, P (NecExistence R E) w) ∧
+    ¬ ∀ (p : W → Prop) w v, R w v → p w → p v :=
+  ⟨Bool, Unit, fun _ _ => True, fun _ _ => True, fun _ _ => True,
+    fun _ => trivial, fun _ _ _ => trivial, fun _ _ _ _ _ => trivial, fun _ _ _ => trivial,
+    fun _ _ _ _ _ => trivial, fun _ => trivial, fun _ _ _ _ _ => trivial, fun _ => trivial,
+    fun h => Bool.false_ne_true (h (fun w => w = true) true false trivial rfl)⟩
+
 /-! ## Without Symmetry, A4 is Independent
 
 The derivation of A4 above uses the symmetry of accessibility. On frames that are
@@ -575,20 +625,10 @@ theorem R_trivial_from_A1_half (hsymm : ∀ w v, R w v → R v w)
     (A1h : ∀ w φ, P φ w → ¬ P (fun x v => ¬ φ x v) w)
     (A2 : ∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
     (A5 : ∀ w, P (NecExistence R E) w) : ∀ w v, R w v → v = w := by
-  have isolates : ∀ (x : ι) (u : W), NecExistence R E x u → ∀ t, R u t → t = u := by
-    intro x u hx t hut
-    obtain ⟨y, -, hy⟩ := hx (fun y t => ∀ ψ : ι → W → Prop, ψ x u → ψ y t)
-      ⟨fun _ h => h, fun ψ hψ _ _ _ _ hy => hy ψ hψ⟩ t hut
-    exact hy (fun _ s => s = u) rfl
   intro w v hwv
-  have : ∃ u, R w u ∧ ∃ x, NecExistence R E x u := by
-    by_contra hn
-    push_neg at hn
-    exact A1h w _ (A5 w) (A2 w _ _ (A5 w) fun u hu y _ hy => (hn u hu y hy).elim)
-  obtain ⟨u, hwu, x, hx⟩ := this
-  have hw : w = u := isolates x u hx w (hsymm _ _ hwu)
-  subst hw
-  exact isolates x w hx v hwv
+  by_contra hne
+  have h := all_positive_from_A2_A5 hsymm A2 A5 hwv hne
+  exact A1h w _ (h (fun _ _ => True)) (h _)
 
 /-- Given the other axioms, one half of `A1` is equivalent to `T3`: that a property and its
     negation are not both positive. -/
