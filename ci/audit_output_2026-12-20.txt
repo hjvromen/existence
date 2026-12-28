@@ -407,6 +407,13 @@
 'T3_implies_em_stable' does not depend on any axioms
 'possible_existence_implies_em_stable' does not depend on any axioms
 'collapse_implies_em_stable' depends on axioms: [propext]
+'A1Disjunctive_implies_A1' does not depend on any axioms
+'constructive_T2_of_A1Disjunctive' does not depend on any axioms
+'constructive_T1_dual_possibility' does not depend on any axioms
+'A1Disjunctive_of_weak_em' does not depend on any axioms
+'T1_disjunctive_implies_em' does not depend on any axioms
+'T3_disjunctive_implies_em' does not depend on any axioms
+'collapse_disjunctive_implies_em' depends on axioms: [propext]
 'constructive_Scott_implies_Anderson_A1' does not depend on any axioms
 'constructive_axiom_4' does not depend on any axioms
 'constructive_axiom_5' does not depend on any axioms

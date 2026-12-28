@@ -590,6 +590,13 @@ that would indicate a soundness issue.
 #print axioms T3_implies_em_stable
 #print axioms possible_existence_implies_em_stable
 #print axioms collapse_implies_em_stable
+#print axioms A1Disjunctive_implies_A1
+#print axioms constructive_T2_of_A1Disjunctive
+#print axioms constructive_T1_dual_possibility
+#print axioms A1Disjunctive_of_weak_em
+#print axioms T1_disjunctive_implies_em
+#print axioms T3_disjunctive_implies_em
+#print axioms collapse_disjunctive_implies_em
 #print axioms constructive_Scott_implies_Anderson_A1
 #print axioms constructive_axiom_4
 #print axioms constructive_axiom_5

@@ -597,3 +597,88 @@ theorem collapse_implies_em_stable
 #print axioms T2_implies_em_stable
 #print axioms collapse_implies_em_stable
 -- Expected: propext only, no Classical.choice
+
+/-! ## Section 11: Other Formulations of A1 and of Possibility
+
+Formulas that are equivalent classically need not be equivalent constructively. If A1 is
+written as a disjunction, T2 has a constructive proof, but T1, T3 and modal collapse
+still have none. If possibility is defined as `¬□¬`, T1 has a constructive proof.
+
+That excluded middle does not follow from weak excluded middle together with
+`¬¬ExcludedMiddle` is shown by the same Kripke model with two stages as in Section 10.
+That part is not formalised here. -/
+
+/-- A1 as an exclusive disjunction: a property or its negation is positive, but not
+    both. -/
+def A1Disjunctive {W ι : Type} (P : (ι → W → Prop) → W → Prop) : Prop :=
+  ∀ (w : W) (φ : ι → W → Prop),
+    (P φ w ∨ P (fun x v => ¬ φ x v) w) ∧ ¬ (P φ w ∧ P (fun x v => ¬ φ x v) w)
+
+/-- The disjunctive form of A1 implies Scott's equivalence. So adding `A1Disjunctive` to
+    Scott's axioms is the same as replacing A1 by it. -/
+theorem A1Disjunctive_implies_A1 {W ι : Type} {P : (ι → W → Prop) → W → Prop}
+    (h : A1Disjunctive P) (w : W) (φ : ι → W → Prop) :
+    ¬ P φ w ↔ P (fun x v => ¬ φ x v) w :=
+  ⟨fun hn => (h w φ).1.elim (fun hp => absurd hp hn) id, fun hn hp => (h w φ).2 ⟨hp, hn⟩⟩
+
+/-- With the disjunctive form of A1, T2 has a constructive proof. -/
+theorem constructive_T2_of_A1Disjunctive {W ι : Type} {R : W → W → Prop}
+    {E : ι → W → Prop} {P : (ι → W → Prop) → W → Prop}
+    (SA : ScottAxioms W ι R E P) (hA1 : A1Disjunctive P) (w : W) (x : ι)
+    (hG : Godlike P x w) : Essence R E (Godlike P) x w :=
+  ⟨hG, fun ψ hψ v hv _ _ hGy => (hA1 w ψ).1.elim
+    (fun hP => hGy ψ (SA.A4 w ψ hP v hv)) (fun hN => absurd hψ (hG _ hN))⟩
+
+/-- If possibility is defined as `¬□¬`, T1 has a constructive proof. -/
+theorem constructive_T1_dual_possibility {W ι : Type} {R : W → W → Prop}
+    {E : ι → W → Prop} {P : (ι → W → Prop) → W → Prop}
+    (SA : ScottAxioms W ι R E P) (w : W) (φ : ι → W → Prop) (hP : P φ w) :
+    ¬ ∀ v, R w v → ¬ ∃ x, E x v ∧ φ x v := fun h =>
+  constructive_T1_double_negation SA w φ hP fun ⟨v, hv, hx⟩ => h v hv hx
+
+/-- Weak excluded middle, as a proposition. -/
+def WeakExcludedMiddle : Prop := ∀ p : Prop, ¬ p ∨ ¬¬ p
+
+/-- If `P φ w` says that it is impossible that a given individual lacks `φ`, the
+    disjunctive form of A1 follows from weak excluded middle. -/
+theorem A1Disjunctive_of_weak_em (hW : WeakExcludedMiddle) {W ι : Type} (a : ι) :
+    A1Disjunctive (fun (φ : ι → W → Prop) w => ¬¬ φ a w) := fun w φ =>
+  ⟨(hW (φ a w)).elim (fun hn => Or.inr fun hnn => hnn hn) Or.inl, fun h => h.2 h.1⟩
+
+/-- If T1 follows from Scott's axioms with the disjunctive form of A1, then excluded
+    middle follows from weak excluded middle and its own double negation. -/
+theorem T1_disjunctive_implies_em
+    (hT1 : ∀ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop), ScottAxioms W ι R E P → A1Disjunctive P →
+      ∀ w φ, P φ w → ∃ v, R w v ∧ ∃ x, E x v ∧ φ x v) :
+    WeakExcludedMiddle → ¬¬ ExcludedMiddle → ExcludedMiddle := fun hW h =>
+  let ⟨_, _, _, hl, _⟩ := hT1 _ _ _ _ _ (scott_model_of_not_not_em h)
+    (A1Disjunctive_of_weak_em hW ()) () (fun _ _ => True) (fun hn => hn trivial)
+  hl
+
+/-- The same for T3. -/
+theorem T3_disjunctive_implies_em
+    (hT3 : ∀ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop), ScottAxioms W ι R E P → A1Disjunctive P →
+      ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v) :
+    WeakExcludedMiddle → ¬¬ ExcludedMiddle → ExcludedMiddle := fun hW h =>
+  let ⟨_, hl, _⟩ := hT3 _ _ _ _ _ (scott_model_of_not_not_em h)
+    (A1Disjunctive_of_weak_em hW ()) () () trivial
+  hl
+
+/-- The same for modal collapse. -/
+theorem collapse_disjunctive_implies_em
+    (hMC : ∀ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop), ScottAxioms W ι R E P → A1Disjunctive P →
+      ∀ (p : W → Prop) w v, R w v → p w → p v) :
+    WeakExcludedMiddle → ¬¬ ExcludedMiddle → ExcludedMiddle := fun hW h =>
+  have he := hMC _ _ _ _ _ (scott_model_collapse h) (A1Disjunctive_of_weak_em hW ())
+    (fun v => v = .top) .top .em trivial rfl
+  (congrArg Subtype.val he : ExcludedMiddle = True).mpr trivial
+
+#print axioms constructive_T2_of_A1Disjunctive
+#print axioms constructive_T1_dual_possibility
+#print axioms T1_disjunctive_implies_em
+#print axioms T3_disjunctive_implies_em
+#print axioms collapse_disjunctive_implies_em
+-- Expected: at most propext, no Classical.choice
