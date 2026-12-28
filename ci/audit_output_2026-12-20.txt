@@ -399,7 +399,9 @@
 'constructive_Pruss_L5' does not depend on any axioms
 'scott_model_of_not_not_em' does not depend on any axioms
 'T1_implies_em_stable' does not depend on any axioms
+'T2_implies_em_stable' depends on axioms: [propext]
 'T3_implies_em_stable' does not depend on any axioms
+'collapse_implies_em_stable' depends on axioms: [propext]
 'constructive_Scott_implies_Anderson_A1' does not depend on any axioms
 'constructive_axiom_4' does not depend on any axioms
 'constructive_axiom_5' does not depend on any axioms
@@ -431,6 +433,7 @@
 'scott_T2_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
 'scott_Coro_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
 'scott_T3_in_KB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_T3_in_K5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'scott_NegBot_in_K' depends on axioms: [propext, Quot.sound]
 'scott_PosTop_in_K' does not depend on any axioms
 'pruss_L1_in_K' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -626,8 +629,11 @@
 'A5_from_A1_A4_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A2_iff_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A3_iff_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A4_iff_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A5_iff_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A1_not_from_T3' depends on axioms: [propext, Quot.sound]
+'A1_half_iff_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'scott_iff_A1_A4_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DefinableTranslations.act_app' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DefinableTranslations.Env.act_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DefinableTranslations.eval_act' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -677,6 +683,9 @@
 'HenkinSemantics.BitModel.firstBit_mem' depends on axioms: [Quot.sound]
 'HenkinSemantics.BitModel.hasIt_comprehensive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HenkinSemantics.henkin_A4_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkin_A4_not_from_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkin_T3_needs_A4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinScott_iff_A1_A4_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HenkinSemantics.BitModel.setFirst_of' depends on axioms: [propext, Quot.sound]
 'HenkinSemantics.BitModel.flip_setFirst' depends on axioms: [propext, Quot.sound]
 'HenkinSemantics.BitModel.sometimes_act' depends on axioms: [Quot.sound]
@@ -686,3 +695,66 @@
 'HenkinSemantics.henkinDescartes_full_iff' depends on axioms: [propext, Quot.sound]
 'HenkinSemantics.henkin_descartes_not_tier_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HenkinSemantics.henkin_descartes_conclusion_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.cons_mem' does not depend on any axioms
+'HenkinSemantics.Comprehensive.and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Comprehensive.eqTo' does not depend on any axioms
+'HenkinSemantics.Comprehensive.necExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinLeibnizExt_iff_scott' does not depend on any axioms
+'HenkinSemantics.hGodlike_full' depends on axioms: [propext, Quot.sound]
+'HenkinSemantics.henkinLeibniz_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinLeibniz_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinLeibniz1676_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinLeibnizExt_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinSpinoza_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Comprehensive.gStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Comprehensive.neStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinAnderson_forward' does not depend on any axioms
+'HenkinSemantics.henkinAnderson_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinAnderson_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Comprehensive.necIfAtAll' does not depend on any axioms
+'HenkinSemantics.henkinDescartesMaydole_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Comprehensive.supreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinMaydole_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Extensional.fnil_mem' does not depend on any axioms
+'HenkinSemantics.Extensional.fcons_mem' does not depend on any axioms
+'HenkinSemantics.Extensional.FComprehensive.compl' does not depend on any axioms
+'HenkinSemantics.Extensional.FComprehensive.singleton' does not depend on any axioms
+'HenkinSemantics.Extensional.FComprehensive.positive' does not depend on any axioms
+'HenkinSemantics.Extensional.FComprehensive.godlike' does not depend on any axioms
+'HenkinSemantics.Extensional.FComprehensive.necExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Extensional.henkinFitting_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Extensional.henkinFitting_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Extensional.henkinFitting_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinFrame_iff_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkin_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinDescartes_of_tier_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinDescartes_tier_zero' does not depend on any axioms
+'HenkinSemantics.contingent_not_henkinDescartes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkin_tier_two_not_descartes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Comprehensive.prop_and' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.Comprehensive.prop_not' does not depend on any axioms
+'HenkinSemantics.Comprehensive.prop_app' does not depend on any axioms
+'HenkinSemantics.exists_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.exists_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.descartesFrame_of_henkinDescartes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.act_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.act_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.act_inv_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.act_act_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.InLevel.mono' depends on axioms: [Quot.sound]
+'HenkinSemantics.PermModel.InLevel.inv' depends on axioms: [Quot.sound]
+'HenkinSemantics.PermModel.InLevel.conj' depends on axioms: [Quot.sound]
+'HenkinSemantics.PermModel.levelDomains_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.actEnv_cons' depends on axioms: [Quot.sound]
+'HenkinSemantics.PermModel.eval_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.env_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.levelDomains_comprehensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.property_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.PermModel.exists_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.SameDomain.symm' does not depend on any axioms
+'HenkinSemantics.SameDomain.trans' does not depend on any axioms
+'HenkinSemantics.ConstantAt.move' does not depend on any axioms
+'HenkinSemantics.henkinDescartes_of_descartesFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinDescartes_iff_descartesFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinDescartes_iff_descartesFrame_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinDescartes_iff_tier_three' depends on axioms: [propext, Classical.choice, Quot.sound]

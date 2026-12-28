@@ -466,10 +466,11 @@ theorem anderson1990_A5_independent :
 
 Rushby (2018) proposes that a premise begs the question if it is equivalent to the
 conclusion, given the other premises. We apply this criterion to Scott's axioms, with
-`T3` as the conclusion. Given the other four axioms, `A2`, `A3` and `A5` are each
-equivalent to `T3`. `A1` is not: in the model that shows its independence, `T3` holds.
-(`A4` follows from `A1`, `A2` and `A5` in standard semantics, so the question does not
-arise for it.) -/
+`T3` as the conclusion. In S5 with standard semantics, `A2`, `A3`, `A4` and `A5` are each
+equivalent to `T3`, given the other four axioms. For `A4` this is trivial: `A4` and `T3`
+both follow from the other four axioms. In Henkin semantics it is not true for `A4`, see
+`henkin_A4_not_from_T3`. `A1` is not equivalent to `T3`: in the model that shows its
+independence, `T3` holds. One half of it is, see `A1_half_iff_T3`. -/
 
 section QuestionBegging
 
@@ -544,6 +545,68 @@ theorem A5_iff_T3 (hrefl : ∀ w, R w w) (hsymm : ∀ w v, R w v → R v w)
     (∀ w, P (NecExistence R E) w) ↔ ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v :=
   ⟨fun A5 => T3 ⟨hrefl, hsymm, htrans, A1, A2, A3, A4, A5⟩,
     A5_from_A1_A4_T3 hrefl A1 A4⟩
+
+/-- Given the other axioms, `A4` is equivalent to `T3`, because the other axioms entail
+    both. This needs standard semantics. -/
+theorem A4_iff_T3 (hrefl : ∀ w, R w w) (hsymm : ∀ w v, R w v → R v w)
+    (htrans : ∀ w v u, R w v → R v u → R w u)
+    (A1 : ∀ w φ, ¬ P φ w ↔ P (fun x v => ¬ φ x v) w)
+    (A2 : ∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
+    (A3 : ∀ w, P (Godlike P) w)
+    (A5 : ∀ w, P (NecExistence R E) w) :
+    (∀ w φ, P φ w → ∀ v, R w v → P φ v) ↔ ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v :=
+  have A4 := A4_from_A1_A2_A5 hsymm htrans A1 A2 A5
+  ⟨fun _ => T3 ⟨hrefl, hsymm, htrans, A1, A2, A3, A4, A5⟩, fun _ => A4⟩
+
+/-- In S5, Scott's axioms are equivalent to `A1`, `A4` and the conclusion `T3`. -/
+theorem scott_iff_A1_A4_T3 (hrefl : ∀ w, R w w) (hsymm : ∀ w v, R w v → R v w)
+    (htrans : ∀ w v u, R w v → R v u → R w u) :
+    ScottAxioms W ι R E P ↔
+      (∀ w φ, ¬ P φ w ↔ P (fun x v => ¬ φ x v) w) ∧
+      (∀ w φ, P φ w → ∀ v, R w v → P φ v) ∧
+      ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v :=
+  ⟨fun h => ⟨h.A1, h.A4, T3 h⟩, fun ⟨A1, A4, hT3⟩ =>
+    ⟨hrefl, hsymm, htrans, A1, A2_from_A1_T3 hrefl A1 hT3, A3_from_A1_T3 hrefl A1 hT3, A4,
+      A5_from_A1_A4_T3 hrefl A1 A4 hT3⟩⟩
+
+/-- `A2`, `A5` and one half of `A1` entail that a world has access only to itself, on every
+    symmetric frame. -/
+theorem R_trivial_from_A1_half (hsymm : ∀ w v, R w v → R v w)
+    (A1h : ∀ w φ, P φ w → ¬ P (fun x v => ¬ φ x v) w)
+    (A2 : ∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
+    (A5 : ∀ w, P (NecExistence R E) w) : ∀ w v, R w v → v = w := by
+  have isolates : ∀ (x : ι) (u : W), NecExistence R E x u → ∀ t, R u t → t = u := by
+    intro x u hx t hut
+    obtain ⟨y, -, hy⟩ := hx (fun y t => ∀ ψ : ι → W → Prop, ψ x u → ψ y t)
+      ⟨fun _ h => h, fun ψ hψ _ _ _ _ hy => hy ψ hψ⟩ t hut
+    exact hy (fun _ s => s = u) rfl
+  intro w v hwv
+  have : ∃ u, R w u ∧ ∃ x, NecExistence R E x u := by
+    by_contra hn
+    push_neg at hn
+    exact A1h w _ (A5 w) (A2 w _ _ (A5 w) fun u hu y _ hy => (hn u hu y hy).elim)
+  obtain ⟨u, hwu, x, hx⟩ := this
+  have hw : w = u := isolates x u hx w (hsymm _ _ hwu)
+  subst hw
+  exact isolates x w hx v hwv
+
+/-- Given the other axioms, one half of `A1` is equivalent to `T3`: that a property and its
+    negation are not both positive. -/
+theorem A1_half_iff_T3 (hrefl : ∀ w, R w w) (hsymm : ∀ w v, R w v → R v w)
+    (A2 : ∀ w φ ψ, P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
+    (A3 : ∀ w, P (Godlike P) w)
+    (A5 : ∀ w, P (NecExistence R E) w) :
+    (∀ w φ, P φ w → ¬ P (fun x v => ¬ φ x v) w) ↔
+      ∀ w v, R w v → ∃ x, E x v ∧ Godlike P x v := by
+  constructor
+  · intro A1h w v _
+    by_contra hn
+    refine A1h v _ (A3 v) (A2 v _ _ (A3 v) fun u hu y hy hG => ?_)
+    rw [R_trivial_from_A1_half hsymm A1h A2 A5 v u hu] at hy hG
+    exact (hn ⟨y, hy, hG⟩).elim
+  · intro hT3 w φ h h'
+    obtain ⟨g, -, hg⟩ := hT3 w w (hrefl w)
+    exact hg _ h' (hg _ h)
 
 end QuestionBegging
 

@@ -66,3 +66,5 @@ import Existence.Analysis.InvariantTranslations
 import Existence.Analysis.DefinableTranslations
 import Existence.Analysis.HenkinSemantics
 import Existence.Analysis.HenkinCountermodels
+import Existence.Analysis.HenkinTiers
+import Existence.Analysis.HenkinDescartesFrames

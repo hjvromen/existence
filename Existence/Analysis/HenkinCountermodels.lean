@@ -389,4 +389,47 @@ theorem henkin_descartes_conclusion_fails :
   obtain ⟨_, hx, _⟩ := h (fun _ => false)
   exact Bool.false_ne_true hx
 
+/-! ## 6. `A4` and the conclusion `T3` -/
+
+/-- **`T3` does not give back `A4` in Henkin semantics.** There is a Henkin model on an S5
+    frame in which `A1`, `A2`, `A3`, `A5` and `T3` hold, but not `A4`. -/
+theorem henkin_A4_not_from_T3 :
+    ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop) (D : Domains W ι),
+      Nonempty W ∧ S5Frame R ∧ Comprehensive R E P D ∧
+      (∀ w φ, D .property φ → (¬ P φ w ↔ P (fun x v => ¬ φ x v) w)) ∧
+      (∀ w φ ψ, D .property φ → D .property ψ → P φ w →
+        (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w) ∧
+      (∀ w, P (HGodlike P D) w) ∧
+      (∀ w, P (HNecExistence R E D) w) ∧
+      (∀ w v, R w v → ∃ x, E x v ∧ HGodlike P D x v) ∧
+      ¬ ∀ w φ, D .property φ → P φ w → ∀ v, R w v → P φ v :=
+  ⟨Seq, Unit, total, always, hasIt, supportDomains, ⟨fun _ => true⟩, s5_total,
+    hasIt_comprehensive, fun _ _ _ => Iff.rfl,
+    fun w _ _ _ _ h1 h2 => h2 w trivial () trivial h1, fun _ _ _ h => h,
+    fun _ _ hφ he => (no_essence 0 (fun _ _ => rfl) trivial hφ he).elim,
+    fun _ _ _ => ⟨(), trivial, fun _ _ h => h⟩,
+    fun h => Bool.false_ne_true
+      (h (fun _ => true) _ (hasIt_comprehensive.const firstBit_mem) rfl
+        (fun _ => false) trivial)⟩
+
+/-- **`T3` needs `A4` in Henkin semantics.** There is a Henkin model on an S5 frame in
+    which `A1`, `A2`, `A3` and `A5` hold, but not `T3`. -/
+theorem henkin_T3_needs_A4 :
+    ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop) (D : Domains W ι),
+      Nonempty W ∧ S5Frame R ∧ Comprehensive R E P D ∧
+      (∀ w φ, D .property φ → (¬ P φ w ↔ P (fun x v => ¬ φ x v) w)) ∧
+      (∀ w φ ψ, D .property φ → D .property ψ → P φ w →
+        (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w) ∧
+      (∀ w, P (HGodlike P D) w) ∧
+      (∀ w, P (HNecExistence R E D) w) ∧
+      ¬ ∀ w v, R w v → ∃ x, E x v ∧ HGodlike P D x v :=
+  ⟨Seq, Unit, total, sometimes, hasItThere, supportDomains, ⟨fun _ => true⟩, s5_total,
+    hasItThere_comprehensive, fun _ _ _ => Iff.rfl,
+    fun w _ _ _ _ h1 h2 => h2 (setFirst w) trivial () rfl h1,
+    hasItThere_descartes.D1, hasItThere_descartes.D2, fun h => by
+      obtain ⟨_, hx, _⟩ := h (fun _ => true) (fun _ => false) trivial
+      exact Bool.false_ne_true hx⟩
+
 end HenkinSemantics

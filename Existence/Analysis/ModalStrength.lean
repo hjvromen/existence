@@ -210,7 +210,8 @@ theorem scott_Coro_in_K {W ι : Type} {R : W → W → Prop} {E : ι → W → P
 
     Needs A1–A5 and **symmetry** of R only; reflexivity and transitivity are
     unused. Together with `scott_T3_fails_without_symmetry`, this shows that
-    symmetry is exactly the frame condition T3 needs. It reproduces the finding
+    symmetry is sufficient, and that S4 is not. Symmetry is not necessary: Euclidean
+    accessibility is sufficient as well (`scott_T3_in_K5`). It reproduces the finding
     of Benzmüller and Woltzenlogel Paleo (ECAI 2014) that KB suffices for T3.
 
     *Proof*: Let R w u. By the corollary (in K) at u, some v with R u v carries a
@@ -233,6 +234,23 @@ theorem scott_T3_in_KB {W ι : Type} {R : W → W → Prop} {E : ι → W → Pr
   have hEss : Essence R E (Godlike P) x v := scott_T2_in_K (E := E) A1 A4 v x hxG
   have hNE : NecExistence R E x v := hxG _ (A5 v)
   exact hNE (Godlike P) hEss u (R_symm u v huv)
+
+/-- **T3 in K5**: `T3` also holds if accessibility is Euclidean, that is, if a world that has
+    access to two worlds gives the first access to the second. Symmetry is not needed. -/
+theorem scott_T3_in_K5 {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
+    {P : (ι → W → Prop) → W → Prop}
+    (R_eucl : ∀ w v u : W, R w v → R w u → R v u)
+    (A1 : ∀ w : W, ∀ φ : ι → W → Prop, (¬ P φ w ↔ P (fun x v => ¬ φ x v) w))
+    (A2 : ∀ w : W, ∀ φ ψ : ι → W → Prop,
+      P φ w → (∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) → P ψ w)
+    (A3 : ∀ w : W, P (Godlike P) w)
+    (A4 : ∀ w : W, ∀ φ : ι → W → Prop, P φ w → ∀ v, R w v → P φ v)
+    (A5 : ∀ w : W, P (NecExistence R E) w) :
+    ∀ w : W, ∀ u, R w u → ∃ x, E x u ∧ Godlike P x u := by
+  intro w u hwu
+  obtain ⟨v, hwv, x, -, hxG⟩ := scott_Coro_in_K A1 A2 A3 w
+  exact hxG _ (A5 v) (Godlike P) (scott_T2_in_K (E := E) A1 A4 v x hxG) u
+    (R_eucl w v u hwv hwu)
 
 /-! ## Section 2: Pruss's Results in K and S4
 
@@ -303,8 +321,8 @@ theorem pruss_L5_in_S4 {W ι : Type} {R : W → W → Prop}
 /-! ## Section 3: Counterexamples — Failure Without Symmetry
 
 The most important result of this analysis: Scott's main theorem T3 (□∃ᴱx. G x)
-**requires** the symmetry of the accessibility relation. Without it — even with
-reflexivity and transitivity (S4) — the theorem fails.
+requires a condition on the accessibility relation, such as symmetry (or the Euclidean
+property, see `scott_T3_in_K5`). With only reflexivity and transitivity (S4), it fails.
 
 ### The Countermodel
 
@@ -463,7 +481,7 @@ requirements:
 | Pruss L3 | S4 | — | Transitivity |
 | Pruss L5 | S4 | F2 | Transitivity |
 | EssHas→EssEssHas | S4 | — | Transitivity |
-| **Scott T3** | **S5** | A1–A5 | **Symmetry + Transitivity** |
+| **Scott T3** | **KB or K5** | A1–A5 | **Symmetry, or Euclidean** |
 | **Pruss T1** | **S5** | F1, F2, N1 | **Symmetry + Transitivity** |
 | Modal Collapse | S5 | A1–A5 | Symmetry + Transitivity |
 -/

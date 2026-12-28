@@ -515,3 +515,72 @@ theorem T3_implies_em_stable
 
 #print axioms T3_implies_em_stable
 -- Expected: does not depend on any axioms
+
+/-- The propositions that are equal to `True` or to excluded middle. -/
+def TrueOrEM : Type := {p : Prop // p = True ∨ p = ExcludedMiddle}
+
+/-- The element `True`. -/
+def TrueOrEM.top : TrueOrEM := ⟨True, Or.inl rfl⟩
+/-- The element excluded middle. -/
+def TrueOrEM.em : TrueOrEM := ⟨ExcludedMiddle, Or.inr rfl⟩
+
+/-- If excluded middle holds, there is only one such proposition. -/
+theorem TrueOrEM.eq_of_em (h : ExcludedMiddle) (a b : TrueOrEM) : a = b := by
+  have he : ExcludedMiddle = True := propext ⟨fun _ => trivial, fun _ => h⟩
+  have key : ∀ c : TrueOrEM, c.1 = True := fun c => c.2.elim id fun hc => hc.trans he
+  exact Subtype.ext ((key a).trans (key b).symm)
+
+/-- One world; the individuals are `True` and excluded middle; a property is positive iff
+    every individual has it. -/
+theorem scott_model_T2 (h : ¬¬ ExcludedMiddle) :
+    ScottAxioms Unit TrueOrEM (fun _ _ => True) (fun _ _ => True)
+      (fun φ _ => ∀ x, φ x ()) where
+  R_refl := fun _ => trivial
+  R_symm := fun _ _ _ => trivial
+  R_trans := fun _ _ _ _ _ => trivial
+  A1 := fun _ _ => ⟨fun hn x hx => h fun em => hn fun y => TrueOrEM.eq_of_em em x y ▸ hx,
+    fun hn hp => hn .top (hp .top)⟩
+  A2 := fun _ _ _ hφ hent x => hent () trivial x trivial (hφ x)
+  A3 := fun _ x _ hφ => hφ x
+  A4 := fun _ _ hφ _ _ => hφ
+  A5 := fun _ x _ hess _ _ => ⟨x, trivial, hess.1⟩
+
+/-- If T2 follows from Scott's axioms, then excluded middle follows from its double
+    negation. -/
+theorem T2_implies_em_stable
+    (hT2 : ∀ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop), ScottAxioms W ι R E P →
+      ∀ w x, Godlike P x w → Essence R E (Godlike P) x w) :
+    ¬¬ ExcludedMiddle → ExcludedMiddle := fun h =>
+  have he := (hT2 _ _ _ _ _ (scott_model_T2 h) () .top (fun _ hφ => hφ .top)).2
+    (fun y _ => y = .top) rfl () trivial .em trivial (fun _ hφ => hφ .em)
+  (congrArg Subtype.val he : ExcludedMiddle = True).mpr trivial
+
+/-- The worlds are `True` and excluded middle; one individual exists at every world; a
+    property is positive iff it is impossible that the individual lacks it. -/
+theorem scott_model_collapse (h : ¬¬ ExcludedMiddle) :
+    ScottAxioms TrueOrEM Unit (fun _ _ => True) (fun _ _ => True)
+      (fun φ w => ¬¬ φ () w) where
+  R_refl := fun _ => trivial
+  R_symm := fun _ _ _ => trivial
+  R_trans := fun _ _ _ _ _ => trivial
+  A1 := fun _ _ => Iff.rfl
+  A2 := fun w _ _ hφ hent hψ => hφ fun hx => hψ (hent w trivial () trivial hx)
+  A3 := fun _ hG => h fun em => hG fun _ hφ => (em _).elim id fun hn => (hφ hn).elim
+  A4 := fun w _ hφ v _ hn => h fun em => hφ fun hx => hn (TrueOrEM.eq_of_em em w v ▸ hx)
+  A5 := fun w hN => h fun em => hN fun _ hess v _ =>
+    ⟨(), trivial, TrueOrEM.eq_of_em em w v ▸ hess.1⟩
+
+/-- If modal collapse follows from Scott's axioms, then excluded middle follows from its
+    double negation. -/
+theorem collapse_implies_em_stable
+    (hMC : ∀ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
+      (P : (ι → W → Prop) → W → Prop), ScottAxioms W ι R E P →
+      ∀ (p : W → Prop) w v, R w v → p w → p v) :
+    ¬¬ ExcludedMiddle → ExcludedMiddle := fun h =>
+  have he := hMC _ _ _ _ _ (scott_model_collapse h) (fun v => v = .top) .top .em trivial rfl
+  (congrArg Subtype.val he : ExcludedMiddle = True).mpr trivial
+
+#print axioms T2_implies_em_stable
+#print axioms collapse_implies_em_stable
+-- Expected: propext only, no Classical.choice
