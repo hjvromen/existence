@@ -906,6 +906,7 @@ that would indicate a soundness issue.
 #print axioms A4_iff_T3
 #print axioms A5_iff_T3
 #print axioms A1_not_from_T3
+#print axioms A5_not_from_A1_A2_A3_T3
 #print axioms A1_half_iff_T3
 #print axioms scott_iff_A1_A4_T3
 

@@ -679,6 +679,7 @@
 'A4_iff_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A5_iff_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A1_not_from_T3' depends on axioms: [propext, Quot.sound]
+'A5_not_from_A1_A2_A3_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A1_half_iff_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'scott_iff_A1_A4_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DefinableTranslations.act_app' depends on axioms: [propext, Classical.choice, Quot.sound]

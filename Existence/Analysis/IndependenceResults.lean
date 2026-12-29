@@ -44,7 +44,8 @@ ultrafilter (`no_ultrafilter_without_A3`).
 ### Axioms that are equivalent to the conclusion
 
 Given the other axioms, A2, A3 and A5 are each equivalent to T3 (`A2_iff_T3`,
-`A3_iff_T3`, `A5_iff_T3`). A1 is not (`A1_not_from_T3`).
+`A3_iff_T3`, `A5_iff_T3`). A1 is not (`A1_not_from_T3`). Without A4, A5 is not either
+(`A5_not_from_A1_A2_A3_T3`).
 
 ## Design
 
@@ -668,3 +669,28 @@ theorem A1_not_from_T3 :
     a1_A2_holds, a1_A3_holds, a1_A4_holds, a1_A5_holds,
     fun _ _ _ => ⟨0, trivial, fun _ hφ => hφ.1⟩,
     a1_A1_fails⟩
+
+/-- Without `A4`, the axiom `A5` is not equivalent to `T3`: in the model that shows the
+    independence of `A4` from `A1`, `A2` and `A3`, `T3` holds, but `A5` does not. For `A2`
+    and `A3`, `A4` is not needed, see `A2_from_A1_T3` and `A3_from_A1_T3`. -/
+theorem A5_not_from_A1_A2_A3_T3 :
+    ∃ (W' ι : Type) (R' : W' → W' → Prop) (E' : ι → W' → Prop)
+      (P' : (ι → W' → Prop) → W' → Prop),
+    Nonempty W' ∧
+    (∀ w, R' w w) ∧ (∀ w v, R' w v → R' v w) ∧ (∀ w v u, R' w v → R' v u → R' w u) ∧
+    (∀ w φ, ¬ P' φ w ↔ P' (fun x v => ¬ φ x v) w) ∧
+    (∀ w φ ψ, P' φ w → (∀ v, R' w v → ∀ y, E' y v → φ y v → ψ y v) → P' ψ w) ∧
+    (∀ w, P' (Godlike P') w) ∧
+    (∀ w v, R' w v → ∃ x, E' x v ∧ Godlike P' x v) ∧
+    ¬ (∀ w φ, P' φ w → ∀ v, R' w v → P' φ v) ∧
+    ¬ (∀ w, P' (NecExistence R' E') w) :=
+  have A4_fails : ¬ ∀ w φ, a4P φ w → ∀ v, a4R w v → a4P φ v := fun h => by
+    obtain ⟨w, φ, v, hwv, hφ, hn⟩ := a4_A4_fails
+    exact hn (h w φ hφ v hwv)
+  ⟨a4W, a4Ind, a4R, a4E, a4P, ⟨0⟩,
+    fun _ => trivial, fun _ _ _ => trivial, fun _ _ _ _ _ => trivial,
+    a4_A1_holds, a4_A2_holds, a4_A3_holds,
+    fun _ _ _ => ⟨(), trivial, fun _ h => h⟩,
+    A4_fails,
+    fun A5 => A4_fails (A4_from_A1_A2_A5 (E := a4E) (fun _ _ _ => trivial)
+      (fun _ _ _ _ _ => trivial) a4_A1_holds a4_A2_holds A5)⟩
