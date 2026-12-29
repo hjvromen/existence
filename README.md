@@ -12,7 +12,7 @@ independence results, modal strength classification, constructive/classical boun
 analysis, ultrafilter connections, parody arguments, cross-variant comparison, and
 automated reasoning infrastructure.
 
-**21,370 lines of Lean 4 across 55 files. Zero `sorry` statements. Standard axioms only
+**21,613 lines of Lean 4 across 56 files. Zero `sorry` statements. Standard axioms only
 (`propext`, `Classical.choice`, `Quot.sound`).**
 
 ## Overview
@@ -64,6 +64,7 @@ via an equivalence relation on worlds.
 | `ModalStrength.lean` | Which results need K, S4, or S5; countermodels |
 | `FirstOrderModalLogic.lean` | FOML framework; argument requires HOML; A3 independence |
 | `ConstructiveAnalysis.lean` | 22 constructive re-proofs; classical/constructive boundary |
+| `ClassicalStrength.lean` | T1, T2, T3 and modal collapse are each equivalent to excluded middle; their double negations have constructive proofs |
 | `NoConstructiveProof.lean` | Intuitionistic higher-order logic as an object, with a soundness proof for two-stage Kripke models: T1, T2, T3 and modal collapse cannot be derived from Scott's axioms |
 | `BenzmullerScottAnalysis.lean` | Axiom numbering correspondence; Kanckos–Lethen analysis; flattening |
 | `IndependenceResults.lean` | Independence of axioms via countermodels |
@@ -95,6 +96,7 @@ via an equivalence relation on worlds.
 | `Existence/Analysis/ModalStrength.lean` | 510 | Modal strength analysis: K/S4/S5 requirements, countermodels |
 | `Existence/Infrastructure/FirstOrderModalLogic.lean` | 489 | First-order modal logic, HOML necessity proof, A3 independence |
 | `Existence/Analysis/ConstructiveAnalysis.lean` | 684 | Constructive re-proofs and classical/constructive boundary; a constructive proof of T1, T2, T3 or modal collapse would give excluded middle from its double negation |
+| `Existence/Analysis/ClassicalStrength.lean` | 226 | `T2_double_negation`, `T3_double_negation`, `collapse_double_negation`; `T1_iff_em`, `T2_iff_em`, `T3_iff_em`, `possible_existence_iff_em`, `collapse_iff_em`; the reduction for the disjunctive A1 |
 | `Existence/Analysis/NoConstructiveProof.lean` | 1076 | Terms and proof rules of intuitionistic higher-order logic with extensionality, soundness for two-stage Kripke models, and three models; `no_constructive_proof`, `no_constructive_proof_disjunctive`, `em_not_derivable` |
 | `Existence/Analysis/BenzmullerScottAnalysis.lean` | 493 | Benzmüller–Scott paper analysis: axiom correspondence, flattening |
 | `Existence/Analysis/IndependenceResults.lean` | 670 | Independence of A1, A2, A5; A4 from A2+A5 on symmetric frames; modal collapse from A2+A5 and half of A1; A4 independent in S4; without A3 no ultrafilter; Anderson A1 strictly weaker; in Anderson's own system A4 redundant and A5 independent; A2, A3, A4 and A5 each equivalent to T3, given the other axioms; Scott's axioms equivalent to A1, A4 and T3 |
@@ -134,9 +136,9 @@ via an equivalence relation on worlds.
 | `Existence/Analysis/ShallowSafety.lean` | 176 | The world-indexed embedding meets the collapse condition harmlessly; one- and two-world models of Scott's axioms |
 | `Existence/Main.lean` | 27 | Top-level import aggregator |
 | `AxiomAuditShallowSafety.lean` | 30 | Axiom audit for `ShallowSafety.lean` |
-| `AxiomAudit.lean` | 1041 | Runs `#print axioms` over every key declaration; certifies the trust basis and locates the classical boundary per theorem |
-| `Existence.lean` | 72 | Top-level library root aggregating all modules |
-| **Total** | **21370** | **55 files** |
+| `AxiomAudit.lean` | 1057 | Runs `#print axioms` over every key declaration; certifies the trust basis and locates the classical boundary per theorem |
+| `Existence.lean` | 73 | Top-level library root aggregating all modules |
+| **Total** | **21613** | **56 files** |
 
 ## Catalogue of Formally Verified Results
 
@@ -516,6 +518,8 @@ stronger than Maydole's own argument.
 - `constructive_T2_of_A1Disjunctive`: if A1 is written as an exclusive disjunction, T2 has a constructive proof
 - `T1_disjunctive_implies_em`, `T3_disjunctive_implies_em`, `collapse_disjunctive_implies_em`: with the disjunctive A1, a constructive proof of T1, T3 or modal collapse would give excluded middle from weak excluded middle and its double negation
 - `constructive_T1_dual_possibility`: if possibility is defined as `¬□¬`, T1 has a constructive proof
+- `T2_double_negation`, `T3_double_negation`, `collapse_double_negation` (`ClassicalStrength.lean`): with a doubly negated conclusion, T2, T3 and modal collapse have constructive proofs, like T1
+- `T1_iff_em`, `T2_iff_em`, `T3_iff_em`, `possible_existence_iff_em`, `collapse_iff_em` (`ClassicalStrength.lean`): each of these statements holds in all models of Scott's axioms if and only if excluded middle holds
 - `no_constructive_proof`, `no_constructive_proof_disjunctive` (`NoConstructiveProof.lean`): T1, T2, T3 and modal collapse cannot be derived from Scott's axioms in intuitionistic higher-order logic with extensionality, and T1, T3 and modal collapse not even with the disjunctive A1. The logic is defined as an object, and the proof about it uses classical logic
 
 ### Ultrafilter Results (10 results)
@@ -660,8 +664,8 @@ The same list for the companion paper, *The Axioms of Scott's Ontological Argume
 - **§3.2 Henkin semantics** (Definition 3.2, Theorem 3.3). `HTm`, `Comprehensive`, `supportDomains`, `supportDomains_comprehensive`, `no_essence`, `henkin_A4_independent`, `henkin_A1_not_from_T3`, `henkin_A2_independent`, `henkin_A3_independent`, `henkin_A5_independent`, `henkin_A4_of_worldNaming`, `HenkinSemantics.lean`, `HenkinCountermodels.lean`, `HenkinTiers.lean`.
 - **§3.3 Anderson's system** (Remark 3.4). `Anderson_A1_strictly_weaker`, `anderson1990_A4_redundant`, `anderson1990_A5_independent`, `R_trivial_from_A1_half`, `oneSided_collapse`.
 - **§3.4 Modal strength: K, S4, S5.** `scott_T1_in_K`, `scott_Coro_in_K`, `scott_T2_in_K`, `scott_T3_in_KB`, `scott_T3_in_K5`, `scott_T3_fails_without_symmetry`, `pruss_L1_in_K`, `pruss_L2_in_K`, `pruss_T1_in_KB4`, `pruss_T1_fails_without_symmetry`, `prussNE_of_identity`, `ModalStrength.lean`.
-- **§4.2 What can be proved constructively** (Theorem 4.1). `constructive_axiom_5`, `constructive_ScottAxioms_consistent`, `constructive_Goedel_inconsistent`, `constructive_PosTop`, `constructive_NegBot`, `constructive_T1_double_negation`, `anderson1990_T2`, `ConstructiveAnalysis.lean`.
-- **§4.3 What cannot be proved constructively** (Theorem 4.2 and Remark 4.3). `ExcludedMiddle`, `scott_model_of_not_not_em`, `scott_model_T2`, `scott_model_collapse`, `T1_implies_em_stable`, `T2_implies_em_stable`, `T3_implies_em_stable`, `possible_existence_implies_em_stable`, `collapse_implies_em_stable`; for part (2): `A1Disjunctive`, `A1Disjunctive_implies_A1`, `WeakExcludedMiddle`, `A1Disjunctive_of_weak_em`, `T1_disjunctive_implies_em`, `T3_disjunctive_implies_em`, `collapse_disjunctive_implies_em`; for the remark: `constructive_T2_of_A1Disjunctive`, `constructive_T1_dual_possibility`. The theorem itself, about derivations in intuitionistic higher-order logic: `no_constructive_proof`, `no_constructive_proof_disjunctive`, `em_not_derivable`, with soundness (`sound_later`, `sound_now`), the check that the formulas mean the same as `ScottAxioms` (`scott_std`), and the derivation of T2 from the disjunctive A1 (`T2_derivable_disjunctive`), `NoConstructiveProof.lean`.
+- **§4.2 What can be proved constructively** (Theorem 4.1). `constructive_axiom_5`, `constructive_ScottAxioms_consistent`, `constructive_Goedel_inconsistent`, `constructive_PosTop`, `constructive_NegBot`, `constructive_T1_double_negation`, `anderson1990_T2`, `ConstructiveAnalysis.lean`; `T2_double_negation`, `T3_double_negation`, `collapse_double_negation`, `ClassicalStrength.lean`.
+- **§4.3 What cannot be proved constructively** (Theorem 4.2 and Remark 4.3). For part (1): `T1_iff_em`, `T2_iff_em`, `T3_iff_em`, `possible_existence_iff_em`, `collapse_iff_em`, with the models `model_exists`, `model_individuals`, `model_worlds`; for part (2): `A1Disjunctive_of_implied`, `T1_disjunctive`, `T3_disjunctive`, `collapse_disjunctive`, `ClassicalStrength.lean`. Earlier versions of these results, which start from the double negation of excluded middle: `ExcludedMiddle`, `scott_model_of_not_not_em`, `scott_model_T2`, `scott_model_collapse`, `T1_implies_em_stable`, `T2_implies_em_stable`, `T3_implies_em_stable`, `possible_existence_implies_em_stable`, `collapse_implies_em_stable`; for part (2): `A1Disjunctive`, `A1Disjunctive_implies_A1`, `WeakExcludedMiddle`, `A1Disjunctive_of_weak_em`, `T1_disjunctive_implies_em`, `T3_disjunctive_implies_em`, `collapse_disjunctive_implies_em`; for the remark: `constructive_T2_of_A1Disjunctive`, `constructive_T1_dual_possibility`. The theorem itself, about derivations in intuitionistic higher-order logic: `no_constructive_proof`, `no_constructive_proof_disjunctive`, `em_not_derivable`, with soundness (`sound_later`, `sound_now`), the check that the formulas mean the same as `ScottAxioms` (`scott_std`), and the derivation of T2 from the disjunctive A1 (`T2_derivable_disjunctive`), `NoConstructiveProof.lean`.
 - **§5.1 Positive properties form an ultrafilter** (Theorem 5.1). `positiveUltrafilter`, `positive_ultrafilter_is_eval`, `positiveFilter_eq_principal`, `UltrafilterResults.lean`.
 - **§5.2 The intensional reconstruction** (Theorem 5.2 and Remark 5.3). `fittingExt_no_modal_collapse`, `fitting_T3`, `fitting_no_general_modal_collapse`, `fitting_collapse_of_constant`, `fitting_modal_collapse_surjective`, `fitting_collapse_without_constant`, `FittingIntensionalLogic.lean`; `rigid_iff_collapse_of_ultrafilter`, `UltrafilterResults.lean`. Here `fitting_*` refers to the generalised intensional system, and `fittingExt_*` to Fitting's own system.
 - **§6 Begging the question** (Proposition 6.1). `A2_iff_T3`, `A3_iff_T3`, `A4_iff_T3`, `A5_iff_T3`, `A1_not_from_T3`, `A1_half_iff_T3`, `scott_iff_A1_A4_T3`, `henkinScott_iff_A1_A4_T3`, `henkin_A1_not_from_T3`, `henkin_A4_not_from_T3`, `henkin_T3_needs_A4`.

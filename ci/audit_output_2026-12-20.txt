@@ -416,6 +416,22 @@
 'T1_disjunctive_implies_em' does not depend on any axioms
 'T3_disjunctive_implies_em' does not depend on any axioms
 'collapse_disjunctive_implies_em' depends on axioms: [propext]
+'ClassicalStrength.T2_double_negation' does not depend on any axioms
+'ClassicalStrength.essence_all_properties' does not depend on any axioms
+'ClassicalStrength.T3_double_negation' does not depend on any axioms
+'ClassicalStrength.collapse_double_negation' does not depend on any axioms
+'ClassicalStrength.model_exists' does not depend on any axioms
+'ClassicalStrength.model_individuals' depends on axioms: [propext]
+'ClassicalStrength.model_worlds' depends on axioms: [propext]
+'ClassicalStrength.T1_iff_em' does not depend on any axioms
+'ClassicalStrength.T2_iff_em' depends on axioms: [propext]
+'ClassicalStrength.T3_iff_em' does not depend on any axioms
+'ClassicalStrength.possible_existence_iff_em' does not depend on any axioms
+'ClassicalStrength.collapse_iff_em' depends on axioms: [propext]
+'ClassicalStrength.A1Disjunctive_of_implied' does not depend on any axioms
+'ClassicalStrength.T1_disjunctive' does not depend on any axioms
+'ClassicalStrength.T3_disjunctive' does not depend on any axioms
+'ClassicalStrength.collapse_disjunctive' depends on axioms: [propext]
 'DeepHOL.sound_later' depends on axioms: [propext, Quot.sound]
 'DeepHOL.sound_now' depends on axioms: [propext, Quot.sound]
 'DeepHOL.scott_std' depends on axioms: [propext]
