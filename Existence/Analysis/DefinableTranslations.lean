@@ -19,7 +19,7 @@ definition *is* fixed by every symmetry.
 * `Tm.eval` gives the value of a term in standard semantics.
 * `act` lets a permutation of the worlds and a permutation of the individuals act
   on the objects of every type.
-* `invariance` is the lemma of the paper: if the permutations preserve `R`, `E`
+* `invariance` is the invariance lemma: if the permutations preserve `R`, `E`
   and the primitives, they preserve the value of every closed term.
 * `System.Interprets` says that one system interprets another by closed terms.
 -/

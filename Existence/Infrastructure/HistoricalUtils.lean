@@ -23,8 +23,8 @@ code overlap is minimal (~20 lines of S5 utility lemmas across ~1,900 lines of
 variant code). This file serves as a central reference and documentation hub for
 the shared vocabulary, not as an import dependency for variant files.
 
-See `DEVELOPMENT_HISTORY.md` (§ Architectural Decisions) and `RESEARCH_NOTE.md`
-(§ 1.7) for the full rationale behind this design choice.
+The variant files that do not import this file prove the utility lemmas themselves
+where they need them.
 
 ## Contents
 
