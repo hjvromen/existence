@@ -7,6 +7,10 @@ type: software
 authors:
   - given-names: Huub
     family-names: Vromen
+    orcid: https://orcid.org/0000-0002-1031-5642
+version: 1.0.0
+date-released: 2027-01-01
+doi: 10.5281/zenodo.25865135
 repository-code: https://github.com/hjvromen/existence
 license: Apache-2.0
 keywords:

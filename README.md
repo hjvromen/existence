@@ -777,6 +777,10 @@ lake build          # Build the full project
 - Benzmüller, C. & Paulson, L. C. (2013). "Quantified multimodal logics in simple type theory." *Logica Universalis*, 7(1), 7–20.
 - Fitting, M. (2002). *Types, Tableaus, and Gödel's God*. Kluwer.
 
+## Citation
+
+Vromen, H. (2027). *Formalizing the Ontological Proof of the Existence of God in Lean 4* (version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25865135
+
 ---
 
 ## License
