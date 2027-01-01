@@ -2,6 +2,7 @@
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-4.28.0-blue.svg)](https://lean-lang.org)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25865135-blue.svg)](https://doi.org/10.5281/zenodo.25865135)
 
 
 A complete, machine-verified Lean 4 formalization of Gödel's ontological argument
@@ -63,7 +64,7 @@ via an equivalence relation on worlds.
 | `HenkinTranslations.lean` | In Henkin semantics, Scott's system interprets Maydole's, but not conversely; Descartes's system with `D3` does not entail collapse |
 | `ModalStrength.lean` | Which results need K, S4, or S5; countermodels |
 | `FirstOrderModalLogic.lean` | FOML framework; argument requires HOML; A3 independence |
-| `ConstructiveAnalysis.lean` | 22 constructive re-proofs; classical/constructive boundary |
+| `ConstructiveAnalysis.lean` | Constructive re-proofs; classical/constructive boundary |
 | `ClassicalStrength.lean` | T1, T2, T3 and modal collapse are each equivalent to excluded middle; their double negations have constructive proofs |
 | `NoConstructiveProof.lean` | Intuitionistic higher-order logic as an object, with a soundness proof for two-stage Kripke models: T1, T2, T3 and modal collapse cannot be derived from Scott's axioms |
 | `BenzmullerScottAnalysis.lean` | Axiom numbering correspondence; Kanckos–Lethen analysis; flattening |
@@ -73,7 +74,7 @@ via an equivalence relation on worlds.
 | `FittingIntensionalLogic.lean` | An intensional system after Fitting (abstract intensions with an extension map; not Fitting's own variant, for which see `FittingExtensional.lean`); no general modal collapse; extensional adequacy |
 | `ModalCosmologicalArguments.lean` | Pruss's BCCF argument; Koons's causal axioms; connection to ontological argument |
 | `ModalProver.lean` | `modal_prover` tactic; bounded model search for propositional S5 |
-| `ModalProverBenchmark.lean` | Quantitative benchmark: 36 goals, 72% `modal_prover` solve rate |
+| `ModalProverBenchmark.lean` | Benchmark of `modal_prover`: 36 goals in six categories |
 | `Tutorial.lean` | Step-by-step tutorial for formalizing new ontological argument variants |
 | `SobelHajekObjections.lean` | Sobel's modal triviality; Hájek's "proves too much" |
 | `AdditionalObjections.lean` | Gaunilo's Lost Island; Kant's existence objection; Rowe's modal objection |
@@ -114,7 +115,7 @@ via an equivalence relation on worlds.
 | `Existence/Infrastructure/HistoricalUtils.lean` | 260 | Shared utilities for historical variants: NecessaryBeing, S5 lemmas, SupremeBeing, Spinoza primitives |
 | `Existence/Analysis/HistoricalComparison.lean` | 475 | Cross-variant comparison, translations between variants, modal collapse classification, constructive analysis |
 | `Existence/Tutorial.lean` | 235 | Step-by-step tutorial for formalizing new variants |
-| `Existence/Analysis/ModalProverBenchmark.lean` | 306 | Quantitative benchmark of `modal_prover` (36 goals) |
+| `Existence/Analysis/ModalProverBenchmark.lean` | 306 | Benchmark of `modal_prover` (36 goals) |
 | `Existence/Analysis/AdditionalObjections.lean` | 538 | Gaunilo's Lost Island parody; Kant's existence objection; Rowe's modal objection |
 | `Existence/Analysis/CategoryTheoreticPerspective.lean` | 261 | Boolean algebra homomorphism; representability; Galois connection; Stone duality |
 | `Existence/Analysis/FittingIntensionalLogic.lean` | 571 | Intensional system after Fitting (abstract intensions with an extension map): T1–T3, no general modal collapse, extensional adequacy |
@@ -138,7 +139,7 @@ via an equivalence relation on worlds.
 | `AxiomAuditShallowSafety.lean` | 30 | Axiom audit for `ShallowSafety.lean` |
 | `AxiomAudit.lean` | 1058 | Runs `#print axioms` over every key declaration; certifies the trust basis and locates the classical boundary per theorem |
 | `Existence.lean` | 73 | Top-level library root aggregating all modules |
-| **Total** | **21613** | **56 files** |
+| **Total** | **21640** | **56 files** |
 
 ## Catalogue of Formally Verified Results
 
@@ -368,7 +369,7 @@ via an equivalence relation on worlds.
 - **pruss_dual_fails_F2**: Pruss's dual fails F2 — parody cannot get off the ground
 - **pruss_admits_distinct_predicates**: Pruss admits multiple predicates simultaneously
 
-### Modal Strength Analysis (10 results)
+### Modal Strength Analysis (12 results)
 - T1, T2, NegBot, PosTop, Coro hold in **logic K** (no frame conditions)
 - Pruss L1, L2 hold in **K**; L5 holds in **S4**
 - **scott_T3_fails_without_symmetry**: T3 fails under S4 (countermodel)
@@ -389,10 +390,13 @@ via an equivalence relation on worlds.
 - **essence_requires_property_quant**: Essence requires property quantification
 - **ho_features_catalogue**: Catalogue of higher-order features used
 
-### Independence Results (3 results)
-- **A1 independent** of {S5, A2, A3, A4, A5}
-- **A4 independent** of {S5, A1, A2, A3}
-- **Anderson's A1 is strictly weaker than Scott's A1**
+### Independence Results (6 results)
+- **A1 independent** of {S5, A2, A3, A4, A5} (`A1_independent`)
+- **A2 independent** of {S5, A1, A3, A4, A5} (`A2_independent`)
+- **A3 independent** of {S5, A1, A2, A4, A5} (`A3_independent`, in `FirstOrderModalLogic.lean`)
+- **A4 independent** of {S5, A1, A2, A3} (`A4_independent`)
+- **A5 independent** of {S5, A1, A2, A3, A4} (`A5_independent`)
+- **Anderson's A1 is strictly weaker than Scott's A1** (`Anderson_A1_strictly_weaker`)
 
 #### Axioms equivalent to the conclusion (11 results)
 - **positive_of_godlike**: By A1, every property of a God-like individual is positive
@@ -508,8 +512,8 @@ stronger than Maydole's own argument.
 - **Constructive Malcolm T1**, **Malcolm consistency**, **Spinoza Prop. 11 and 14**, **Hartshorne T1**: proved without classical logic
 - **Constructive Plantinga → Malcolm**, **Constructive Hartshorne → Malcolm**: entailments proved constructively
 
-### Constructive Analysis (22 results)
-- 22 constructive re-proofs verified axiom-free by `#print axioms`
+### Constructive Analysis
+- Constructive re-proofs, checked with `#print axioms`
 - S5 axiom schemes, Gödel inconsistency, consistency proofs: **fully constructive**
 - Anderson's basic properties (Godlike→Scott-Godlike, □G→□□G): **constructive**
 - T1, T3, modal collapse: **proved classically** (our proofs use excluded middle)
@@ -535,7 +539,7 @@ stronger than Maydole's own argument.
 - **positiveFilter_eq_principal**: In the presence of a God-like entity g, the ultrafilter is the principal ultrafilter at g
 - **rigid_iff_collapse_of_ultrafilter**: If positivity is given by an ultrafilter of sets of individuals at each world, A4 is equivalent to modal collapse (Benzmüller)
 
-### Category-Theoretic Perspective (13 results)
+### Category-Theoretic Perspective (15 results)
 - **positive_preserves_compl**: P preserves complementation: P(Sᶜ) ↔ ¬P(S)
 - **positive_preserves_inf**: P preserves finite infimum: P(S ∩ T) ↔ P(S) ∧ P(T)
 - **positive_preserves_sup**: P preserves finite supremum: P(S ∪ T) ↔ P(S) ∨ P(T)
@@ -576,10 +580,8 @@ stronger than Maydole's own argument.
 - **bench_K** through **bench_no_T_without_refl**: 36 benchmark goals across 6 categories
 - Propositional S5 axioms (7), S5 theorems (8), duality/distribution (6),
   first-order modal (5), ontological argument (6), countermodels (4)
-- `modal_prover` solves 72% (26/36); `modal_prover!` solves 75% (27/36)
-- Systematic comparison: `tauto` 44%, `aesop` 72%, `simp_all` 78%
-- Major improvement from original benchmark (33%/44%) driven by Lean 4.28.0 tactic improvements
-- See `ModalProverBenchmark.lean` for full results and per-goal annotations
+- `modal_prover` unfolds the modal definitions and then tries `tauto`, `aesop` and `simp_all`, alone and in combination; `modal_prover!` also tries to build a model with one world and one individual for consistency goals
+- The goals, and the tactic that proves each of them, are in `ModalProverBenchmark.lean`
 
 ### Tutorial (5 results)
 - **tutorial_main**: God necessarily exists under tutorial axioms
@@ -602,7 +604,7 @@ stronger than Maydole's own argument.
 - **fittingExt_iff_plantinga**: The two systems have the same frames
 - **fittingExt_iff_tier_two**: The frames of Fitting's variant are exactly the frames of tier 2
 
-### Intensional System after Fitting (17 results)
+### Intensional System after Fitting
 - **fitting_T1**: Positive intensions are possibly exemplified
 - **fitting_Coro**: A God-like entity possibly exists (intensional)
 - **fitting_T2**: Godlike is an essence of any God-like entity (intensional)
@@ -621,7 +623,7 @@ stronger than Maydole's own argument.
 
 ## Declarations behind the paper "Comparing Ontological Arguments"
 
-Section-by-section list of the declarations and files behind the claims of *Comparing Ontological Arguments: A Machine-Checked Classification*. Section and theorem numbers refer to the manuscript of 28 December 2026. The declarations behind the numbered theorems are also listed in Appendix B of the paper.
+Section-by-section list of the declarations and files behind the claims of *Comparing Ontological Arguments: A Machine-Checked Classification*. Section and theorem numbers refer to the manuscript of 1 January 2027. The declarations behind the numbered theorems are also listed in Appendix B of the paper.
 
 - **§2 The embedding and the method.** `ScottAxioms`, `T1`, `Coro`, `T2`, `T3`, `ModalCollapse`, `Monotheism`, `ScottAxioms_consistent`, `ScottVariant.lean`.
 - **§3 The variants.**
@@ -658,18 +660,18 @@ Section-by-section list of the declarations and files behind the claims of *Comp
 
 ## Declarations behind the paper "The Axioms of Scott's Ontological Argument"
 
-The same list for the companion paper, *The Axioms of Scott's Ontological Argument: Independence, Classical Logic and Modal Collapse*. Section and theorem numbers refer to the manuscript of 28 December 2026. The declarations behind the numbered theorems are also listed in Appendix A of the paper.
+The same list for the companion paper, *The Axioms of Scott's Ontological Argument: Independence, Classical Logic and Modal Collapse*. Section and theorem numbers refer to the manuscript of 1 January 2027. The declarations behind the numbered theorems are also listed in Appendix A of the paper.
 
 - **§2 Scott's system.** `ScottAxioms`, `T1`, `Coro`, `T2`, `T3`, `ModalCollapse`, `PosTop`, `NegBot`, `Monotheism`, `ScottAxioms_consistent`. (That `A3` is impredicative is not discussed in the paper: `fo_godlike_strictly_weaker`, `A3_inexpressible_fo`, `A3_is_impredicative`, `FirstOrderModalLogic.lean`.)
 - **§3.1 Standard semantics** (Theorem 3.1). `A1_independent`, `A2_independent`, `A3_independent`, `A5_independent`, `npUF_no_generator`, `no_ultrafilter_without_A3`, `necExistence_isolates`, `A4_from_A2_A5`, `R_trivial_from_A1_half`, `no_collapse_without_A1_half`, `A4_independent_S4`, `A4_independent` (without `A5`), `IndependenceResults.lean`.
-- **§3.2 Henkin semantics** (Definition 3.2, Theorem 3.3). `HTm`, `Comprehensive`, `supportDomains`, `supportDomains_comprehensive`, `no_essence`, `henkin_A4_independent`, `henkin_A1_not_from_T3`, `henkin_A2_independent`, `henkin_A3_independent`, `henkin_A5_independent`, `henkin_A4_of_worldNaming`, `HenkinSemantics.lean`, `HenkinCountermodels.lean`, `HenkinTiers.lean`.
+- **§3.2 Henkin semantics** (Definition 3.2, Theorem 3.3). `HTm`, `Comprehensive`, `henkinScott_full_iff`, `supportDomains`, `supportDomains_comprehensive`, `no_essence`, `henkin_A4_independent`, `henkin_A1_not_from_T3`, `henkin_A2_independent`, `henkin_A3_independent`, `henkin_A5_independent`, `henkin_A4_of_worldNaming`, `HenkinSemantics.lean`, `HenkinCountermodels.lean`, `HenkinTiers.lean`.
 - **§3.3 Anderson's system** (Remark 3.4). `Anderson_A1_strictly_weaker`, `anderson1990_A4_redundant`, `anderson1990_A5_independent`, `R_trivial_from_A1_half`, `oneSided_collapse`.
 - **§3.4 Modal strength: K, S4, S5.** `scott_T1_in_K`, `scott_Coro_in_K`, `scott_T2_in_K`, `scott_T3_in_KB`, `scott_T3_in_K5`, `scott_T3_fails_without_symmetry`, `pruss_L1_in_K`, `pruss_L2_in_K`, `pruss_T1_fails_without_symmetry`, `ModalStrength.lean`. (That file also proves `pruss_T1_in_KB4` and `prussNE_of_identity`, which this paper does not discuss.)
-- **§4.2 What can be proved constructively** (Theorem 4.1). `constructive_axiom_5`, `constructive_ScottAxioms_consistent`, `constructive_Goedel_inconsistent`, `constructive_PosTop`, `constructive_NegBot`, `constructive_T1_double_negation`, `anderson1990_T2`, `ConstructiveAnalysis.lean`; `T2_double_negation`, `T3_double_negation`, `collapse_double_negation`, `ClassicalStrength.lean`.
+- **§4.2 What can be proved constructively** (Theorem 4.1). `constructive_anselm_proslogion_III`, `AnselmVariant.lean`; `plantinga_T2`, `PlantingaVariant.lean`; `constructive_axiom_M`, `constructive_axiom_B`, `constructive_axiom_4`, `constructive_axiom_5`, `constructive_ScottAxioms_consistent`, `constructive_Goedel_inconsistent`, `constructive_PosTop`, `constructive_NegBot`, `constructive_T1_double_negation`, `anderson1990_T2`, `ConstructiveAnalysis.lean`; `T2_double_negation`, `T3_double_negation`, `collapse_double_negation`, `ClassicalStrength.lean`.
 - **§4.3 What cannot be proved constructively** (Theorem 4.2 and Remark 4.3). For part (1): `T1_iff_em`, `T2_iff_em`, `T3_iff_em`, `possible_existence_iff_em`, `collapse_iff_em`, with the models `model_exists`, `model_individuals`, `model_worlds`; for part (2): `A1Disjunctive_of_implied`, `T1_disjunctive`, `T3_disjunctive`, `collapse_disjunctive`, `ClassicalStrength.lean`. Earlier versions of these results, which start from the double negation of excluded middle: `ExcludedMiddle`, `scott_model_of_not_not_em`, `scott_model_T2`, `scott_model_collapse`, `T1_implies_em_stable`, `T2_implies_em_stable`, `T3_implies_em_stable`, `possible_existence_implies_em_stable`, `collapse_implies_em_stable`; for part (2): `A1Disjunctive`, `A1Disjunctive_implies_A1`, `WeakExcludedMiddle`, `A1Disjunctive_of_weak_em`, `T1_disjunctive_implies_em`, `T3_disjunctive_implies_em`, `collapse_disjunctive_implies_em`; for the remark: `constructive_T2_of_A1Disjunctive`, `constructive_T1_dual_possibility`. The theorem itself, about derivations in intuitionistic higher-order logic: `no_constructive_proof`, `no_constructive_proof_disjunctive`, `em_not_derivable`, with soundness (`sound_later`, `sound_now`), the check that the formulas mean the same as `ScottAxioms` (`scott_std`), and the derivation of T2 from the disjunctive A1 (`T2_derivable_disjunctive`), `NoConstructiveProof.lean`.
 - **§5 The source of modal collapse: the ultrafilter.** `positiveUltrafilter`, `positive_ultrafilter_is_eval`, `positiveFilter_eq_principal`, `UltrafilterResults.lean`.
-- **§5 The source of modal collapse: the generalised intensional system** (Theorem 5.1 and Remark 5.2). `fittingExt_no_modal_collapse`, `fitting_T3`, `fitting_no_general_modal_collapse`, `fitting_collapse_of_constant`, `fitting_modal_collapse_surjective`, `fitting_collapse_without_constant`, `FittingIntensionalLogic.lean`; `rigid_iff_collapse_of_ultrafilter`, `UltrafilterResults.lean`. Here `fitting_*` refers to the generalised intensional system, and `fittingExt_*` to Fitting's own system.
-- **§6 Begging the question** (Proposition 6.1). `A2_iff_T3`, `A3_iff_T3`, `A4_iff_T3`, `A5_iff_T3`, `A1_not_from_T3`, `A5_not_from_A1_A2_A3_T3`, `A1_half_iff_T3`, `scott_iff_A1_A4_T3`, `henkinScott_iff_A1_A4_T3`, `henkin_A1_not_from_T3`, `henkin_A4_not_from_T3`, `henkin_T3_needs_A4`.
+- **§5 The source of modal collapse: the generalised intensional system** (Theorem 5.1 and Remark 5.2). `fittingExt_no_modal_collapse`, `fitting_T1`, `fitting_T2`, `fitting_T3`, `fitting_no_general_modal_collapse`, `fitting_collapse_of_constant`, `fitting_modal_collapse_surjective`, `fitting_collapse_without_constant`, `FittingIntensionalLogic.lean`; `rigid_iff_collapse_of_ultrafilter`, `UltrafilterResults.lean`. Here `fitting_*` refers to the generalised intensional system, and `fittingExt_*` to Fitting's own system.
+- **§6 Begging the question** (Proposition 6.1). `A2_iff_T3`, `A3_iff_T3`, `A4_iff_T3`, `A5_iff_T3`, `A1_not_from_T3`, `A2_from_A1_T3`, `A3_from_A1_T3`, `A5_not_from_A1_A2_A3_T3`, `A1_half_iff_T3`, `scott_iff_A1_A4_T3`, `henkinScott_iff_A1_A4_T3`, `henkin_A1_not_from_T3`, `henkin_A4_not_from_T3`, `henkin_T3_needs_A4`.
 
 Neither paper discusses Oppy's parody (`OppyParody.lean`), Gaunilo's island and Kant's objection (`AdditionalObjections.lean`), the category-theoretic perspective (`CategoryTheoreticPerspective.lean`) or the cosmological arguments (`ModalCosmologicalArguments.lean`).
 
@@ -709,10 +711,9 @@ intended backtracking. The lesson generalises to any tactic cascade built on
 automation that can rewrite a goal without finishing it: combinator-based
 fallback is only sound if every branch is all-or-nothing.
 
-### Minimal Mathlib Dependency
-Core files import only `Mathlib.Tactic`. Full Mathlib is imported only in
-`UltrafilterResults.lean` and `FirstOrderModalLogic.lean` where mathematical
-content is needed.
+### Mathlib Dependency
+`ModalLogic.lean`, which defines the embedding, imports only `Mathlib.Tactic`.
+Ten other files, among them `ScottVariant.lean`, import full Mathlib.
 
 ## Consistency vs. Inconsistency
 
@@ -729,13 +730,15 @@ Scott's fix adds the conjunct `φ x` to the definition of essence.
 ## Dependencies
 
 - **Lean**: 4.28.0
-- **Mathlib**: v4.28.0 (only `Mathlib.Tactic` for core files; full Mathlib for
-  ultrafilter and first-order modal logic files)
+- **Mathlib**: v4.28.0 (`ModalLogic.lean` needs only `Mathlib.Tactic`; ten other
+  files import full Mathlib)
 
 ## Building
 
 ```bash
-lake build          # Build the full project
+lake exe cache get              # Download the compiled Mathlib files
+lake build                      # Build the full project
+lake env lean AxiomAudit.lean   # Report the axioms used by each result
 ```
 
 ## Future Directions
@@ -743,11 +746,8 @@ lake build          # Build the full project
 - **Deep Embedding**: Implement a deep embedding for soundness/completeness results
 - **Computational Model Enumeration**: Systematically enumerate models over small finite frames
 - **Non-Classical Logics**: Intuitionistic, paraconsistent, or many-valued modal logic
-- ~~**Category-Theoretic Perspective**~~: ✅ Done — Boolean algebra homomorphism, representability, Galois connection, Stone duality (`CategoryTheoreticPerspective.lean`)
 - **General Modal Logic Library**: Extract `ModalLogic.lean` and `ModalProver.lean` into a standalone library
 - **Additional Historical Variants**: Further reconstructions (e.g., Duns Scotus, contemporary variants)
-- ~~**Fitting's Intensional Logic Approach**~~: ✅ Done — Fitting's own extensional variant (`FittingExtensional.lean`), and a more general intensional framework with an extension map: T1–T3, no general modal collapse, extensional adequacy (`FittingIntensionalLogic.lean`)
-- ~~**Cosmological Arguments**~~: ✅ Done — Pruss's BCCF argument, Koons's causal axioms, connection to ontological argument, Hume's and composition objections (`ModalCosmologicalArguments.lean`)
 
 ## Documentation
 
@@ -761,7 +761,7 @@ lake build          # Build the full project
 - Anselm of Canterbury (1078). *Proslogion*. Chapters II–III.
 - Benzmüller, Christoph, and Dana Scott. 2025. “Notes on Gödel’s and Scott’s Variants of the Ontological Argument”. Monatshefte Für Mathematik 208 (4): 569-611. https://doi.org/10.1007/s00605-025-02078-x.
 - Pruss, A. R. (2009). "A Gödelian Ontological Argument Improved." *Religious Studies*, 45, 347–353.
-- Pruss, A. R. (2012). "A Gödelian Ontological Argument Improved Even More." In *Ontological Proofs Today*, ed. M. Szatkowski, Ontos Verlag, 203–211.
+- Pruss, A. R. (2012). "A Gödelian Ontological Argument Improved Even More." In *Ontological Proofs Today*, ed. M. Szatkowski, Ontos Verlag, 203–212.
 - Anderson, C. A. (1990). "Some emendations of Gödel's ontological proof." *Faith and Philosophy*, 7(3), 291–303.
 - Leibniz, G. W. (1676). "Quod Ens Perfectissimum Existit."
 - Malcolm, N. (1960). "Anselm's Ontological Arguments." *Philosophical Review*, 69(1), 41–62.
