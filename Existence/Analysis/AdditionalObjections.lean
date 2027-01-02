@@ -20,8 +20,8 @@ argument:
 2. **Kant's "existence is not a predicate" objection** (1781)
 3. **Rowe's modal objection** (1976)
 
-Each objection is formalized as a collection of theorems that make precise the
-logical content of the philosophical criticism.
+For each objection the file proves some statements in the embedding that relate to
+it. They do not settle what the objection says.
 
 ## Part I: Gaunilo's Lost Island (1078)
 
@@ -54,18 +54,11 @@ definition of God-likeness.
 In our shallow embedding, this objection has a precise formal manifestation:
 - The existence predicate `E : ι → W → Prop` is a property like any other —
   it can be declared "positive" and included in God-likeness.
-- We formalize Kant's objection by showing that if existence is treated as a
-  positive property (which Scott's axioms allow), then **every existing entity
-  trivially satisfies the existence component** of God-likeness — existence adds
-  no distinguishing information.
-- We prove that existence is **automatically positive** under Scott's axioms (via
-  A2 closure), formalizing the Kantian worry that the framework smuggles existence
-  into the definition.
-- We show that the substantive content of the argument lies entirely in the
-  **non-existence properties** — existence is logically inert in the definition
-  of God-likeness.
-- We construct a model where existence is positive but does not help distinguish
-  God-like from non-God-like entities, making Kant's point precise.
+- Existence is positive under Scott's axioms, by A2 (`kant_existence_is_positive`),
+  and every God-like individual of a model exists.
+- Scott's axioms depend only on the extension of `E`
+  (`scottAxioms_congr_existence`), and they have a model in which every individual
+  exists at every world (`scott_model_constant_existence`).
 
 ## Part III: Rowe's Modal Objection (1976)
 
@@ -194,12 +187,11 @@ theorem gaunilo_response_axioms_not_entailed :
   gaunilo_not_entailed
 
 /-
-**Gaunilo's conceivability challenge**: The conceivability premise (A1)
-    is where the parody is philosophically weakest. We show there exist
-    models where God satisfies A1 but an "island" predicate does not —
-    i.e., conceivability is not a logical triviality.
+A model of Anselm's axioms for `G` in which another predicate, here the empty one, is
+    nowhere instantiated. So the possibility premise for a second predicate does not
+    follow from Anselm's axioms for `G`.
 -/
-theorem gaunilo_conceivability_challenge :
+theorem anselm_model_other_predicate_empty :
     ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
       (G Island : ι → W → Prop),
     AnselmAxioms W ι R E G ∧
@@ -302,17 +294,11 @@ In the shallow embedding, existence is explicitly a property (`E : ι → W → 
 This is both a strength (makes the role of existence transparent) and a weakness
 (it treats existence as a predicate, which Kant denies). We formalize both sides. -/
 
-/-- **Kant's substitution invariance**: The shallow embedding treats existence
-    purely extensionally. If two predicates `E` and `E'` agree on all individuals
-    at all worlds, then any `ScottAxioms` instance with `E` can be transferred to
-    one with `E'`. More substantively, the axiom system's logical content depends
-    only on the *extension* of the existence predicate, not on its identity —
-    confirming Kant's point that existence has no special intensional character.
-
-    This is non-trivial because `E` appears inside the definitions of `Essence`
-    and `NecExistence` (used in axioms A2 and A5), so the proof must show that
-    extensional agreement propagates through these derived concepts. -/
-theorem kant_no_type_distinction {W ι : Type} {R : W → W → Prop}
+/-- Scott's axioms depend only on the extension of the existence predicate: if `E` and
+    `E'` agree on all individuals at all worlds, a model with `E` is a model with `E'`.
+    The proof does not use function extensionality; `E` occurs in `Essence` and
+    `NecExistence`, and the agreement is carried through both. -/
+theorem scottAxioms_congr_existence {W ι : Type} {R : W → W → Prop}
     {E E' : ι → W → Prop} {P : (ι → W → Prop) → W → Prop}
     (SA : ScottAxioms W ι R E P)
     (h : ∀ x w, E x w ↔ E' x w) :
@@ -336,18 +322,13 @@ theorem kant_no_type_distinction {W ι : Type} {R : W → W → Prop}
     exact ⟨z, (h z u).mp hEz, hφz⟩
 
 /-
-**Existence is not distinguished by the axiom system**: Scott's axioms treat
-    `E` symmetrically with other properties — it appears only in the actualist
-    quantifiers. In particular, `E` itself can be replaced by any property without
-    affecting the *logical structure* of the axioms (only the philosophical
-    interpretation changes).
+Scott's axioms have a model in which every individual exists at every world, so that
+    the actualist quantifiers are the possibilist ones.
 -/
-theorem kant_existence_not_privileged :
+theorem scott_model_constant_existence :
     ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
       (P : (ι → W → Prop) → W → Prop),
     Nonempty W ∧ Nonempty ι ∧ ScottAxioms W ι R E P ∧
-    -- E is just `fun _ _ => True` (universal existence), making the actualist
-    -- quantifiers equivalent to possibilist ones. Existence adds nothing.
     (∀ x w, E x w) := by
   refine ⟨Unit, Unit, fun _ _ => True, fun _ _ => True, fun φ w => φ () w,
     ⟨()⟩, ⟨()⟩, ?_, fun _ _ => trivial⟩

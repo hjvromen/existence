@@ -25,15 +25,10 @@
 'auto_dia_disj_dist' depends on axioms: [propext]
 'ho_godlike_implies_fo' does not depend on any axioms
 'fo_godlike_strictly_weaker' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A3_inexpressible_fo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A3_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A3_independence_no_god' depends on axioms: [propext, Classical.choice, Quot.sound]
 'cantor_signature_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'cantor_signature_incomplete_modal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'godlike_requires_property_quant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'A3_is_impredicative' does not depend on any axioms
-'essence_requires_property_quant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ho_features_catalogue' depends on axioms: [propext, Quot.sound]
 'S5_possible_necessary_implies_necessary' does not depend on any axioms
 'S5_possible_implies_necessarily_possible' does not depend on any axioms
 'S5_necessary_iterates' does not depend on any axioms
@@ -164,13 +159,11 @@
 'hartshorne_via_S5_bridge' does not depend on any axioms
 'hartshorne_implies_anselm' does not depend on any axioms
 'malcolm_implies_hartshorne' does not depend on any axioms
-'plantinga_implies_hartshorne' does not depend on any axioms
 'malcolm_T1' depends on axioms: [propext, Quot.sound]
 'MalcolmAxioms_consistent' depends on axioms: [propext, Quot.sound]
 'malcolm_no_modal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'malcolm_god_necessary' depends on axioms: [propext, Quot.sound]
 'malcolm_iff_conclusion' depends on axioms: [propext, Quot.sound]
-'plantinga_implies_malcolm' does not depend on any axioms
 'malcolm_implies_anselm' does not depend on any axioms
 'anselm_proslogion_II' does not depend on any axioms
 'anselm_proslogion_III' does not depend on any axioms
@@ -207,7 +200,6 @@
 'descartes_supremely_perfect_is_perfection' does not depend on any axioms
 'descartes_worlds_collapse' depends on axioms: [propext]
 'leibniz_implies_descartes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'maydole_implies_descartes' does not depend on any axioms
 'spinoza_prop11' does not depend on any axioms
 'spinoza_prop14' does not depend on any axioms
 'spinoza_god_self_caused' does not depend on any axioms
@@ -232,13 +224,13 @@
 'gaunilo_scott_parody' depends on axioms: [propext, Classical.choice, Quot.sound]
 'gaunilo_nontrivial_parody' depends on axioms: [propext, Quot.sound]
 'gaunilo_response_axioms_not_entailed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'gaunilo_conceivability_challenge' depends on axioms: [propext, Quot.sound]
+'anselm_model_other_predicate_empty' depends on axioms: [propext, Quot.sound]
 'kant_existence_is_positive' does not depend on any axioms
 'kant_existence_redundant_in_godlike' does not depend on any axioms
 'kant_existence_entailed_by_godlike' does not depend on any axioms
 'kant_positive_beyond_existence' depends on axioms: [propext, Quot.sound]
-'kant_no_type_distinction' does not depend on any axioms
-'kant_existence_not_privileged' does not depend on any axioms
+'scottAxioms_congr_existence' does not depend on any axioms
+'scott_model_constant_existence' does not depend on any axioms
 'rowe_S5_collapse' does not depend on any axioms
 'rowe_S5_equiv' does not depend on any axioms
 'rowe_possibility_equiv_necessity' does not depend on any axioms
@@ -490,7 +482,7 @@
 'pruss_T1_fails_without_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'scott_parody_joint_inconsistent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'scott_no_anti_god' depends on axioms: [propext, Classical.choice, Quot.sound]
-'parody_structural_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T3_any_predicate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'antiGodlike_eq_godlike_dual' does not depend on any axioms
 'antiGodlike_has_all_negative' does not depend on any axioms
 'dualP_iff_not_pos' does not depend on any axioms
@@ -812,7 +804,9 @@
 'HenkinSemantics.ConstantAt.move' does not depend on any axioms
 'HenkinSemantics.henkinDescartes_of_descartesFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HenkinSemantics.henkinDescartes_iff_descartesFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
-'HenkinSemantics.henkinDescartes_iff_descartesFrame_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HenkinSemantics.henkinDescartes_iff_descartesFrame_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'HenkinSemantics.henkinDescartes_iff_tier_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HenkinSemantics.eval_trans' depends on axioms: [propext, Quot.sound]
 'HenkinSemantics.Comprehensive.perfOf' depends on axioms: [propext, Quot.sound]

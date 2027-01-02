@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Huub Vromen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Huub Vromen
+-/
+
 import Existence.Variants.SpinozaVariant
 import Existence.Variants.AnselmVariant
 
@@ -375,7 +381,6 @@ theorem constructive_malcolm_T1 {W ι : Type} {R : W → W → Prop} {E : ι →
   | inl h_imp => exact absurd ⟨x₀, hx₀⟩ (h_imp v₀ hv₀R)
   | inr h_nec => exact h_nec v hv
 
-#print axioms constructive_malcolm_T1
 
 /-- **Malcolm's consistency is constructive**: The model construction uses no
     classical reasoning. -/
@@ -389,7 +394,6 @@ theorem constructive_MalcolmAxioms_consistent :
       impossible_or_necessary := fun _ => Or.inr (fun _ _ => ⟨(), trivial, trivial⟩)
       possibility := fun _ => ⟨(), trivial, (), trivial, trivial⟩ }⟩
 
-#print axioms constructive_MalcolmAxioms_consistent
 
 /-- **Spinoza's Prop. 11 is constructive**: The necessary existence of God follows
     from the axioms using only S5 frame properties (transitivity, symmetry) without
@@ -404,7 +408,6 @@ theorem constructive_spinoza_prop11 {W ι : Type} {R : W → W → Prop}
   have hSub := SA.S_prop7 v₀ x₀ hx₀ v hRv₀v
   exact ⟨x₀, hSub.1, hSub⟩
 
-#print axioms constructive_spinoza_prop11
 
 /-- **Spinoza's Prop. 14 (uniqueness) is constructive**: Substance monism follows
     directly from S_prop5 without classical reasoning. -/
@@ -415,7 +418,6 @@ theorem constructive_spinoza_prop14 {W ι : Type} {R : W → W → Prop}
     x = y :=
   SA.S_prop5 w x y hx hy
 
-#print axioms constructive_spinoza_prop14
 
 /-- **Hartshorne's T1 is constructive**: The main theorem follows from H1, H2, and
     S5 frame properties without classical reasoning. -/
@@ -427,7 +429,6 @@ theorem constructive_hartshorne_T1 {W ι : Type} {R : W → W → Prop} {E : ι 
   have h_nec := HA.H1 v₀ hv₀G
   exact h_nec v (HA.R_trans v₀ w v (HA.R_symm w v₀ hv₀R) hv)
 
-#print axioms constructive_hartshorne_T1
 
 /-- **Plantinga → Malcolm is constructive**: The derivation transfers axioms
     directly without classical reasoning. -/
@@ -441,7 +442,6 @@ theorem constructive_plantinga_implies_malcolm {W ι : Type} {R : W → W → Pr
   impossible_or_necessary := fun w => Or.inr (fun v hv => plantinga_T2 PA w v hv)
   possibility := PA.possibility
 
-#print axioms constructive_plantinga_implies_malcolm
 
 /-- **Hartshorne → Malcolm is constructive**: The axiom transformation is direct.
     We always take the "necessary" disjunct: H2 gives a world v₀ with God,
@@ -458,7 +458,6 @@ theorem constructive_hartshorne_implies_malcolm {W ι : Type} {R : W → W → P
     exact HA.H1 v₀ hv₀G v (HA.R_trans v₀ w v (HA.R_symm w v₀ hv₀R) hv))
   possibility := HA.H2
 
-#print axioms constructive_hartshorne_implies_malcolm
 
 -- Anselm's constructive results are proved in AnselmVariant.lean:
 #check @constructive_anselm_proslogion_III

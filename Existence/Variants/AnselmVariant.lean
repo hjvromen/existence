@@ -394,7 +394,6 @@ theorem constructive_anselm_proslogion_III {W ι : Type} {R : W → W → Prop}
   obtain ⟨v₀, hv₀R, hv₀G⟩ := AA.A1_conceivability w
   exact AA.A2_necessary_if_exists v₀ hv₀G v (AA.R_trans v₀ w v (AA.R_symm w v₀ hv₀R) hv)
 
-#print axioms constructive_anselm_proslogion_III
 
 /--
 **Constructive Proslogion II**: Existence in reality is also constructive —
@@ -406,7 +405,6 @@ theorem constructive_anselm_proslogion_II {W ι : Type} {R : W → W → Prop}
   intro w
   exact constructive_anselm_proslogion_III AA w w (AA.R_refl w)
 
-#print axioms constructive_anselm_proslogion_II
 
 /--
 **Constructive consistency**: Anselm's consistency proof is constructive. -/
@@ -420,7 +418,6 @@ theorem constructive_AnselmAxioms_consistent :
       A1_conceivability := fun _ => ⟨(), trivial, (), trivial, trivial⟩
       A2_necessary_if_exists := fun _ _ _ _ => ⟨(), trivial, trivial⟩ }⟩
 
-#print axioms constructive_AnselmAxioms_consistent
 
 /-! ## S5 Bridge Principle
 

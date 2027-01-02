@@ -197,7 +197,7 @@ theorem positiveFilter_eq_principal {W ι : Type} {R : W → W → Prop} {E : ι
   ext;
   apply Iff.intro;
   · exact fun h => by simpa using godlike_mem_of_positive SA w g hg _ h;
-  · -- If $g \in S$, then by the definition of Godlike, $S$ is positive.
+  · -- If g ∈ S, then by the definition of Godlike, S is positive.
     intro hS
     apply positive_of_godlike_mem SA w g hg;
     aesop

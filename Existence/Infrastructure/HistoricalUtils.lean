@@ -188,25 +188,9 @@ theorem godlike_is_supreme {W ι : Type} {R : W → W → Prop} {E : ι → W �
   have hNE := hG (NecExistence R E) (SA.A5 w)
   -- God-likeness is an essence of God-like entities (T2)
   have hEss : Essence R E (Godlike P) x w := T2 SA w x hG
-  -- NecExistence says: for any essence φ, φ is necessarily exemplified
-  -- The Essence definition includes E x w (via Godlike → all positive props → E)
-  -- Actually, Essence includes φ x w, so Godlike P x w, which means x has all
-  -- positive properties. NecExistence gives ∃ y, E y v ∧ Godlike P y v.
-  -- But we need E x v specifically. We use that Essence entails all properties
-  -- of x are entailed by Godlike, and the exemplifier must share those properties.
-  -- The key insight: from Essence, any y that is Godlike at v has all properties
-  -- that x has. In particular, the property (fun z _ => z = x) — but this only
-  -- works if we can show identity propagation.
-  -- Simpler: from NecExistence and the essence, we get ∃ y with Godlike P y v.
-  -- From the essence definition, Godlike P y v implies all properties of x hold
-  -- for y. The property (E · w) applied: E x w holds, essence says if E y v and
-  -- Godlike P y v then E x w... that's not quite right.
-  -- Let's use the property (fun z _ => E z v) — but that doesn't directly work.
-  -- Actually: use the property "fun z w' => z = x" — x has this property at w.
-  -- By essence, ∀ v, R w v → ∀ y, E y v → Godlike P y v → y = x.
-  -- So the exemplifier y at v must equal x, hence E x v.
+  -- By necessary existence, some God-like `y` exists at `v`. The property of being
+  -- identical with `x` is a property of `x` at `w`, so by the essence `y = x`.
   obtain ⟨ y, hy ⟩ := hNE ( Godlike P ) hEss v hv;
-  -- By the definition of Essence, since x is God-like at w and y is God-like at v, and R w v, we have that x = y.
   have hxy : x = y := by
     have hEss' := hEss.2 ( fun z _ => z = x ) ; simp_all +decide [ Essence ] ;
     exact Eq.symm ( hEss' v hv y hy.1 hy.2 );

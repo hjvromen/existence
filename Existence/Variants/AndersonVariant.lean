@@ -187,7 +187,7 @@ theorem Anderson_T1 {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
     ∀ w : W, ∀ φ : ι → W → Prop,
     P φ w → ∃ v, R w v ∧ ∃ x, E x v ∧ φ x v := by
   by_contra h;
-  -- By assumption, there exists a world $w$ and a property $\varphi$ such that $P \varphi w$ but $\varphi$ is not exemplified in any accessible world.
+  -- By assumption, there exists a world w and a property φ such that P φ w but φ is not exemplified in any accessible world.
   obtain ⟨w, φ, hP, h_not_exemplified⟩ : ∃ w : W, ∃ φ : ι → W → Prop, P φ w ∧ ∀ v, R w v → ∀ x, E x v → ¬φ x v := by
     push_neg at h; exact h;
   -- By A2, since P φ w and φ entails ¬φ (vacuously — actually φ entails ⊥ via the assumption), we get P(¬φ) w.

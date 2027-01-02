@@ -17,8 +17,10 @@ an essential property actually applies to the entity. This allows the "empty pro
 `λx. ⊥` (which is false for all entities) to be an essence of every entity, leading
 to a contradiction via the necessary existence axiom.
 
-This inconsistency was originally discovered automatically by the theorem prover Leo-II,
-and is discussed in Section 4.2 of Benzmüller & Scott (2025).
+This inconsistency was discovered automatically by the theorem prover Leo-II
+(Benzmüller & Woltzenlogel Paleo, "The inconsistency in Gödel's ontological argument:
+a success story for AI in metaphysics", IJCAI 2016), and is discussed in Section 4.2 of
+Benzmüller & Scott (2025).
 
 ## Scott's Fix
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Huub Vromen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Huub Vromen
+-/
+
 import Existence.Variants.GoedelVariant
 import Existence.Analysis.ModalStrength
 
@@ -66,8 +72,8 @@ documented here for completeness.
 
 - Benzmüller, C. & Scott, D. (2025). "Notes on Gödel's and Scott's variants of
   the ontological argument." *Monatshefte für Mathematik*.
-- Kanckos, A. & Lethen, T. (2019). "The Modal Collapse in Gödel's Ontological
-  Argument." *Studia Logica*.
+- Kanckos, A. & Lethen, T. (2021; online 2019). "The development of Gödel's
+  ontological proof." *The Review of Symbolic Logic*, 14(4), 1011–1029.
 - Anderson, C. A. (1990). "Some emendations of Gödel's ontological proof."
   *Faith and Philosophy*, 7(3), 291–303.
 -/

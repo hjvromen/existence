@@ -152,7 +152,7 @@ theorem axiom_5 : ∀ (φ : F.W → Prop) (w : F.W),
   intro φ w;
   rintro ⟨ v, hv₁, hv₂ ⟩;
   intro u hu;
-  -- Since $R$ is symmetric, we have $R u w$.
+  -- Since R is symmetric, we have R u w.
   have h_symm : F.R u w := by
     exact F.R_symm _ _ hu;
   exact ⟨ v, F.R_trans _ _ _ h_symm hv₁, hv₂ ⟩

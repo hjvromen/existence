@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Huub Vromen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Huub Vromen
+-/
+
 import Existence.Analysis.ConstructiveAnalysis
 
 /-!
@@ -931,9 +937,6 @@ theorem em_not_derivable : ¬ Prv [.not (.not fEM), fWEM] fEM := by
     · exact Classical.em _
   · exact (h.1 .mid).elim id fun k => k.2 trivial
 
-#print axioms no_constructive_proof
-#print axioms no_constructive_proof_disjunctive
-#print axioms em_not_derivable
 
 /-! ## Section 8: A Test of the Logic
 
@@ -1071,6 +1074,5 @@ theorem T2_derivable_disjunctive : Prv scottOr fT2 := by
   · exact .tail _ (.tail _ (.head _))
   · exact .head _
 
-#print axioms T2_derivable_disjunctive
 
 end DeepHOL

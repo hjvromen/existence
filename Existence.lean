@@ -15,9 +15,6 @@ import Existence.Infrastructure.ModalProver
 import Existence.Infrastructure.FirstOrderModalLogic
 import Existence.Infrastructure.HistoricalUtils
 
--- Main entry point
-import Existence.Main
-
 -- Tutorial
 import Existence.Tutorial
 
@@ -55,7 +52,7 @@ import Existence.Analysis.ModalStrength
 import Existence.Analysis.OppyParody
 import Existence.Analysis.SobelHajekObjections
 import Existence.Analysis.UltrafilterResults
-import Existence.Analysis.CategoryTheoreticPerspective
+import Existence.Analysis.BooleanStructure
 import Existence.Analysis.FittingIntensionalLogic
 import Existence.Analysis.ShallowSafety
 import Existence.Analysis.ModalCosmologicalArguments

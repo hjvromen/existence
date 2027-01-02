@@ -1,10 +1,16 @@
+/-
+Copyright (c) 2026 Huub Vromen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Huub Vromen
+-/
+
 import Existence.Variants.ScottVariant
 
 /-!
 # Additional Results from Scott's Axiom System
 
-This file formalizes further consequences of Scott's axiom system, corresponding to
-Step 3 of PLAN.md and additional results from Benzmüller & Scott (2025).
+This file formalizes further consequences of Scott's axiom system, among them
+results from Benzmüller & Scott (2025).
 
 Most core theorems (T1–T3, Modal Collapse, Monotheism, PosTop, NegBot, Consistency)
 are already proved in `ScottVariant.lean`. This file contains the remaining results:

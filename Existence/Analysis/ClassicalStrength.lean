@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Huub Vromen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Huub Vromen
+-/
+
 import Existence.Analysis.ConstructiveAnalysis
 
 /-!
@@ -212,15 +218,4 @@ theorem collapse_disjunctive (H : ∀ (W ι : Type) (R : W → W → Prop) (E : 
 
 end ClassicalStrength
 
-#print axioms ClassicalStrength.T2_double_negation
-#print axioms ClassicalStrength.T3_double_negation
-#print axioms ClassicalStrength.collapse_double_negation
-#print axioms ClassicalStrength.T1_iff_em
-#print axioms ClassicalStrength.T2_iff_em
-#print axioms ClassicalStrength.T3_iff_em
-#print axioms ClassicalStrength.possible_existence_iff_em
-#print axioms ClassicalStrength.collapse_iff_em
-#print axioms ClassicalStrength.T1_disjunctive
-#print axioms ClassicalStrength.T3_disjunctive
-#print axioms ClassicalStrength.collapse_disjunctive
--- Expected: at most propext, no Classical.choice
+-- Axioms (checked in `AxiomAudit.lean`): at most propext, no Classical.choice

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Huub Vromen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Huub Vromen
+-/
+
 import Existence.Variants.GoedelVariant
 import Existence.Variants.PrussVariant
 import Existence.Variants.AndersonVariant
@@ -98,8 +104,7 @@ theorem constructive_axiom_M (F : S5Frame) :
     ∀ (φ : F.W → Prop) (w : F.W), Modal.box F.R φ w → φ w :=
   fun _ w h => h w (F.R_refl w)
 
-#print axioms constructive_axiom_M
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- Axiom B (symmetry): φ → □◇φ. Constructive. -/
 theorem constructive_axiom_B (F : S5Frame) :
@@ -107,8 +112,7 @@ theorem constructive_axiom_B (F : S5Frame) :
     φ w → Modal.box F.R (Modal.dia F.R φ) w :=
   fun _ w hw _ hv => ⟨w, F.R_symm _ _ hv, hw⟩
 
-#print axioms constructive_axiom_B
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- Axiom 4 (transitivity): □φ → □□φ. Constructive. -/
 theorem constructive_axiom_4 (F : S5Frame) :
@@ -116,8 +120,7 @@ theorem constructive_axiom_4 (F : S5Frame) :
     Modal.box F.R φ w → Modal.box F.R (Modal.box F.R φ) w :=
   fun _ _ hφ _ hv u hu => hφ u (F.R_trans _ _ _ hv hu)
 
-#print axioms constructive_axiom_4
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- Axiom 5: ◇φ → □◇φ. Constructive. -/
 theorem constructive_axiom_5 (F : S5Frame) :
@@ -125,8 +128,7 @@ theorem constructive_axiom_5 (F : S5Frame) :
     Modal.dia F.R φ w → Modal.box F.R (Modal.dia F.R φ) w :=
   fun _ _ ⟨v, hv₁, hv₂⟩ _ hu => ⟨v, F.R_trans _ _ _ (F.R_symm _ _ hu) hv₁, hv₂⟩
 
-#print axioms constructive_axiom_5
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-! ## Section 2: Constructive Re-proofs of Gödel's Inconsistency
 
@@ -140,8 +142,7 @@ theorem constructive_empty_essence {W ι : Type} (R : W → W → Prop) (E : ι 
     GoedelEssence R E (fun (_ : ι) (_ : W) => False) x w :=
   fun _ _ _ _ _ _ h => absurd h id
 
-#print axioms constructive_empty_essence
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- NecEx is absurd under Gödel's definition. Constructive. -/
 theorem constructive_NecEx_absurd {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
@@ -152,8 +153,7 @@ theorem constructive_NecEx_absurd {W ι : Type} {R : W → W → Prop} {E : ι �
   obtain ⟨y, _, hf⟩ := h _ h_ess w (R_refl w)
   exact hf
 
-#print axioms constructive_NecEx_absurd
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- Gödel's 1970 axioms are inconsistent. Constructive proof.
 
@@ -177,8 +177,7 @@ theorem constructive_Goedel_inconsistent {W : Type} {ι : Type} {R : W → W →
   -- Step 4: Ax2a gives P(¬⊥) → ¬P(⊥). Contradiction.
   exact (GA.Ax2a w (fun _ _ => False)).mpr hPnegBot hPbot
 
-#print axioms constructive_Goedel_inconsistent
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-! ## Section 3: Constructive Consistency Proofs
 
@@ -192,8 +191,7 @@ theorem constructive_ScottAxioms_consistent :
     Nonempty W ∧ Nonempty ι ∧ ScottAxioms W ι R E P :=
   ScottAxioms_consistent
 
-#print axioms constructive_ScottAxioms_consistent
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- Pruss's axioms are consistent, in the one-world model; that proof uses no
     classical reasoning. -/
@@ -202,8 +200,7 @@ theorem constructive_PrussAxioms_consistent :
     Nonempty W ∧ Nonempty ι ∧ PrussAxioms W ι R P :=
   PrussAxioms_consistent
 
-#print axioms constructive_PrussAxioms_consistent
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- Anderson's axioms are consistent, in the one-world model; that proof uses no
     classical reasoning. -/
@@ -212,8 +209,7 @@ theorem constructive_AndersonOneSidedAxioms_consistent :
     Nonempty W ∧ Nonempty ι ∧ AndersonOneSidedAxioms W ι R E P :=
   AndersonOneSidedAxioms_consistent
 
-#print axioms constructive_AndersonOneSidedAxioms_consistent
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-! ## Section 4: Constructive Re-proofs of Pruss's Frame Lemmas
 
@@ -230,8 +226,7 @@ theorem constructive_Pruss_L3 {W ι : Type} {R : W → W → Prop}
     fun u hu => hF₂ u (R_trans _ _ _ hv hu),
     fun u hu => hF₃ u (R_trans _ _ _ hv hu)⟩
 
-#print axioms constructive_Pruss_L3
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- EssHas is invariant across S5-accessible worlds. Constructive. -/
 theorem constructive_EssHas_invariant {W ι : Type} {R : W → W → Prop}
@@ -243,8 +238,7 @@ theorem constructive_EssHas_invariant {W ι : Type} {R : W → W → Prop}
     ⟨fun h u hu => h u (R_trans _ _ _ hR hu),
      fun h u hu => h u (R_trans _ _ _ (R_symm _ _ hR) hu)⟩
 
-#print axioms constructive_EssHas_invariant
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- □A(x) → □□A(x) (S4 property). Constructive. -/
 theorem constructive_EssHas_entails_EssEssHas {W ι : Type} {R : W → W → Prop}
@@ -253,8 +247,7 @@ theorem constructive_EssHas_entails_EssEssHas {W ι : Type} {R : W → W → Pro
     EssHas R A x w → EssHas R (EssHas R A) x w :=
   fun _A _x _w h _ hv u hu => h u (R_trans _ _ _ hv hu)
 
-#print axioms constructive_EssHas_entails_EssEssHas
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-! ## Section 5: Constructive Countermodel to Modal Collapse
 
@@ -281,8 +274,7 @@ theorem constructive_Pruss_no_modal_collapse :
     }
   · exact ⟨fun w => w = true, true, false, trivial, rfl, Bool.noConfusion⟩
 
-#print axioms constructive_Pruss_no_modal_collapse
--- Expected: propext (from Bool/Subsingleton reasoning), no Classical.choice
+-- Axioms (checked in `AxiomAudit.lean`): propext (from Bool/Subsingleton reasoning), no Classical.choice
 
 /-! ## Section 6: Anderson's Constructive Results
 
@@ -306,8 +298,7 @@ theorem constructive_AndersonGodlike_implies_Godlike {W ι : Type}
     AndersonGodlike R P x w → Godlike P x w :=
   fun hAG φ hP => hAG w (R_refl w) φ hP
 
-#print axioms constructive_AndersonGodlike_implies_Godlike
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- Anderson-Godlike is necessarily Anderson-Godlike (S5). Constructive. -/
 theorem constructive_AndersonGodlike_necessary {W ι : Type}
@@ -316,8 +307,7 @@ theorem constructive_AndersonGodlike_necessary {W ι : Type}
     AndersonGodlike R P x w → ∀ v, R w v → AndersonGodlike R P x v :=
   fun hAG v hv u hu => hAG u (R_trans w v u hv hu)
 
-#print axioms constructive_AndersonGodlike_necessary
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-! ## Section 7: Constructive NegBot and PosTop
 
@@ -338,8 +328,7 @@ theorem constructive_NegBot {W ι : Type} {R : W → W → Prop} {E : ι → W �
     -- A1 applied to ⊥: P(¬⊥) → ¬P(⊥)
     (SA.A1 w (fun _ _ => False)).mpr hPnegBot hPbot
 
-#print axioms constructive_NegBot
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- P(⊤) holds under Scott's axioms. Constructive.
 
@@ -353,8 +342,7 @@ theorem constructive_PosTop {W ι : Type} {R : W → W → Prop} {E : ι → W �
       (SA.A1 w (fun _ _ => False)).mp (constructive_NegBot SA w)
     SA.A2 w _ _ hPnegBot (fun _ _ _ _ _ => trivial)
 
-#print axioms constructive_PosTop
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- Scott A1 implies Anderson A1 (no property and its negation are both positive).
     Constructive. -/
@@ -363,8 +351,7 @@ theorem constructive_Scott_implies_Anderson_A1 {W ι : Type} {R : W → W → Pr
     ∀ w : W, ∀ φ : ι → W → Prop, ¬(P φ w ∧ P (fun x v => ¬ φ x v) w) :=
   fun w φ ⟨hP, hPneg⟩ => (SA.A1 w φ).mpr hPneg hP
 
-#print axioms constructive_Scott_implies_Anderson_A1
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-! ## Section 8: Where the Existence Theorems Use Classical Logic
 
@@ -421,8 +408,7 @@ theorem constructive_T1_double_negation {W ι : Type} {R : W → W → Prop}
     -- Contradicts NegBot
     constructive_NegBot SA w hPbot
 
-#print axioms constructive_T1_double_negation
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- **Double-negation translation of Pruss L1**: Positive properties are
     not-not-compossible. Constructive. -/
@@ -435,8 +421,7 @@ theorem constructive_Pruss_L1_dn {W ι : Type} {R : W → W → Prop}
       fun v hv x hAx hBx => h_not ⟨v, hv, x, hAx, hBx⟩
     PA.F1 w B hB (PA.F2 w A _ hA h_entail)
 
-#print axioms constructive_Pruss_L1_dn
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-! ## Section 9: Pruss L5 — Constructive
 
@@ -453,8 +438,7 @@ theorem constructive_Pruss_L5 {W ι : Type} {R : W → W → Prop}
     PA.F2 v (EssHas R A) (EssHas R (EssHas R A)) hEA
       (fun _u _hu _y hy _w' hw' w'' hw'' => hy w'' (PA.R_trans _ _ _ hw' hw''))
 
-#print axioms constructive_Pruss_L5
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-! ## Section 10: T1 and T3 Have No Constructive Proof
 
@@ -486,8 +470,7 @@ theorem scott_model_of_not_not_em (h : ¬¬ ExcludedMiddle) :
   A4 := fun _ _ hφ _ _ => hφ
   A5 := fun _ hN => h fun hl => hN fun _ hess _ _ => ⟨(), hl, hess.1⟩
 
-#print axioms scott_model_of_not_not_em
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- If T1 follows from Scott's axioms, then excluded middle follows from its double
     negation. -/
@@ -500,8 +483,7 @@ theorem T1_implies_em_stable
     (fun _ _ => True) (fun hn => hn trivial)
   hl
 
-#print axioms T1_implies_em_stable
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- If T3 follows from Scott's axioms, then excluded middle follows from its double
     negation. -/
@@ -513,8 +495,7 @@ theorem T3_implies_em_stable
   let ⟨_, hl, _⟩ := hT3 _ _ _ _ _ (scott_model_of_not_not_em h) () () trivial
   hl
 
-#print axioms T3_implies_em_stable
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- If the possible existence of a God-like being follows from Scott's axioms, then
     excluded middle follows from its double negation. -/
@@ -526,8 +507,7 @@ theorem possible_existence_implies_em_stable
   let ⟨_, _, _, hl, _⟩ := hC _ _ _ _ _ (scott_model_of_not_not_em h) ()
   hl
 
-#print axioms possible_existence_implies_em_stable
--- Expected: does not depend on any axioms
+-- Axioms (checked in `AxiomAudit.lean`): does not depend on any axioms
 
 /-- The propositions that are equal to `True` or to excluded middle. -/
 def TrueOrEM : Type := {p : Prop // p = True ∨ p = ExcludedMiddle}
@@ -594,9 +574,7 @@ theorem collapse_implies_em_stable
   have he := hMC _ _ _ _ _ (scott_model_collapse h) (fun v => v = .top) .top .em trivial rfl
   (congrArg Subtype.val he : ExcludedMiddle = True).mpr trivial
 
-#print axioms T2_implies_em_stable
-#print axioms collapse_implies_em_stable
--- Expected: propext only, no Classical.choice
+-- Axioms (checked in `AxiomAudit.lean`): propext only, no Classical.choice
 
 /-! ## Section 11: Other Formulations of A1 and of Possibility
 
@@ -676,9 +654,4 @@ theorem collapse_disjunctive_implies_em
     (fun v => v = .top) .top .em trivial rfl
   (congrArg Subtype.val he : ExcludedMiddle = True).mpr trivial
 
-#print axioms constructive_T2_of_A1Disjunctive
-#print axioms constructive_T1_dual_possibility
-#print axioms T1_disjunctive_implies_em
-#print axioms T3_disjunctive_implies_em
-#print axioms collapse_disjunctive_implies_em
--- Expected: at most propext, no Classical.choice
+-- Axioms (checked in `AxiomAudit.lean`): at most propext, no Classical.choice

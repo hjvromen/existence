@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Restore Lean cache
-        uses: actions/cache@v5 
+        uses: actions/cache@v5
         with:
           path: |
             ~/.elan
@@ -61,4 +61,20 @@ jobs:
           if [ -n "$other" ]; then
             echo "::error::Unexpected axiom found in audit output: $other"; exit 1;
           fi
-          echo "Axiom audit passed: standard axioms only."
+          # Guard: the output must equal the stored log, so that a proof that is
+          # described as constructive cannot start to use Classical.choice unnoticed.
+          # A list of axioms may be printed over several lines; join those first.
+          join() { awk '/^ /{printf "%s", $0; next} {if (NR>1) print ""; printf "%s", $0} END{print ""}' "$1"; }
+          if ! diff <(join audit_output.txt) <(join ci/audit_output.txt); then
+            echo "::error::Audit output differs from ci/audit_output.txt"; exit 1;
+          fi
+          echo "Axiom audit passed: standard axioms only, output as stored."
+
+      - name: Axiom audit for ShallowSafety
+        run: |
+          lake env lean AxiomAuditShallowSafety.lean > audit_ss.txt 2>&1 || {
+            echo "::error::AxiomAuditShallowSafety.lean failed to check"; cat audit_ss.txt; exit 1;
+          }
+          diff audit_ss.txt ci/axioms_shallowsafety.log || {
+            echo "::error::Audit output differs from ci/axioms_shallowsafety.log"; exit 1;
+          }

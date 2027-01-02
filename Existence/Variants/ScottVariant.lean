@@ -135,7 +135,7 @@ theorem T3 {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
     have h_nec_ex : P (NecExistence R E) v₀ := by
       exact SA.A5 v₀;
     exact hx₀.2 _ h_nec_ex;
-  -- For any v with R w v, we need ∃ x, E x v ∧ Godlike P x v. Since R w v₀ and R w v, by symmetry R v R w, wait...
+  -- For any v with R w v we need ∃ x, E x v ∧ Godlike P x v. From R w v₀ and R w v we get R v₀ v by symmetry and transitivity.
   intro v hv
   have hv₀v : R v₀ v := by
     exact SA.R_trans _ _ _ ( SA.R_symm _ _ hv₀.1 ) hv;
@@ -211,7 +211,7 @@ theorem Monotheism {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
 /-! ## Consistency
 
 We construct a model satisfying all of Scott's axioms to demonstrate consistency.
-The model has one world, one entity, and the positive properties are exactly `{λx.⊤}`. -/
+The model has one world and one entity, and a property is positive iff the entity has it. -/
 
 /-
 Consistency: Scott's axioms are satisfiable, in a model with one world and one

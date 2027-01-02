@@ -8,81 +8,42 @@ import Existence.Variants.ScottVariant
 import Mathlib
 
 /-!
-# Connecting to First-Order Modal Logic
+# Restricting Positivity to a Signature; Independence of A3
 
-The ontological argument, as formalized in this project, is conducted in
-Higher-Order Modal Logic (HOML) where quantification ranges over *all*
-properties of individuals (`∀ φ : ι → W → Prop, ...`). This file investigates
-whether the argument could instead be carried out in First-Order Modal Logic
-(FOML), where quantification is restricted to individuals and a fixed set of
-predicate symbols.
-
-## Key Distinction: FOML vs HOML
-
-In **First-Order Modal Logic (FOML)**:
-- Individual variables: `x, y, z : ι` — can be quantified over
-- Predicate symbols: a fixed set `Sym` — CANNOT be quantified over
-- The positivity predicate `P` can only be applied to predicate symbols
-
-In **Higher-Order Modal Logic (HOML)** (used by this project):
-- Individual variables: `x, y, z : ι` — can be quantified over
-- Properties: `φ : ι → W → Prop` — CAN be quantified over
-- The positivity predicate `P` applies to *arbitrary* properties
+In the embedding, positivity is a predicate of all properties `ι → W → Prop`, and
+God-likeness quantifies over all of them. This file looks at what changes if positivity
+is restricted to the properties named by a fixed signature, and it proves that A3 is
+independent of Scott's other axioms.
 
 ## Main Results
 
-1. **FOML Framework** (`FOSignature`, `FOInterpretation`, `FOScottAxioms`):
-   A formal definition of first-order modal logic where the positivity
-   predicate ranges over a fixed signature of property symbols.
+1. `FOSignature`, `FOInterpretation`, `FOGodlike`, `FOScottAxioms`: a signature of
+   property symbols, and God-likeness restricted to the properties it names.
 
-2. **FO-Godlike is strictly weaker** (`fo_godlike_strictly_weaker`):
-   An entity can satisfy FO-Godlike (having all positive *declared*
-   properties) while failing HO-Godlike (missing positive undeclared ones).
+2. `ho_godlike_implies_fo`: God-likeness implies the restricted notion.
+   `fo_godlike_strictly_weaker`: in some model an individual has the restricted notion
+   but is not God-like.
 
-3. **A3 is inexpressible in FOML** (`A3_inexpressible_fo`):
-   The axiom P(Godlike(P)) cannot be faithfully stated in FOML because
-   Godlike quantifies over all properties. We exhibit a model where the
-   first-order analogue of A3 holds but the higher-order A3 fails.
+3. `A3_independent`: A3 is independent of S5, A1, A2, A4 and A5. The model takes a
+   non-principal ultrafilter on ℕ for the positive properties; it has no God-like
+   individual (`A3_independence_no_god`).
 
-4. **A3 is independent** (`A3_independent`):
-   Scott's A3 is independent of {S5, A1, A2, A4, A5} — even in HOML,
-   removing A3 permits models with no God-like entity. The countermodel
-   uses a non-principal ultrafilter on ℕ.
+4. `cantor_signature_incomplete`: no family of properties indexed by the individuals
+   contains every property (Cantor's theorem).
 
-5. **Cantor's theorem for signatures** (`cantor_signature_incomplete`):
-   For infinite individual domains, no same-cardinality set of symbols
-   can capture all properties (Cantor's diagonal argument).
-
-6. **Higher-order features are essential** (`ho_features_catalogue`):
-   An explicit catalogue of higher-order features used by the argument.
-
-## Philosophical Significance
-
-These results clarify the logical prerequisites of the ontological argument:
-- The argument is inherently *second-order* (or higher-order): it requires
-  quantification over properties, not just individuals.
-- The key higher-order features are:
-  (a) The definition of Godlike: `G(x) := ∀φ. P(φ) → φ(x)` quantifies
-      over all properties
-  (b) The *impredicativity* of A3: `P` is applied to `Godlike(P)`, which
-      is defined using `P` itself
-  (c) The universal property quantification in Essence and NecExistence
-- First-order approximations of the argument (restricting to a fixed
-  signature) are provably insufficient.
+The file does not define a first-order modal language, and it proves nothing about what
+such a language can or cannot express.
 
 ## References
 
-- Fitting, M. (2002). *Types, Tableaus, and Gödel's God*. Kluwer.
-  Chapter 11: "Why the logics have to be modal and higher-order."
+- Fitting, M. (2002). *Types, Tableaus, and Gödel's God*. Kluwer. Chapter 11.
 -/
 
 open Modal
 
-/-! ## Part 1: First-Order Modal Logic Framework -/
+/-! ## Part 1: Signatures -/
 
-/-- A first-order modal signature provides a fixed collection of property
-    symbols with a negation operation. In FOML, all property quantification
-    is restricted to this signature. -/
+/-- A signature: a collection of property symbols with a negation operation. -/
 structure FOSignature where
   /-- The type of predicate symbols. -/
   Sym : Type
@@ -92,8 +53,7 @@ structure FOSignature where
   neg_neg : ∀ s, neg (neg s) = s
 
 /-- An interpretation maps each symbol in a first-order signature to a
-    concrete property of individuals. This is the semantics of the
-    first-order language. -/
+    property of individuals. -/
 structure FOInterpretation (Sig : FOSignature) (W ι : Type) where
   /-- Maps each symbol to a property. -/
   interp : Sig.Sym → ι → W → Prop
@@ -103,8 +63,7 @@ structure FOInterpretation (Sig : FOSignature) (W ι : Type) where
 /-- First-order Godlike: an entity has all positive *declared* properties.
     Unlike the higher-order `Godlike` (which quantifies over ALL properties),
     this quantifies only over the symbols in the signature.
-
-    This is the strongest notion of "God-like" expressible in FOML. -/
+ -/
 def FOGodlike {W ι : Type} {Sig : FOSignature} (I : FOInterpretation Sig W ι)
     (P : Sig.Sym → W → Prop) : ι → W → Prop :=
   fun x w => ∀ s : Sig.Sym, P s w → I.interp s x w
@@ -178,50 +137,7 @@ theorem fo_godlike_strictly_weaker :
   all_goals simp +decide [ FOGodlike, Godlike ];
   exact Or.inl ⟨ fun x y => x.down = 1, by simp +decide ⟩
 
-/-! ## Part 3: A3 is Inexpressible in First-Order Terms -/
-
-/-
-**A3 is inexpressible in FOML.**
-
-    We exhibit a model where:
-    1. The FO-analogue of A3 holds: `FOGodlike` is "FO-positive" (i.e.,
-       every entity trivially satisfies it, so it's in the filter).
-    2. The HO-A3 fails: the true `Godlike P_ho` is not `P_ho`-positive.
-
-    This demonstrates that A3 — `P(Godlike(P))` — cannot be faithfully
-    expressed as a first-order axiom, because `Godlike` involves
-    quantification over ALL properties, not just declared ones.
-
-    Concretely: in a model with `ι = Fin 2`, `P_ho` the principal ultrafilter
-    at entity 0, and a minimal signature, `FOGodlike` is the tautological
-    property (hence P_ho-positive) but `Godlike P_ho` singles out entity 0
-    and is a nontrivial property (still P_ho-positive in this case).
-    The key gap is that FO-A3 and HO-A3 are *different statements* — the
-    first is about a weaker property than the second.
-
-    More strikingly, we construct a model where `P_ho(FOGodlike)` is true
-    but `P_ho(Godlike P_ho)` is false.
--/
-theorem A3_inexpressible_fo :
-    ∃ (W ι : Type) (Sig : FOSignature) (I : FOInterpretation Sig W ι)
-      (P_ho : (ι → W → Prop) → W → Prop) (P_fo : Sig.Sym → W → Prop),
-      (∀ s w, P_fo s w ↔ P_ho (I.interp s) w) ∧
-      -- FO-"A3" holds: FOGodlike is P_ho-positive
-      (∃ w, P_ho (FOGodlike I P_fo) w) ∧
-      -- HO-A3 fails: Godlike P_ho is NOT P_ho-positive
-      (∃ w, ¬ P_ho (Godlike P_ho) w) := by
-  fconstructor;
-  exact ULift ( Fin 2 );
-  refine' ⟨ _, _, _, _, _, _, _ ⟩;
-  exact ULift ( Fin 2 );
-  exact ⟨ ULift ( Fin 2 ), fun x => ⟨ 1 - x.down ⟩, by simp +decide ⟩;
-  exact ⟨ fun x y z => x.down = y.down, by simp +decide ⟩;
-  exact fun φ w => w.down = 0;
-  exact fun s w => w.down = 0;
-  · aesop;
-  · exact ⟨ ⟨ ⟨ 0 ⟩, rfl ⟩, ⟨ ⟨ 1 ⟩, by decide ⟩ ⟩
-
-/-! ## Part 4: A3 is Independent of {S5, A1, A2, A4, A5}
+/-! ## Part 3: A3 is Independent of {S5, A1, A2, A4, A5}
 
 We construct a model satisfying all of Scott's axioms EXCEPT A3, using a
 non-principal ultrafilter on ℕ. This proves that A3 is not derivable from
@@ -274,7 +190,7 @@ A1 holds: the ultrafilter has the ultra property.
 -/
 private theorem a3_A1_holds : ∀ w : a3W, ∀ φ : a3Ind → a3W → Prop,
     (¬ a3P φ w ↔ a3P (fun x v => ¬ φ x v) w) := by
-  -- By definition of $a3P$, we know that $a3P φ w$ means $\{n | φ n ()\} \in npUF$.
+  -- By definition of a3P, a3P φ w means {n | φ n ()} ∈ npUF.
   intros w φ
   simp [a3P];
   convert Ultrafilter.compl_mem_iff_notMem.symm using 1
@@ -342,7 +258,6 @@ theorem A3_independent :
 
     As a direct consequence of A3 independence: in the countermodel,
     not only does A3 fail, but there is no God-like entity at any world.
-    This shows that without A3, the entire ontological argument collapses.
 -/
 theorem A3_independence_no_god : ∀ (n : ℕ), ¬ Godlike a3P n () := by
   intro n h
@@ -353,7 +268,7 @@ theorem A3_independence_no_god : ∀ (n : ℕ), ¬ Godlike a3P n () := by
 
 end A3Independence
 
-/-! ## Part 5: Cantor's Theorem for Signatures
+/-! ## Part 4: Cantor's Theorem for Signatures
 
 No set of symbols of the same cardinality as the individual domain can
 capture all properties. This is a consequence of Cantor's theorem applied
@@ -387,103 +302,3 @@ theorem cantor_signature_incomplete_modal (ι W : Type) [Nonempty W] :
   obtain ⟨φ', hφ'⟩ : ∃ φ' : ι → Prop, ∀ s, I' s ≠ φ' :=
     cantor_signature_incomplete ι I';
   exact ⟨ fun x w => φ' x, fun s hs => hφ' s <| funext fun x => by simpa using congr_fun ( congr_fun hs x ) ( Classical.arbitrary W ) ⟩
-
-/-! ## Part 6: Catalogue of Higher-Order Features
-
-We explicitly identify each point where the ontological argument uses
-higher-order quantification and prove that the first-order restriction
-is strictly weaker at each point. -/
-
-/-
-**Feature 1: Godlike requires property quantification.**
-
-    The definition `Godlike P x w := ∀ φ, P φ w → φ x w` quantifies
-    over ALL `φ : ι → W → Prop`. Restricting to a fixed signature yields
-    a weaker notion (`FOGodlike`).
-
-    We prove: there exist `P_ho` and a signature such that `FOGodlike`
-    has strictly more satisfiers than `Godlike P_ho`.
--/
-theorem godlike_requires_property_quant :
-    ∃ (W ι : Type) (Sig : FOSignature) (I : FOInterpretation Sig W ι)
-      (P_ho : (ι → W → Prop) → W → Prop) (P_fo : Sig.Sym → W → Prop),
-      (∀ s w, P_fo s w ↔ P_ho (I.interp s) w) ∧
-      (∃ x w, FOGodlike I P_fo x w) ∧
-      (∃ x w, ¬ Godlike P_ho x w ∧ FOGodlike I P_fo x w) := by
-  convert fo_godlike_strictly_weaker;
-  aesop
-
-/-- **Feature 2: A3 is impredicative.**
-
-    A3 says `P(Godlike(P))`: the positivity predicate `P` is applied to
-    `Godlike(P)`, which is itself defined using `P`. This circular reference
-    is characteristic of higher-order logic.
-
-    We prove: the type of `Godlike` is genuinely higher-order — it maps a
-    third-order predicate `P : (ι → W → Prop) → W → Prop` to a first-order
-    property `ι → W → Prop`. -/
-theorem A3_is_impredicative (W ι : Type) :
-    ∀ (P : (ι → W → Prop) → W → Prop),
-    Godlike P = fun x w => ∀ φ : ι → W → Prop, P φ w → φ x w := by
-  intro P; rfl
-
-/-
-**Feature 3: Essence requires property quantification.**
-
-    The definition of `Essence R E φ x` quantifies over all properties `ψ`:
-    `φ x ∧ ∀ψ. ψ x → □(∀ᴱy. φ y → ψ y)`.
-
-    We prove: restricting the `ψ`-quantifier to a finite signature gives a
-    weaker notion — there exist models where the restricted essence holds
-    but the full essence does not.
--/
-theorem essence_requires_property_quant :
-    ∃ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
-      (φ : ι → W → Prop) (x : ι) (w : W),
-      -- φ applies to x
-      φ x w ∧
-      -- The essence condition holds for SOME properties ψ
-      (∃ ψ : ι → W → Prop, ψ x w →
-        ∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) ∧
-      -- But the full Essence fails (there exists a ψ violating it)
-      ¬ Essence R E φ x w := by
-  unfold Essence;
-  refine' ⟨ _, _, _, _, _ ⟩;
-  exact ULift ℕ;
-  exact ULift ℕ;
-  exact fun _ _ => True;
-  exact fun _ _ => True;
-  refine' ⟨ fun _ _ => True, 0, 0, _, _, _ ⟩ <;> norm_num;
-  · exact ⟨ fun _ _ => False, by tauto ⟩;
-  · exact ⟨ fun x y => x = 0 ∧ y = 0, by simp +decide, 1, 1, by simp +decide ⟩
-
-/-
-Summary: the ontological argument uses higher-order logic in at least
-    three essential ways:
-    1. `Godlike P x w` quantifies over all properties
-    2. `A3: P(Godlike P)` is impredicative
-    3. `Essence R E φ x` quantifies over all properties in its second conjunct
-    4. `NecExistence R E x` quantifies over all essences
-
-    Each of these cannot be expressed in FOML, and the first-order
-    approximations are provably weaker.
--/
-theorem ho_features_catalogue :
-    -- (1) Godlike quantifies over all properties
-    (∀ (W ι : Type) (P : (ι → W → Prop) → W → Prop) (x : ι) (w : W),
-      Godlike P x w ↔ ∀ φ : ι → W → Prop, P φ w → φ x w) ∧
-    -- (2) A3 applies P to a property defined using P (impredicative)
-    (∀ (W ι : Type) (P : (ι → W → Prop) → W → Prop) (w : W),
-      P (Godlike P) w ↔ P (fun x v => ∀ φ, P φ v → φ x v) w) ∧
-    -- (3) Essence quantifies over all properties
-    (∀ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop)
-      (φ : ι → W → Prop) (x : ι) (w : W),
-      Essence R E φ x w ↔
-        φ x w ∧ ∀ ψ : ι → W → Prop, ψ x w →
-          ∀ v, R w v → ∀ y, E y v → φ y v → ψ y v) ∧
-    -- (4) NecExistence quantifies over all essences (which quantify over all properties)
-    (∀ (W ι : Type) (R : W → W → Prop) (E : ι → W → Prop) (x : ι) (w : W),
-      NecExistence R E x w ↔
-        ∀ φ : ι → W → Prop, Essence R E φ x w →
-          ∀ v, R w v → ∃ y, E y v ∧ φ y v) := by
-  unfold Godlike NecExistence Essence; aesop;

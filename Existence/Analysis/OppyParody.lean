@@ -177,12 +177,9 @@ theorem scott_parody_joint_inconsistent {W ι : Type} {R : W → W → Prop}
   obtain ⟨x, hx⟩ := T3 SA_Q w w (SA_P.R_refl w);
   exact scott_no_anti_god SA_P x w hx.2
 
-/-- **Parody is structurally symmetric**: Scott's T3 works for ANY predicate
-    satisfying the axioms — the conclusion □(∃ᴱx. Godlike Q x) follows from
-    `ScottAxioms W ι R E Q` regardless of what Q "means" philosophically.
-    This is the formal content of Oppy's observation that the logical structure
-    alone cannot distinguish God from anti-God. -/
-theorem parody_structural_symmetry {W ι : Type} {R : W → W → Prop}
+/-- `T3` once more, stated for a predicate `Q`: the theorem holds for every predicate
+    that satisfies Scott's axioms, whatever it is taken to mean. Nothing new is proved. -/
+theorem T3_any_predicate {W ι : Type} {R : W → W → Prop}
     {E : ι → W → Prop} {Q : (ι → W → Prop) → W → Prop}
     (SA_Q : ScottAxioms W ι R E Q) :
     ∀ w : W, ∀ v, R w v → ∃ x, E x v ∧ Godlike Q x v :=

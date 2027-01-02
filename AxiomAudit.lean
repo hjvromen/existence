@@ -63,15 +63,10 @@ that would indicate a soundness issue.
 
 #print axioms ho_godlike_implies_fo
 #print axioms fo_godlike_strictly_weaker
-#print axioms A3_inexpressible_fo
 #print axioms A3_independent
 #print axioms A3_independence_no_god
 #print axioms cantor_signature_incomplete
 #print axioms cantor_signature_incomplete_modal
-#print axioms godlike_requires_property_quant
-#print axioms A3_is_impredicative
-#print axioms essence_requires_property_quant
-#print axioms ho_features_catalogue
 
 -- ============================================================================
 -- Infrastructure — Historical Utilities
@@ -262,7 +257,6 @@ that would indicate a soundness issue.
 #print axioms hartshorne_via_S5_bridge
 #print axioms hartshorne_implies_anselm
 #print axioms malcolm_implies_hartshorne
-#print axioms plantinga_implies_hartshorne
 
 -- ============================================================================
 -- Variants — Malcolm
@@ -273,7 +267,6 @@ that would indicate a soundness issue.
 #print axioms malcolm_no_modal_collapse
 #print axioms malcolm_god_necessary
 #print axioms malcolm_iff_conclusion
-#print axioms plantinga_implies_malcolm
 #print axioms malcolm_implies_anselm
 
 -- ============================================================================
@@ -320,7 +313,6 @@ that would indicate a soundness issue.
 #print axioms descartes_supremely_perfect_is_perfection
 #print axioms descartes_worlds_collapse
 #print axioms leibniz_implies_descartes
-#print axioms maydole_implies_descartes
 
 -- ============================================================================
 -- Variants — Spinoza
@@ -360,13 +352,13 @@ that would indicate a soundness issue.
 #print axioms gaunilo_scott_parody
 #print axioms gaunilo_nontrivial_parody
 #print axioms gaunilo_response_axioms_not_entailed
-#print axioms gaunilo_conceivability_challenge
+#print axioms anselm_model_other_predicate_empty
 #print axioms kant_existence_is_positive
 #print axioms kant_existence_redundant_in_godlike
 #print axioms kant_existence_entailed_by_godlike
 #print axioms kant_positive_beyond_existence
-#print axioms kant_no_type_distinction
-#print axioms kant_existence_not_privileged
+#print axioms scottAxioms_congr_existence
+#print axioms scott_model_constant_existence
 #print axioms rowe_S5_collapse
 #print axioms rowe_S5_equiv
 #print axioms rowe_possibility_equiv_necessity
@@ -393,7 +385,7 @@ that would indicate a soundness issue.
 #print axioms positive_of_godlike_mem
 
 -- ============================================================================
--- Analysis — Category-Theoretic Perspective
+-- Analysis — Boolean Structure of the Positive Sets
 -- ============================================================================
 
 #print axioms positive_preserves_compl
@@ -688,7 +680,7 @@ that would indicate a soundness issue.
 
 #print axioms scott_parody_joint_inconsistent
 #print axioms scott_no_anti_god
-#print axioms parody_structural_symmetry
+#print axioms T3_any_predicate
 #print axioms antiGodlike_eq_godlike_dual
 #print axioms antiGodlike_has_all_negative
 #print axioms dualP_iff_not_pos

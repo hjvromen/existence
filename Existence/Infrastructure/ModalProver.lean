@@ -407,44 +407,44 @@ open PropModalFormula
 
 -- □p → p (T axiom) — should be valid in S5
 #eval isS5Valid (.impl (.box (.var (0 : Fin 1))) (.var 0))
--- Expected: true
+-- Axioms (checked in `AxiomAudit.lean`): true
 
 -- p → □◇p (B axiom) — should be valid in S5
 #eval isS5Valid (.impl (.var (0 : Fin 1)) (.box (.dia (.var 0))))
--- Expected: true
+-- Axioms (checked in `AxiomAudit.lean`): true
 
 -- □p → □□p (4 axiom) — should be valid in S5
 #eval isS5Valid (.impl (.box (.var (0 : Fin 1))) (.box (.box (.var 0))))
--- Expected: true
+-- Axioms (checked in `AxiomAudit.lean`): true
 
 -- ◇p → □◇p (5 axiom) — should be valid in S5
 #eval isS5Valid (.impl (.dia (.var (0 : Fin 1))) (.box (.dia (.var 0))))
--- Expected: true
+-- Axioms (checked in `AxiomAudit.lean`): true
 
 -- □(p → q) → □p → □q (K axiom) — should be valid in S5
 #eval isS5Valid (.impl (.box (.impl (.var (0 : Fin 2)) (.var 1)))
   (.impl (.box (.var 0)) (.box (.var 1))))
--- Expected: true
+-- Axioms (checked in `AxiomAudit.lean`): true
 
 -- p → □p (modal collapse) — should NOT be valid in S5
 #eval isS5Valid (.impl (.var (0 : Fin 1)) (.box (.var 0)))
--- Expected: false
+-- Axioms (checked in `AxiomAudit.lean`): false
 
 -- ◇p → p — should NOT be valid in S5
 #eval isS5Valid (.impl (.dia (.var (0 : Fin 1))) (.var 0))
--- Expected: false
+-- Axioms (checked in `AxiomAudit.lean`): false
 
 -- □⊥ → ⊥ (consistency) — should be valid in S5
 #eval isS5Valid (n := 0) (.impl (.box .bot) .bot)
--- Expected: true
+-- Axioms (checked in `AxiomAudit.lean`): true
 
 -- □(p ∨ ¬p) (excluded middle is necessary) — should be valid in S5
 #eval isS5Valid (.box (.disj (.var (0 : Fin 1)) (.neg (.var 0))))
--- Expected: true
+-- Axioms (checked in `AxiomAudit.lean`): true
 
 -- ◇□p → □p (characteristic S5 theorem) — should be valid
 #eval isS5Valid (.impl (.dia (.box (.var (0 : Fin 1)))) (.box (.var 0)))
--- Expected: true
+-- Axioms (checked in `AxiomAudit.lean`): true
 
 end Computation
 

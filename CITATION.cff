@@ -23,10 +23,9 @@ keywords:
   - Scott
   - philosophy of religion
 abstract: >-
-  A complete, machine-verified Lean 4 formalization of Gödel's ontological
-  argument and fourteen variants, together with substantial
-  metatheoretic analysis — independence results, modal strength
-  classification, constructive/classical boundary analysis, ultrafilter
-  connections, parody arguments, cross-variant comparison, and automated
-  reasoning infrastructure. About 21,600 lines of Lean 4 across 56
-  files, with zero sorry statements and standard axioms only.
+  A Lean 4 formalization of Scott's version of Gödel's ontological argument
+  and of thirteen other systems drawn from the literature, with results about
+  the axioms of Scott's system (independence, equivalence of its theorems
+  with excluded middle, modal collapse) and a comparison of the fourteen
+  systems at the level of frames. About 21,300 lines of Lean 4 in 55
+  files, with no sorry and standard axioms only.

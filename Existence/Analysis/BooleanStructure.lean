@@ -8,66 +8,25 @@ import Mathlib
 import Existence.Analysis.UltrafilterResults
 
 /-!
-# Category-Theoretic Perspective on Positive Properties
+# The Boolean Structure of the Positive Sets
 
-This file explores the category-theoretic and order-theoretic structure underlying
-Scott's ontological argument, extending the ultrafilter results from
-`UltrafilterResults.lean`.
-
-The ultrafilter result (`positiveFilter_eq_principal`) hints at deeper connections
-to Stone duality and Boolean algebra theory. We make these connections explicit.
+This file continues `UltrafilterResults.lean`. Under Scott's axioms the positive sets of
+individuals at a world form an ultrafilter, and in the presence of a God-like individual
+`g` this ultrafilter is the principal one at `g`. The results here spell this out in
+elementary terms. No category theory is used: the words "representable" and "Stone
+point" in some names only point to the analogy, and the statements are about sets.
 
 ## Main Results
 
-### Boolean Algebra Homomorphism Structure
-Under Scott's axioms, the positivity predicate P, restricted to world-independent
-("lifted") properties, acts as a **Boolean algebra homomorphism** from `Set ι`
-(the powerset Boolean algebra of individuals) to `Prop`:
-
-- **`positive_preserves_compl`**: P(Sᶜ) ↔ ¬P(S)
-- **`positive_preserves_sup`**: P(S ∪ T) ↔ P(S) ∨ P(T)
-- **`positive_preserves_inf`**: P(S ∩ T) ↔ P(S) ∧ P(T)
-- **`positive_preserves_top`**: P(Set.univ) holds
-- **`positive_preserves_bot`**: ¬P(∅)
-
-### Representability (Yoneda-Style)
-- **`positive_representable`**: In the presence of a God-like entity g, P is
-  representable: P(S) ↔ g ∈ S. This is a Yoneda-style result — the positivity
-  "functor" is represented by the God-like entity.
-
-### Galois Connection (Formal Concept Analysis)
-- **`propsOf_indivsOf_gc`**: The maps `propsOf` (all sets containing an individual)
-  and `indivsOf` (intersection of a family of sets) satisfy the Galois connection
-  property: `F ⊆ propsOf x ↔ x ∈ indivsOf F`.
-- **`godlike_in_kernel`**: The God-like entity belongs to the kernel (intersection)
-  of all positive sets.
-- **`positive_sets_eq_propsOf`**: The positive sets equal the properties of God:
-  `positiveSets P w = propsOf g`.
-
-### Stone Duality Interpretation
-- **`positive_ultrafilter_is_eval`**: The positive ultrafilter equals evaluation
-  at g, connecting to Stone duality where ultrafilters = points of the Stone space.
-- **`stone_point_characterization`**: S is in the positive ultrafilter ↔ g ∈ S.
-- **`stone_point_unique`**: The Stone point (God-like entity) is unique up to
-  property-indiscernibility — the Stone-dual formulation of monotheism.
-
-## Mathematical Interpretation
-
-In Stone duality, ultrafilters on a Boolean algebra B correspond bijectively to
-points of the Stone space Spec(B). For B = 𝒫(ι) (the powerset Boolean algebra),
-the Stone space is the Stone–Čech compactification βι, whose points are exactly
-the ultrafilters on ι.
-
-The result `positiveFilter_eq_principal` shows the positive ultrafilter is
-**principal** at the God-like entity g. In Stone duality terms:
-
-- P corresponds to a **principal point** of βι (not a "point at infinity").
-- g is the **unique representative** of P.
-- The evaluation map `ev_g : 𝒫(ι) → Prop, S ↦ (g ∈ S)` is a Boolean algebra
-  homomorphism equal to P.
-
-This gives a precise characterization: **God is the unique individual that
-represents the positivity functor**, in exact analogy with the Yoneda lemma.
+- `positive_preserves_compl`, `positive_preserves_inf`, `positive_preserves_sup`,
+  `positive_preserves_top`, `positive_preserves_bot`, `positive_is_boolean_hom`:
+  positivity of sets commutes with complement, finite intersection and finite union.
+- `positive_representable`: if `g` is God-like, a set is positive iff it contains `g`.
+  `representing_object_unique`: two such individuals are in the same sets.
+- `propsOf_indivsOf_gc`, `godlike_in_kernel`, `positive_sets_eq_propsOf`,
+  `positive_sets_galois_closed`: the positive sets are the sets that contain `g`.
+- `positive_ultrafilter_is_eval`, `stone_point_characterization`, `stone_point_unique`:
+  the same facts for the Mathlib `Ultrafilter` of `UltrafilterResults.lean`.
 -/
 
 open Modal
@@ -125,7 +84,7 @@ theorem positive_preserves_bot {W ι : Type} {R : W → W → Prop} {E : ι → 
     ∅ ∉ positiveSets P w :=
   positiveSets_not_empty SA w
 
-/-- **P is a complete Boolean algebra homomorphism**: The positivity predicate
+/-- **P is a Boolean algebra homomorphism**: The positivity predicate
     preserves all Boolean operations. Combined statement. -/
 theorem positive_is_boolean_hom {W ι : Type} {R : W → W → Prop} {E : ι → W → Prop}
     {P : (ι → W → Prop) → W → Prop} (SA : ScottAxioms W ι R E P) (w : W) :
@@ -145,12 +104,9 @@ theorem positive_is_boolean_hom {W ι : Type} {R : W → W → Prop} {E : ι →
    positive_preserves_compl SA w, positive_preserves_inf SA w,
    positive_preserves_sup SA w⟩
 
-/-! ## Representability (Yoneda-Style)
+/-! ## Positivity Is Membership of the God-like Individual
 
-The positivity predicate P is "representable" by the God-like entity g:
-P(S) ↔ g ∈ S. This is analogous to the Yoneda lemma in category theory,
-where a representable presheaf is determined by evaluation at its representing
-object. -/
+If `g` is God-like, then P(S) ↔ g ∈ S. -/
 
 /-- **Representability**: In the presence of a God-like entity, P is representable.
     P(S) ↔ g ∈ S. God is the "representing object" for the positivity functor. -/
@@ -225,11 +181,10 @@ theorem positive_sets_galois_closed {W ι : Type} {R : W → W → Prop} {E : ι
     positiveSets P _w ⊆ propsOf x :=
   fun _ hx S hS => hx S hS
 
-/-! ## Stone Duality Interpretation
+/-! ## The Ultrafilter Is Principal
 
-In Stone duality, an ultrafilter on a Boolean algebra corresponds to a point
-of the Stone space. The positive ultrafilter being principal means it corresponds
-to an "internal" point (from ι itself), not a point at infinity. -/
+An ultrafilter on `Set ι` is a point of the Stone space of that Boolean algebra. The
+positive ultrafilter is principal, so it is one of the points that come from `ι`. -/
 
 /-- **Evaluation characterization**: The positive ultrafilter equals the
     "evaluation at g" ultrafilter. In Stone duality, this means the point of
